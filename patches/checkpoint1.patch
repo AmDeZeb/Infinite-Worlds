@@ -683,7 +683,7 @@
 >     levelChunk = m_unloadedCache[idx];
 >     if (levelChunk != NULL && (levelChunk->x != x || levelChunk->z != z))
 >     {
->         // Wrong chunk in this slot — leave it alone, load from storage instead
+>         // Wrong chunk in this slot Â— leave it alone, load from storage instead
 >         levelChunk = NULL;
 >     }
 >     else
@@ -757,7 +757,7 @@
 > 
 > ServerChunkCache::ServerChunkCache(ServerLevel *level, ChunkStorage *storage, ChunkSource *source)
 > {
-> 	XZSIZE = 1024; // Lock this to your sliding window size (e.g. 1024) rather than an exploding coordinate scale
+> 	XZSIZE = 1024; 
 > 	XZOFFSET = XZSIZE / 2;
 > 
 > 	autoCreate = false;	
@@ -1014,7 +1014,7 @@
 >     levelChunk = m_unloadedCache[idx];
 >     if (levelChunk != NULL && (levelChunk->x != x || levelChunk->z != z))
 >     {
->         // Wrong chunk in this slot — leave it alone, load from storage instead
+>         // Wrong chunk in this slot Â— leave it alone, load from storage instead
 >         levelChunk = NULL;
 >     }
 >     else

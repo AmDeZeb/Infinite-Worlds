@@ -1,5 +1,5 @@
 154a155,156
-> 	    app.DebugPrintf("[HLOGIN] 1-entry\n");                       // ← ADD
+> 	    app.DebugPrintf("[HLOGIN] 1-entry\n");                       
 > 
 160c162,164
 < 	
@@ -8,9 +8,9 @@
 > 	app.DebugPrintf("[HLOGIN] 2-before-skin-load\n");   
 > 
 174a179
-> 	          // ← ADD
+> 	          // â† ADD
 255a261
-> 	    app.DebugPrintf("[HLOGIN] 3-after-skin-load\n");             // ← ADD
+> 	    app.DebugPrintf("[HLOGIN] 3-after-skin-load\n");            
 258a265
 > 		app.DebugPrintf("[HLOGIN] 4-primary-branch\n");
 274a282
@@ -239,7 +239,7 @@
 < 		waterChunk = NULL;
 < 	}
 ---
->     XZSIZE = 268435456;     // legacy � unused internally
+>     XZSIZE = 268435456;     // legacy — unused internally
 >     XZOFFSET = XZSIZE / 2;
 >     m_XZSize = XZSIZE;
 > 	
@@ -375,7 +375,7 @@
 >             LeaveCriticalSection(&m_csLoadCreate);
 >             return existing;
 >         }
->         // Wrong chunk for this key � delete and replace
+>         // Wrong chunk for this key — delete and replace
 >         if (existing != NULL) delete existing;
 >         cache.erase(it);
 >     }
@@ -585,7 +585,7 @@
 <     
 < 	emptyChunk = new EmptyLevelChunk(level, byteArray( Level::CHUNK_TILE_COUNT ), 0, 0);
 ---
-> 	XZSIZE = 1024; // Lock this to your sliding window size (e.g. 1024) rather than an exploding coordinate scale
+> 	XZSIZE = 1024; 
 > 	XZOFFSET = XZSIZE / 2;
 > 	cacheBaseX = 0;
 > 	cacheBaseZ = 0;
@@ -815,7 +815,7 @@
 >     levelChunk = m_unloadedCache[idx];
 >     if (levelChunk != NULL && (levelChunk->x != x || levelChunk->z != z))
 >     {
->         // Wrong chunk in this slot � leave it alone, load from storage instead
+>         // Wrong chunk in this slot — leave it alone, load from storage instead
 >         levelChunk = NULL;
 >     }
 >     else

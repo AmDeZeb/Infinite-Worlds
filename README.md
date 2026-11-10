@@ -19,20 +19,20 @@ PS3 / other consoles |	Not ported yet
 
 The n-th patches contain their previous patches as well (so patch 2 includes patch 1).
 
-# Patch 1: Sliding window + modular indexing
+### Patch 1: Sliding window + modular indexing
 Converts MultiPlayerChunkCache and ServerChunkCache to a fixed 1024×1024 sliding window using bitmask indexing.
 Rewrites LevelRenderer global chunk indexing to use modular arithmetic.
 Raises the concurrent chunk-rebuild limit and command-buffer size.
 Adds a critical section around structure-feature caching for thread safety.
 Uses VirtualAlloc for the large cache arrays, plus some null-safety fixes.
 
-# Patch 2: Server/client chunk cache and 64-bit data migration
+### Patch 2: Server/client chunk cache and 64-bit data migration
 Server uses a wrapped ring buffer; client uses an LRU cache (`std::unordered_map`) to cut memory overhead and collisions.
 Updates world dimensions in `LevelData`, data types (`__int64`), NBT saving and coordinate limits to support values up to 2,000,000,000 blocks.
 Resolves an infinite generation loop in structures, fixes negative lighting bounds, and removes rendering and network crashes past 32 million XZ, the old hard-coded limit by Notch to prevent DoS attacks in a very early version of the game. 4J used that old build as their reference.
 Removes the vanilla 32-million limit check, updates login/respawn packets, and adds safe coordinate clamping.
 
-# Patch 3: Large-world camera, geometry and culling precision (PC)
+### Patch 3: Large-world camera, geometry and culling precision (PC)
 
 A `float` has 128-block resolution near 2·10⁹. This patch does the camera/chunk subtraction in double before narrowing to float:
 
@@ -42,7 +42,7 @@ Gated by `LCE_CHUNK_RELATIVE_CAMERA` (defined in `LevelRenderer.h`; off for PS3,
 Manual step: in `TileRenderer.h`, change float x, float y, float z to double x, double y, double z in `tesselateTorch`, `tesselateCrossTexture`, `tesselateStemTexture`, `tesselateStemDirTexture`, `tesselateRowTexture`.
 Chunk clip boxes are stored chunk relative; `LevelRenderer::cull()` builds each camera-relative box in `double`. Fixes chunks flickering and see-through terrain at coordinates in the billions.
 
-## Known Issues
+### Known Issues
 Shorter effective view distance at roughly 50,000+ blocks (cause not yet found, no idea what it is).
 Frame-time cost at coordinates in the billions (needs profiling, possibly `MultiPlayerChunkCache`).
 Some tile renderers may still convert world coordinates to float (piston arms known); symptom is parts of blocks displaced by multiples of 128.

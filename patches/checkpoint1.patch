@@ -1,0 +1,943 @@
+﻿diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp"
+index 0476b0e..73dc5ee 100644
+--- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp"
++++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp"
+@@ -7,6 +7,8 @@
+ #include "..\..\..\Minecraft.World\StringHelpers.h"
+ #include "..\..\..\Minecraft.World\net.minecraft.h"
+ 
++
++
+ ConsoleGenerateStructure::ConsoleGenerateStructure() : StructurePiece(0)
+ {
+ 	m_x = m_y = m_z = 0;
+diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/Gui.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/Gui.cpp"
+index 7d76edb..6d9e8aa 100644
+--- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/Gui.cpp"
++++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/Gui.cpp"
+@@ -843,13 +843,20 @@ void Gui::render(float a, bool mouseFree, int xMouse, int yMouse)
+ 		int px = Mth::floor(minecraft->player->x);
+ 		int py = Mth::floor(minecraft->player->y);
+ 		int pz = Mth::floor(minecraft->player->z);
+-		if (minecraft->level != NULL && minecraft->level->hasChunkAt(px, py, pz))
++				if (minecraft->level != NULL && minecraft->level->hasChunkAt(px, py, pz))
+ 		{
+ 			LevelChunk *chunkAt = minecraft->level->getChunkAt(px, pz);
+-			Biome *biome = chunkAt->getBiome(px & 15, pz & 15, minecraft->level->getBiomeSource());
+-			drawString(
+-				font,
+-				L"b: " + biome->m_name + L" (" + _toString<int>(biome->id) + L")", iSafezoneXHalf+2, iYPos, 0xe0e0e0);
++			Biome *biome = NULL;
++			if (chunkAt != NULL)
++			{
++				biome = chunkAt->getBiome(px & 15, pz & 15, minecraft->level->getBiomeSource());
++			}
++			if (biome != NULL)
++			{
++				drawString(
++					font,
++					L"b: " + biome->m_name + L" (" + _toString<int>(biome->id) + L")", iSafezoneXHalf+2, iYPos, 0xe0e0e0);
++			}
+ 		}
+ 
+         glPopMatrix();
+diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/LevelRenderer.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/LevelRenderer.cpp"
+index 9836007..d81c3d9 100644
+--- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/LevelRenderer.cpp"
++++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/LevelRenderer.cpp"
+@@ -72,31 +72,27 @@ static LevelRenderer_FindNearestChunk_DataIn g_findNearestChunkDataIn __attribut
+ const unsigned int HALO_RING_RADIUS = 100;
+ 
+ #ifdef _LARGE_WORLDS
+-Chunk LevelRenderer::permaChunk[MAX_CONCURRENT_CHUNK_REBUILDS];
+-C4JThread *LevelRenderer::rebuildThreads[MAX_CHUNK_REBUILD_THREADS];
+-C4JThread::EventArray *LevelRenderer::s_rebuildCompleteEvents;
+-C4JThread::Event *LevelRenderer::s_activationEventA[MAX_CHUNK_REBUILD_THREADS];
+-
+-// This defines the maximum size of renderable level, must be big enough to cope with actual size of level + view distance at each side
+-// so that we can render the "infinite" sea at the edges. Currently defined as:
+-const int overworldSize = LEVEL_MAX_WIDTH + LevelRenderer::PLAYER_VIEW_DISTANCE + LevelRenderer::PLAYER_VIEW_DISTANCE;
+-const int netherSize = HELL_LEVEL_MAX_WIDTH + 2; // 4J Stu - The plus 2 is really just to make our total chunk count a multiple of 8 for the flags, we will never see these in the nether
++// Keep a safe cap on the render grid so glGenLists doesn't freeze on startup
++const int maxRenderWindow = 256; 
++const int calculatedOverworld = LEVEL_MAX_WIDTH + LevelRenderer::PLAYER_VIEW_DISTANCE + LevelRenderer::PLAYER_VIEW_DISTANCE;
++const int overworldSize = 80;
++const int netherSize = 44;
+ const int endSize = END_LEVEL_MAX_WIDTH;
+ const int LevelRenderer::MAX_LEVEL_RENDER_SIZE[3] = { overworldSize, netherSize, endSize };
+-const int LevelRenderer::DIMENSION_OFFSETS[3] = { 0, (overworldSize * overworldSize * CHUNK_Y_COUNT) ,  (overworldSize * overworldSize * CHUNK_Y_COUNT) + ( netherSize * netherSize * CHUNK_Y_COUNT ) };
+-#else
+-// This defines the maximum size of renderable level, must be big enough to cope with actual size of level + view distance at each side
+-// so that we can render the "infinite" sea at the edges. Currently defined as:
+-// Dimension idx 0 (overworld) : 80 ( = 54 + 13 + 13 )
+-// Dimension idx 1 (nether)    : 44 ( = 18 + 13 + 13 )
+-// Dimension idx 2 (the end)   : 44 ( = 18 + 13 + 13 )
+ 
+-const int LevelRenderer::MAX_LEVEL_RENDER_SIZE[3] = { 80, 44, 44 };
++Chunk LevelRenderer::permaChunk[MAX_CONCURRENT_CHUNK_REBUILDS];
++C4JThread *LevelRenderer::rebuildThreads[MAX_CHUNK_REBUILD_THREADS];
++C4JThread::EventArray *LevelRenderer::s_rebuildCompleteEvents = new C4JThread::EventArray(MAX_CHUNK_REBUILD_THREADS);
++C4JThread::Event *LevelRenderer::s_activationEventA[MAX_CHUNK_REBUILD_THREADS];
+ 
+-// Linked directly to the sizes in the previous array, these next values dictate the start offset for each dimension index into the global array for these things.
+-// Each dimension uses MAX_LEVEL_RENDER_SIZE[i]^2 * 8 indices, as a MAX_LEVEL_RENDER_SIZE * MAX_LEVEL_RENDER_SIZE * 8 sized cube of references.
++const size_t overworldChunkVolume = (size_t)overworldSize * overworldSize * LevelRenderer::CHUNK_Y_COUNT;
++const size_t netherChunkVolume = (size_t)netherSize * netherSize * LevelRenderer::CHUNK_Y_COUNT;
+ 
+-const int LevelRenderer::DIMENSION_OFFSETS[3] = { 0, (80 * 80 * CHUNK_Y_COUNT) ,  (80 * 80 * CHUNK_Y_COUNT) + ( 44 * 44 * CHUNK_Y_COUNT ) };
++const int LevelRenderer::DIMENSION_OFFSETS[3] = { 
++    0, 
++    (int)overworldChunkVolume, 
++    (int)(overworldChunkVolume + netherChunkVolume) 
++};
+ #endif
+ 
+ LevelRenderer::LevelRenderer(Minecraft *mc, Textures *textures)
+@@ -3236,20 +3232,19 @@ int LevelRenderer::getGlobalIndexForChunk(int x, int y, int z, Level *level)
+ int LevelRenderer::getGlobalIndexForChunk(int x, int y, int z, int dimensionId)
+ {
+ 	int dimIdx = getDimensionIndexFromId(dimensionId);
+-	int xx = ( x / CHUNK_XZSIZE ) + ( MAX_LEVEL_RENDER_SIZE[dimIdx] / 2 );
++	int size = MAX_LEVEL_RENDER_SIZE[dimIdx];
++
++	int cx = Mth::intFloorDiv(x, CHUNK_XZSIZE);
++	int cz = Mth::intFloorDiv(z, CHUNK_XZSIZE);
++	int xx = ((cx % size) + size) % size;
++	int zz = ((cz % size) + size) % size;
+ 	int yy = y / CHUNK_SIZE;
+-	int zz = ( z / CHUNK_XZSIZE )  + ( MAX_LEVEL_RENDER_SIZE[dimIdx] / 2 );
+ 
+-	if( ( xx < 0 ) || ( xx >= MAX_LEVEL_RENDER_SIZE[dimIdx] ) ) return -1;
+-	if( ( zz < 0 ) || ( zz >= MAX_LEVEL_RENDER_SIZE[dimIdx] ) ) return -1;
+ 	if( ( yy < 0 ) || ( yy >= CHUNK_Y_COUNT ) ) return -1;
+ 
+-	int dimOffset = DIMENSION_OFFSETS[dimIdx];
+-
+-	int offset = dimOffset;												// Offset caused by current dimension
+-	offset += ( zz * MAX_LEVEL_RENDER_SIZE[dimIdx] + xx ) * CHUNK_Y_COUNT;			// Offset by x/z pos
+-	offset += yy;														// Offset by y pos
+-
++	int offset = DIMENSION_OFFSETS[dimIdx];
++	offset += ( zz * size + xx ) * CHUNK_Y_COUNT;
++	offset += yy;
+ 	return offset;
+ }
+ 
+diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/LevelRenderer.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/LevelRenderer.h"
+index 41eb359..ef628d8 100644
+--- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/LevelRenderer.h"
++++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/LevelRenderer.h"
+@@ -50,8 +50,9 @@ public:
+ #elif defined __PS3__
+ 	static const int MAX_COMMANDBUFFER_ALLOCATIONS = 110 * 1024 * 1024;		// 4J - added
+ #else
+-	static const int MAX_COMMANDBUFFER_ALLOCATIONS = 55 * 1024 * 1024;		// 4J - added
++	static const int MAX_COMMANDBUFFER_ALLOCATIONS = (512 * 1024 * 1024);	// 4J - added
+ #endif
++
+ public:
+ 	LevelRenderer(Minecraft *mc, Textures *textures);
+ private:
+@@ -262,7 +263,7 @@ public:
+ 	static const int	FORCE_DIRTY_CHUNK_CHECK_PERIOD_MS = 250;
+ 
+ #ifdef _LARGE_WORLDS
+-	static const int MAX_CONCURRENT_CHUNK_REBUILDS = 4;
++	static const int MAX_CONCURRENT_CHUNK_REBUILDS = 16; // Scaled up from 4 to handle 1024-chunk queue volume
+ 	static const int MAX_CHUNK_REBUILD_THREADS = MAX_CONCURRENT_CHUNK_REBUILDS - 1;
+ 	static Chunk permaChunk[MAX_CONCURRENT_CHUNK_REBUILDS];
+ 	static C4JThread *rebuildThreads[MAX_CHUNK_REBUILD_THREADS];
+diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/MultiPlayerChunkCache.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/MultiPlayerChunkCache.cpp"
+index 8c6c90e..1f6bccb 100644
+--- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/MultiPlayerChunkCache.cpp"
++++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/MultiPlayerChunkCache.cpp"
+@@ -12,9 +12,9 @@
+ 
+ MultiPlayerChunkCache::MultiPlayerChunkCache(Level *level)
+ {
+-	XZSIZE = level->dimension->getXZSize(); // 4J Added
+-	XZOFFSET = XZSIZE/2; // 4J Added
+-	m_XZSize = XZSIZE;
++			XZSIZE = 1024;
++			XZOFFSET = XZSIZE / 2;
++			m_XZSize = XZSIZE;
+ 	hasData = new bool[XZSIZE * XZSIZE];
+ 	memset(hasData, 0, sizeof(bool) * XZSIZE * XZSIZE);
+ 
+@@ -122,18 +122,9 @@ bool MultiPlayerChunkCache::hasChunk(int x, int z)
+ // 4J  added - find out if we actually really do have a chunk in our cache
+ bool MultiPlayerChunkCache::reallyHasChunk(int x, int z)
+ {
+-	int ix = x + XZOFFSET;
+-	int iz = z + XZOFFSET;
+-	// Check we're in range of the stored level - if we aren't, then consider that we do have that chunk as we'll be able to use the water chunk there
+-	if( ( ix < 0 ) || ( ix >= XZSIZE ) ) return true;
+-	if( ( iz < 0 ) || ( iz >= XZSIZE ) ) return true;
+-	int idx = ix * XZSIZE + iz;
+-
++	size_t idx = (size_t)(x & (XZSIZE - 1)) * XZSIZE + (size_t)(z & (XZSIZE - 1));
+ 	LevelChunk *chunk = cache[idx];
+-	if( chunk == NULL )
+-	{
+-		return false;
+-	}
++	if( chunk == NULL || chunk->x != x || chunk->z != z ) return false;
+ 	return hasData[idx];
+ }
+ 
+@@ -155,14 +146,14 @@ void MultiPlayerChunkCache::drop(int x, int z)
+ 
+ LevelChunk *MultiPlayerChunkCache::create(int x, int z)
+ {
+-	int ix = x + XZOFFSET;
+-	int iz = z + XZOFFSET;
+-	// Check we're in range of the stored level
+-	if( ( ix < 0 ) || ( ix >= XZSIZE ) ) return ( waterChunk ? waterChunk : emptyChunk );
+-	if( ( iz < 0 ) || ( iz >= XZSIZE ) ) return ( waterChunk ? waterChunk : emptyChunk );
+-	int idx = ix * XZSIZE + iz;
++		size_t idx = (size_t)(x & (XZSIZE - 1)) * XZSIZE + (size_t)(z & (XZSIZE - 1));
+ 	LevelChunk *chunk = cache[idx];
+-	LevelChunk *lastChunk = chunk;
++	LevelChunk *lastChunk = chunk;          
++	if( chunk != NULL && ( chunk->x != x || chunk->z != z ) )
++	{
++		hasData[idx] = false;               
++		chunk = NULL;
++	}
+ 
+ 	if( chunk == NULL )
+ 	{
+@@ -238,22 +229,10 @@ LevelChunk *MultiPlayerChunkCache::create(int x, int z)
+ 
+ LevelChunk *MultiPlayerChunkCache::getChunk(int x, int z)
+ {
+-	int ix = x + XZOFFSET;
+-	int iz = z + XZOFFSET;
+-	// Check we're in range of the stored level
+-	if( ( ix < 0 ) || ( ix >= XZSIZE ) ) return ( waterChunk ? waterChunk : emptyChunk );
+-	if( ( iz < 0 ) || ( iz >= XZSIZE ) ) return ( waterChunk ? waterChunk : emptyChunk );
+-	int idx = ix * XZSIZE + iz;
+-
+-	LevelChunk *chunk = cache[idx];
+-	if( chunk == NULL )
+-	{
+-		return emptyChunk;
+-	}
+-	else
+-	{
+-		return chunk;
+-	}
++	size_t idx = (size_t)(x & (XZSIZE - 1)) * XZSIZE + (size_t)(z & (XZSIZE - 1));
++	LevelChunk *c = cache[idx];
++	if( c && c->x == x && c->z == z ) return c;
++	return emptyChunk;
+ }
+ 
+ bool MultiPlayerChunkCache::save(bool force, ProgressListener *progressListener)
+@@ -296,11 +275,6 @@ wstring MultiPlayerChunkCache::gatherStats()
+ 
+ void MultiPlayerChunkCache::dataReceived(int x, int z)
+ {
+-	int ix = x + XZOFFSET;
+-	int iz = z + XZOFFSET;
+-	// Check we're in range of the stored level
+-	if( ( ix < 0 ) || ( ix >= XZSIZE ) ) return;
+-	if( ( iz < 0 ) || ( iz >= XZSIZE ) ) return;
+-	int idx = ix * XZSIZE + iz;
++	size_t idx = (size_t)(x & (XZSIZE - 1)) * XZSIZE + (size_t)(z & (XZSIZE - 1));
+ 	hasData[idx] = true;
+ }
+\ No newline at end of file
+diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/ServerChunkCache.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/ServerChunkCache.cpp"
+index 1fe1a86..4ecef0c 100644
+--- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/ServerChunkCache.cpp"
++++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/ServerChunkCache.cpp"
+@@ -14,64 +14,55 @@
+ 
+ ServerChunkCache::ServerChunkCache(ServerLevel *level, ChunkStorage *storage, ChunkSource *source)
+ {
+-	XZSIZE = source->m_XZSize; // 4J Added
+-	XZOFFSET = XZSIZE/2; // 4J Added
++	XZSIZE = 1024; 
++	XZOFFSET = XZSIZE / 2;
+ 
+-	autoCreate = false;	// 4J added
+-    
+-	emptyChunk = new EmptyLevelChunk(level, byteArray( Level::CHUNK_TILE_COUNT ), 0, 0);
++	autoCreate = false;	
++	emptyChunk = new EmptyLevelChunk(level, byteArray(Level::CHUNK_TILE_COUNT), 0, 0);
+ 
+     this->level = level;
+     this->storage = storage;
+     this->source = source;
+-	this->m_XZSize = source->m_XZSize;
++	this->m_XZSize = XZSIZE;
+ 
+-	this->cache = new LevelChunk *[XZSIZE * XZSIZE];
+-	memset(this->cache, 0, XZSIZE * XZSIZE * sizeof(LevelChunk *));
++	size_t cacheBytes = (size_t)XZSIZE * XZSIZE * sizeof(LevelChunk *);
++	this->cache = (LevelChunk **)VirtualAlloc(NULL, cacheBytes, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
++	#ifdef _LARGE_WORLDS
++	m_unloadedCache = (LevelChunk **)VirtualAlloc(NULL, cacheBytes, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
++	#endif
+ 
+-#ifdef _LARGE_WORLDS
+-	m_unloadedCache = new LevelChunk *[XZSIZE * XZSIZE];
+-	memset(m_unloadedCache, 0, XZSIZE * XZSIZE * sizeof(LevelChunk *));
+-#endif
+-
+-	InitializeCriticalSectionAndSpinCount(&m_csLoadCreate,4000);
++	InitializeCriticalSectionAndSpinCount(&m_csLoadCreate, 4000);
+ }
+ 
+ // 4J-PB added
+ ServerChunkCache::~ServerChunkCache()
+ {
+ 	delete emptyChunk;
+-	delete cache;
+-	delete source;
++	
++	if (cache) {
++		VirtualFree(cache, 0, MEM_RELEASE);
++		cache = nullptr;
++	}
+ 
+ #ifdef _LARGE_WORLDS
+-	for(unsigned int i = 0; i < XZSIZE * XZSIZE; ++i)
+-	{
+-		delete m_unloadedCache[i];
++	if (m_unloadedCache) {
++		VirtualFree(m_unloadedCache, 0, MEM_RELEASE);
++		m_unloadedCache = nullptr;
+ 	}
+-	delete m_unloadedCache;
+ #endif
+ 
+ 	AUTO_VAR(itEnd, m_loadedChunkList.end());
+ 	for (AUTO_VAR(it, m_loadedChunkList.begin()); it != itEnd; it++)
+ 		delete *it;
++		
+ 	DeleteCriticalSection(&m_csLoadCreate);
+ }
+ 
+ bool ServerChunkCache::hasChunk(int x, int z)
+ {
+-	int ix = x + XZOFFSET;
+-	int iz = z + XZOFFSET;
+-	// Check we're in range of the stored level
+-	// 4J Stu - Request for chunks outside the range always return an emptyChunk, so just return true here to say we have it
+-	// If we return false entities less than 2 chunks from the edge do not tick properly due to them requiring a certain radius
+-	// of chunks around them when they tick
+-	if( ( ix < 0 ) || ( ix >= XZSIZE ) ) return true;
+-	if( ( iz < 0 ) || ( iz >= XZSIZE ) ) return true;
+-	int idx = ix * XZSIZE + iz;
+-	LevelChunk *lc = cache[idx];
+-	if( lc == NULL ) return false;
+-	return true;
++    size_t idx = (size_t)(x & (XZSIZE - 1)) * XZSIZE + (size_t)(z & (XZSIZE - 1));
++    LevelChunk *lc = cache[idx];
++    return lc != NULL && lc->x == x && lc->z == z;
+ }
+ 
+ vector<LevelChunk *> *ServerChunkCache::getLoadedChunkList()
+@@ -81,41 +72,13 @@ vector<LevelChunk *> *ServerChunkCache::getLoadedChunkList()
+ 
+ void ServerChunkCache::drop(int x, int z)
+ {
+-	// 4J - we're not dropping things anymore now that we have a fixed sized cache
+ #ifdef _LARGE_WORLDS
+-
+-	bool canDrop = false;
+-//	if (level->dimension->mayRespawn())
+-//	{
+-//		Pos *spawnPos = level->getSharedSpawnPos();
+-//		int xd = x * 16 + 8 - spawnPos->x;
+-//		int zd = z * 16 + 8 - spawnPos->z;
+-//		delete spawnPos;
+-//		int r = 128;
+-//		if (xd < -r || xd > r || zd < -r || zd > r)
+-//		{
+-//			canDrop = true;
+-//}
+-//	}
+-//	else
+-	{
+-		canDrop = true;
+-	}
+-	if(canDrop)
+-	{
+-		int ix = x + XZOFFSET;
+-		int iz = z + XZOFFSET;
+-		// Check we're in range of the stored level
+-		if( ( ix < 0 ) || ( ix >= XZSIZE ) ) return;
+-		if( ( iz < 0 ) || ( iz >= XZSIZE ) ) return;
+-		int idx = ix * XZSIZE + iz;
+-		LevelChunk *chunk = cache[idx];
+-
+-		if(chunk)
+-		{
+-			m_toDrop.push_back(chunk);
+-		}
+-	}
++    size_t idx = (size_t)(x & (XZSIZE - 1)) * XZSIZE + (size_t)(z & (XZSIZE - 1));
++    LevelChunk *chunk = cache[idx];
++    if (chunk && chunk->x == x && chunk->z == z)
++    {
++        m_toDrop.push_back(chunk);
++    }
+ #endif
+ }
+ 
+@@ -135,17 +98,15 @@ LevelChunk *ServerChunkCache::create(int x, int z)
+ 	return create(x, z, false);
+ }
+ 
+-LevelChunk *ServerChunkCache::create(int x, int z, bool asyncPostProcess)	// 4J - added extra parameter
++LevelChunk *ServerChunkCache::create(int x, int z, bool asyncPostProcess)
+ {
+-	int ix = x + XZOFFSET;
+-	int iz = z + XZOFFSET;
+-	// Check we're in range of the stored level
+-	if( ( ix < 0 ) || ( ix >= XZSIZE ) ) return emptyChunk;
+-	if( ( iz < 0 ) || ( iz >= XZSIZE ) ) return emptyChunk;
+-	int idx = ix * XZSIZE + iz;
++			static int s_hitCount = 0;
++			if ((x == 512 || x == -513 || z == 512 || z == -513) && s_hitCount++ < 8)
++			printf("[SCC] range check fired: x=%d z=%d ix=%d iz=%d\n", x, z, x + XZOFFSET, z + XZOFFSET);
+ 
+-	LevelChunk *chunk = cache[idx];
+-	LevelChunk *lastChunk = chunk;
++    size_t idx = (size_t)(x & (XZSIZE - 1)) * XZSIZE + (size_t)(z & (XZSIZE - 1));
++    LevelChunk *chunk = cache[idx];
++    LevelChunk *lastChunk = chunk;
+ 
+ 	if( ( chunk == NULL ) || ( chunk->x != x ) || ( chunk->z != z ) )
+ 	{
+@@ -251,25 +212,17 @@ LevelChunk *ServerChunkCache::create(int x, int z, bool asyncPostProcess)	// 4J
+ // This is used when sharing server chunk data on the main thread
+ LevelChunk *ServerChunkCache::getChunk(int x, int z)
+ {
+-	int ix = x + XZOFFSET;
+-	int iz = z + XZOFFSET;
+-	// Check we're in range of the stored level
+-	if( ( ix < 0 ) || ( ix >= XZSIZE ) ) return emptyChunk;
+-	if( ( iz < 0 ) || ( iz >= XZSIZE ) ) return emptyChunk;
+-	int idx = ix * XZSIZE + iz;
+-
+-	LevelChunk *lc = cache[idx];
+-	if( lc )
+-	{
+-		return lc;
+-	}
+-
+-	if( level->isFindingSpawn || autoCreate )
+-	{
+-		return create(x, z);
+-	}
+-
+-	return emptyChunk;
++    size_t idx = (size_t)(x & (XZSIZE - 1)) * XZSIZE + (size_t)(z & (XZSIZE - 1));
++    LevelChunk *lc = cache[idx];
++    if (lc && lc->x == x && lc->z == z)
++    {
++        return lc;
++    }
++    if (level->isFindingSpawn || autoCreate)
++    {
++        return create(x, z);
++    }
++    return emptyChunk;
+ }
+ 
+ #ifdef _LARGE_WORLDS
+@@ -279,32 +232,24 @@ LevelChunk *ServerChunkCache::getChunk(int x, int z)
+ // As such it is really important that we don't return emptyChunk in these situations, when we actually still have the block/data/lighting in the unloaded cache
+ LevelChunk *ServerChunkCache::getChunkLoadedOrUnloaded(int x, int z)
+ {
+-	int ix = x + XZOFFSET;
+-	int iz = z + XZOFFSET;
+-	// Check we're in range of the stored level
+-	if( ( ix < 0 ) || ( ix >= XZSIZE ) ) return emptyChunk;
+-	if( ( iz < 0 ) || ( iz >= XZSIZE ) ) return emptyChunk;
+-	int idx = ix * XZSIZE + iz;
+-
+-	LevelChunk *lc = cache[idx];
+-	if( lc )
+-	{
+-		return lc;
+-	}
+-
+-	lc = m_unloadedCache[idx];
+-	if( lc )
+-	{
+-		return lc;
++    size_t idx = (size_t)(x & (XZSIZE - 1)) * XZSIZE + (size_t)(z & (XZSIZE - 1));
++    LevelChunk *lc = cache[idx];
++    if (lc && lc->x == x && lc->z == z)
++    {
++        return lc;
++    }
++    lc = m_unloadedCache[idx];
++    if (lc && lc->x == x && lc->z == z)
++    {
++        return lc;
++    }
++    if (level->isFindingSpawn || autoCreate)
++    {
++        return create(x, z);
++    }
++    return emptyChunk;
+ }
+ 
+-	if( level->isFindingSpawn || autoCreate )
+-	{
+-		return create(x, z);
+-	}
+-
+-	return emptyChunk;
+-}
+ #endif
+ 
+ // 4J Added //
+@@ -319,27 +264,31 @@ void ServerChunkCache::dontDrop(int x, int z)
+ LevelChunk *ServerChunkCache::load(int x, int z)
+ {
+     if (storage == NULL) return NULL;
+-
+     LevelChunk *levelChunk = NULL;
+ 
+ #ifdef _LARGE_WORLDS
+-	int ix = x + XZOFFSET;
+-	int iz = z + XZOFFSET;
+-	int idx = ix * XZSIZE + iz;
+-	levelChunk = m_unloadedCache[idx];
+-	m_unloadedCache[idx] = NULL;
+-	if(levelChunk == NULL)
++    size_t idx = (size_t)(x & (XZSIZE - 1)) * XZSIZE + (size_t)(z & (XZSIZE - 1));
++    levelChunk = m_unloadedCache[idx];
++    if (levelChunk != NULL && (levelChunk->x != x || levelChunk->z != z))
++    {
++        // Wrong chunk in this slot ù leave it alone, load from storage instead
++        levelChunk = NULL;
++    }
++    else
++    {
++        m_unloadedCache[idx] = NULL;
++    }
+ #endif
+-	{
+-		levelChunk = storage->load(level, x, z);
+-	}
++    if (levelChunk == NULL)
++    {
++        levelChunk = storage->load(level, x, z);
++    }
+     if (levelChunk != NULL)
+-	{
++    {
+         levelChunk->lastSaveTime = level->getTime();
+     }
+     return levelChunk;
+ }
+-
+ void ServerChunkCache::saveEntities(LevelChunk *levelChunk)
+ {
+     if (storage == NULL) return;
+@@ -485,30 +434,7 @@ void ServerChunkCache::postProcess(ChunkSource *parent, int x, int z )
+ 		chunk->terrainPopulated |= LevelChunk::sTerrainPopulatedFromHere;
+ 
+ 		// If we are an edge chunk, fill in missing flags from sides that will never post-process
+-		if(x == -XZOFFSET)						// Furthest west
+-		{
+-			chunk->terrainPopulated |= LevelChunk::sTerrainPopulatedFromW;
+-			chunk->terrainPopulated |= LevelChunk::sTerrainPopulatedFromSW;
+-			chunk->terrainPopulated |= LevelChunk::sTerrainPopulatedFromNW;
+-		}
+-		if(x == (XZOFFSET - 1 ))				// Furthest east
+-		{
+-			chunk->terrainPopulated |= LevelChunk::sTerrainPopulatedFromE;
+-			chunk->terrainPopulated |= LevelChunk::sTerrainPopulatedFromSE;
+-			chunk->terrainPopulated |= LevelChunk::sTerrainPopulatedFromNE;
+-		}
+-		if(z == -XZOFFSET)						// Furthest south
+-		{
+-			chunk->terrainPopulated |= LevelChunk::sTerrainPopulatedFromS;
+-			chunk->terrainPopulated |= LevelChunk::sTerrainPopulatedFromSW;
+-			chunk->terrainPopulated |= LevelChunk::sTerrainPopulatedFromSE;
+-		}
+-		if(z == (XZOFFSET - 1))					// Furthest north
+-		{
+-			chunk->terrainPopulated |= LevelChunk::sTerrainPopulatedFromN;
+-			chunk->terrainPopulated |= LevelChunk::sTerrainPopulatedFromNW;
+-			chunk->terrainPopulated |= LevelChunk::sTerrainPopulatedFromNE;
+-		}
++		
+ 
+ 		// Set flags for post-processing being complete for neighbouring chunks. This also performs actions if this post-processing completes
+ 		// a full set of post-processing flags for one of these neighbours.
+@@ -877,7 +803,7 @@ bool ServerChunkCache::tick()
+ 
+ 					int ix = chunk->x + XZOFFSET;
+ 					int iz = chunk->z + XZOFFSET;
+-					int idx = ix * XZSIZE + iz;
++					size_t idx = (size_t)(chunk->x & (XZSIZE - 1)) * XZSIZE + (size_t)(chunk->z & (XZSIZE - 1));
+ 					m_unloadedCache[idx] = chunk;
+ 					cache[idx] = NULL;
+ 				}
+@@ -955,7 +881,7 @@ int ServerChunkCache::runSaveThreadProc(LPVOID lpParam)
+ 		params->wakeEvent->WaitForSignal(INFINITE); //WaitForSingleObject(params->wakeEvent,INFINITE);
+ 		PIXEndNamedEvent();
+ 	}
+-
++	
+ 	//app.DebugPrintf("Thread is exiting as it has no chunk to process\n");
+ 
+ 	if(!params->useSharedThreadStorage)
+diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/AddIslandLayer.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/AddIslandLayer.cpp"
+index 21e9a96..1513cfb 100644
+--- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/AddIslandLayer.cpp"
++++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/AddIslandLayer.cpp"
+@@ -34,7 +34,7 @@ intArray AddIslandLayer::getArea(int xo, int yo, int w, int h)
+ 				if (n2 != 0 && nextRandom(odds++) == 0) swap = n2;
+ 				if (n3 != 0 && nextRandom(odds++) == 0) swap = n3;
+ 				if (n4 != 0 && nextRandom(odds++) == 0) swap = n4;
+-				if (nextRandom(3) == 0)
++				if (nextRandom(3) != 0)
+ 				{
+ 					result[x + y * w] = swap;
+ 				}
+@@ -46,7 +46,7 @@ intArray AddIslandLayer::getArea(int xo, int yo, int w, int h)
+ 			}
+ 			else if (c > 0 && (n1 == 0 || n2 == 0 || n3 == 0 || n4 == 0))
+ 			{
+-				if (nextRandom(5) == 0)
++				if (nextRandom(50) == 0)
+ 				{
+ 					if (c == Biome::iceFlats->id) result[x + y * w] = Biome::frozenOcean->id;
+ 					else result[x + y * w] = 0;
+diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/BiomeSource.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/BiomeSource.cpp"
+index b16efd3..974874a 100644
+--- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/BiomeSource.cpp"
++++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/BiomeSource.cpp"
+@@ -619,7 +619,7 @@ bool BiomeSource::getIsMatch(float *frac)
+ 		if(i == 15 || i == 17 || i == 18 || i == 19 || i == 22) continue;
+ 
+ 		// Consider 0.1% as being "present" - this equates an area of about 3 chunks
+-		if( frac[i] > 0.001f )
++		if( frac[i] > 0.0015f )
+ 		{
+ 			typeCount++;
+ 		}
+diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/C4JThread.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/C4JThread.cpp"
+index 4b9760c..566fa90 100644
+--- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/C4JThread.cpp"
++++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/C4JThread.cpp"
+@@ -20,7 +20,7 @@ std::vector<C4JThread*> C4JThread::ms_threadList;
+ CRITICAL_SECTION C4JThread::ms_threadListCS;
+ 
+ #ifdef _XBOX_ONE
+-	// 4J Stu - On XboxOne the main thread is not the one that does all the static init, so we have to set this up later
++	// 4J Stu - On XboxOne the mai3n thread is not the one that does all the static init, so we have to set this up later
+ C4JThread *C4JThread::m_mainThread = NULL;
+ 
+ void C4JThread::StaticInit()
+@@ -606,7 +606,7 @@ DWORD C4JThread::Event::WaitForSignal( int timeoutMs )
+ 
+ C4JThread::EventArray::EventArray( int size, EMode mode/* = e_modeAutoClear*/)
+ {
+-	assert(size<32);
++	assert(size<64);
+ 	m_size = size;
+ 	m_mode = mode;
+ #ifdef __PS3__
+diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/ChunkSource.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/ChunkSource.h"
+index 242f30a..3185024 100644
+--- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/ChunkSource.h"
++++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/ChunkSource.h"
+@@ -7,9 +7,9 @@ class TilePos;
+ // The maximum number of chunks that we can store
+ #ifdef _LARGE_WORLDS
+ // 4J Stu - Our default map (at zoom level 3) is 1024x1024 blocks (or 64 chunks)
+-#define LEVEL_MAX_WIDTH (5*64) //(6*54)
++#define LEVEL_MAX_WIDTH (400000*64) //(6*54)
+ #else
+-#define LEVEL_MAX_WIDTH 54
++#define LEVEL_MAX_WIDTH 400000*64
+ #endif
+ #define LEVEL_MIN_WIDTH 54
+ #define LEVEL_LEGACY_WIDTH 54
+diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/IslandLayer.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/IslandLayer.cpp"
+index b502f38..17fc9d3 100644
+--- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/IslandLayer.cpp"
++++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/IslandLayer.cpp"
+@@ -13,7 +13,7 @@ intArray IslandLayer::getArea(int xo, int yo, int w, int h)
+ 		for (int x = 0; x < w; x++)
+ 		{
+ 			initRandom(xo + x, yo + y);
+-			result[x + y * w] = (nextRandom(10) == 0) ? 1 : 0;
++			result[x + y * w] = (nextRandom(6) == 0) ? 1 : 0;
+ 		}
+ 	}
+ 	// if (0, 0) is located here, place an island
+diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/Level.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/Level.cpp"
+index 4b6a64f..897e63e 100644
+--- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/Level.cpp"
++++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/Level.cpp"
+@@ -1284,7 +1284,7 @@ int Level::getBrightness(LightLayer::variety layer, int x, int y, int z)
+ 	if( ( ix < 0 ) || ( ix >= chunkSourceXZSize ) ) return 0;
+ 	if( ( iz < 0 ) || ( iz >= chunkSourceXZSize ) ) return 0;
+ 	int idx = ix * chunkSourceXZSize + iz;
+-	LevelChunk *c = chunkSourceCache[idx];
++	LevelChunk *c = getChunk(x >> 4, z >> 4);
+ 
+ 	if( c == NULL ) return (int)layer;
+ 
+@@ -1333,7 +1333,7 @@ void Level::getNeighbourBrightnesses(int *brightnesses, LightLayer::variety laye
+ 		}
+ 
+ 		int idx = ix * chunkSourceXZSize + iz;
+-		LevelChunk *c = chunkSourceCache[idx];
++		LevelChunk *c = getChunk(x >> 4, z >> 4);
+ 
+ 		// 4J Stu - The java LightLayer was an enum class type with a member "surrounding" which is what we
+ 		// were returning here. Surrounding has the same value as the enum value in our C++ code, so just cast
+@@ -1833,7 +1833,7 @@ AABBList *Level::getCubes(shared_ptr<Entity> source, AABB *box, bool noEntities,
+ 	int z0 = Mth::floor(box->z0);
+ 	int z1 = Mth::floor(box->z1 + 1);
+ 
+-	int maxxz = ( dimension->getXZSize() * 16 ) / 2;
++	int maxxz = 0x3fffffff;
+ 	int minxz = -maxxz;
+ 	for (int x = x0; x < x1; x++)
+ 		for (int z = z0; z < z1; z++)
+diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/LiquidTileDynamic.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/LiquidTileDynamic.cpp"
+index 14a93b9..de63711 100644
+--- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/LiquidTileDynamic.cpp"
++++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/LiquidTileDynamic.cpp"
+@@ -321,10 +321,7 @@ bool LiquidTileDynamic::canSpreadTo(Level *level, int x, int y, int z)
+ 	// dynamic, and added to the pending ticks array.
+ 	int xc = x >> 4;
+ 	int zc = z >> 4;
+-	int ix = xc + (level->chunkSourceXZSize/2);
+-	int iz = zc + (level->chunkSourceXZSize/2);
+-	if( ( ix < 0 ) || ( ix >= level->chunkSourceXZSize ) ) return false;
+-	if( ( iz < 0 ) || ( iz >= level->chunkSourceXZSize ) ) return false;
++
+ 
+     Material *target = level->getMaterial(x, y, z);
+     if (target == material) return false;
+diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/NetherBridgePieces.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/NetherBridgePieces.cpp"
+index 9a795e7..151b097 100644
+--- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/NetherBridgePieces.cpp"
++++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/NetherBridgePieces.cpp"
+@@ -253,7 +253,7 @@ bool NetherBridgePieces::NetherBridgePiece::isOkBox(BoundingBox *box, StartPiece
+ 	if(box != NULL)
+ 	{
+ 		if( box->y0 > LOWEST_Y_POSITION ) bIsOk = true;
+-		int xzSize = (startPiece->m_level->getLevelData()->getXZSize() / startPiece->m_level->getLevelData()->getHellScale()); //HellRandomLevelSource::XZSIZE;
++		int xzSize = (startPiece->m_level->getLevelData()->getXZSize() / startPiece->m_level->getLevelData()->getHellScale()); 
+ 		int blockMin = -( (xzSize << 4) / 2) + 1;
+ 		int blockMax = ( (xzSize << 4) / 2 ) - 1;
+ 
+diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/RandomLevelSource.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/RandomLevelSource.cpp"
+index 4e26134..ea5f117 100644
+--- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/RandomLevelSource.cpp"
++++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/RandomLevelSource.cpp"
+@@ -152,69 +152,17 @@ void RandomLevelSource::prepareHeights(int xOffs, int zOffs, byteArray blocks)
+                         double val = _s0;
+                         double vala = (_s1 - _s0) * zStep;
+ 						val -= vala;
+-                        for (int z = 0; z < CHUNK_WIDTH; z++)
++                                                for (int z = 0; z < CHUNK_WIDTH; z++)
+ 						{
+-							///////////////////////////////////////////////////////////////////
+-							// 4J - add this chunk of code to make land "fall-off" at the edges of
+-							// a finite world - size of that world is currently hard-coded in here
+-							const int worldSize = m_XZSize * 16;
+-							const int falloffStart = 32;			// chunks away from edge were we start doing fall-off
+-							const float falloffMax = 128.0f;			// max value we need to get to falloff by the edge of the map
+-							
+-							int xxx = ( ( xOffs * 16 ) + x + ( xc * CHUNK_WIDTH ) );
+-							int zzz = ( ( zOffs * 16 ) + z + ( zc * CHUNK_WIDTH ) );
+-
+-							// Get distance to edges of world in x
+-							int xxx0 = xxx + ( worldSize / 2 );
+-							if( xxx0 < 0 ) xxx0 = 0;
+-							int xxx1 = ( ( worldSize / 2 ) - 1 ) - xxx;
+-							if( xxx1 < 0 ) xxx1 = 0;
+-
+-							// Get distance to edges of world in z
+-							int zzz0 = zzz + ( worldSize / 2 );
+-							if( zzz0 < 0 ) zzz0 = 0;
+-							int zzz1 = ( ( worldSize / 2 ) - 1 ) - zzz;
+-							if( zzz1 < 0 ) zzz1 = 0;
+-
+-							// Get min distance to any edge
+-							int emin = xxx0;
+-							if (xxx1 < emin ) emin = xxx1;
+-							if (zzz0 < emin ) emin = zzz0;
+-							if (zzz1 < emin ) emin = zzz1;
+-
+-							float comp = 0.0f;
+-
+-							// Calculate how much we want the world to fall away, if we're in the defined region to do so
+-							if( emin < falloffStart )
+-							{
+-								int falloff = falloffStart - emin;
+-								comp = ((float)falloff / (float)falloffStart ) * falloffMax;
+-							}
+-							// 4J - end of extra code
+-							///////////////////////////////////////////////////////////////////
+-
+-							// 4J - slightly rearranged this code (as of java 1.0.1 merge) to better fit with
+-							// changes we've made edge-of-world things - original sets blocks[offs += step] directly
+-							// here rather than setting a tileId
++							// infinite world: no edge falloff, no edge column
+ 							int tileId = 0;
+-							// 4J - this comparison used to just be with 0.0f but is now varied by block above
+-                            if ((val += vala) > comp)
++							if ((val += vala) > 0.0f)
+ 							{
+-                                tileId = (byte) Tile::rock_Id;
+-                            }
++								tileId = (byte) Tile::rock_Id;
++							}
+ 							else if (yc * CHUNK_HEIGHT + y < waterHeight)
+ 							{
+-                                tileId = (byte) Tile::calmWater_Id;
+-                            }
+-
+-							// 4J - more extra code to make sure that the column at the edge of the world is just water & rock, to match the infinite sea that
+-							// continues on after the edge of the world.
+-
+-							if( emin == 0 )
+-							{
+-								// This matches code in MultiPlayerChunkCache that makes the geometry which continues at the edge of the world
+-								if( yc * CHUNK_HEIGHT + y <= ( level->getSeaLevel() - 10 ) ) tileId = Tile::rock_Id;
+-								else if( yc * CHUNK_HEIGHT + y < level->getSeaLevel() ) tileId = Tile::calmWater_Id;
++								tileId = (byte) Tile::calmWater_Id;
+ 							}
+ 
+ 							blocks[offs += step] = tileId;
+diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/StructureFeature.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/StructureFeature.cpp"
+index 5e8489f..09ff8f0 100644
+--- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/StructureFeature.cpp"
++++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/StructureFeature.cpp"
+@@ -7,62 +7,63 @@
+ #include "net.minecraft.world.level.h"
+ #include "LevelData.h"
+ 
++StructureFeature::StructureFeature()
++{
++	InitializeCriticalSection(&m_csStructures);
++}
++
+ StructureFeature::~StructureFeature()
+ {
+ 	for( AUTO_VAR(it, cachedStructures.begin()); it != cachedStructures.end(); it++ )
+ 	{
+ 		delete it->second;
+ 	}
++	DeleteCriticalSection(&m_csStructures);
+ }
+ 
+ void StructureFeature::addFeature(Level *level, int x, int z, int xOffs, int zOffs, byteArray blocks)
+ {
+-    // this method is called for each chunk within 8 chunk's distance from
+-    // the chunk being generated, but not all chunks are the sources of
+-    // structures
+-
++	EnterCriticalSection(&m_csStructures);
+ 	if (cachedStructures.find(ChunkPos::hashCode(x, z)) != cachedStructures.end())
+ 	{
+-        return;
+-    }
+-
+-    // clear random key
+-    random->nextInt();
+-	// 4J-PB - want to know if it's a superflat land, so we don't generate so many villages - we've changed the distance required between villages on the xbox
+-    if (isFeatureChunk(x, z,level->getLevelData()->getGenerator() == LevelType::lvl_flat))
++		LeaveCriticalSection(&m_csStructures);
++		return;
++	}
++	random->nextInt();
++	if (isFeatureChunk(x, z, level->getLevelData()->getGenerator() == LevelType::lvl_flat))
+ 	{
+-        StructureStart *start = createStructureStart(x, z);
+-        cachedStructures[ChunkPos::hashCode(x, z)] = start;
+-    }
++		StructureStart *start = createStructureStart(x, z);
++		cachedStructures[ChunkPos::hashCode(x, z)] = start;
++	}
++	LeaveCriticalSection(&m_csStructures);
+ }
+ 
+ bool StructureFeature::postProcess(Level *level, Random *random, int chunkX, int chunkZ)
+ {
+-	// 4J Stu - The x and z used to be offset by (+8) here, but that means we can miss out half structures on the edge of the world
+-	// Normal feature generation offsets generation by half a chunk to ensure that it can generate the entire feature in chunks already created
+-	// Structure features don't need this, as the PlaceBlock function only places blocks inside the BoundingBox specified, and parts
+-	// of a struture piece can be added in more than one post-process call
+-    int cx = (chunkX << 4); // + 8;
+-    int cz = (chunkZ << 4); // + 8;
+-
+-    bool intersection = false;
++	int cx = (chunkX << 4);
++	int cz = (chunkZ << 4);
++
++	vector<StructureStart *> starts;
++	EnterCriticalSection(&m_csStructures);
+ 	for( AUTO_VAR(it, cachedStructures.begin()); it != cachedStructures.end(); it++ )
+ 	{
+-		StructureStart *structureStart = it->second;
++		if( it->second != NULL ) starts.push_back(it->second);
++	}
++	LeaveCriticalSection(&m_csStructures);
+ 
+-        if (structureStart->isValid())
++	bool intersection = false;
++	for( unsigned int i = 0; i < starts.size(); i++ )
++	{
++		StructureStart *structureStart = starts[i];
++		if (structureStart->isValid() && structureStart->getBoundingBox()->intersects(cx, cz, cx + 15, cz + 15))
+ 		{
+-            if (structureStart->getBoundingBox()->intersects(cx, cz, cx + 15, cz + 15))
+-			{
+-				BoundingBox *bb = new BoundingBox(cx, cz, cx + 15, cz + 15);
+-                structureStart->postProcess(level, random, bb);
+-				delete bb;
+-                intersection = true;
+-            }
+-        }
+-    }
+-
+-    return intersection;
++			BoundingBox *bb = new BoundingBox(cx, cz, cx + 15, cz + 15);
++			structureStart->postProcess(level, random, bb);
++			delete bb;
++			intersection = true;
++		}
++	}
++	return intersection;
+ }
+ 
+ bool StructureFeature::isIntersection(int cellX, int cellZ)
+diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/StructureFeature.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/StructureFeature.h"
+index 642e6aa..8f8eb4f 100644
+--- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/StructureFeature.h"
++++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/StructureFeature.h"
+@@ -19,6 +19,7 @@ protected:
+ 	unordered_map<__int64, StructureStart *> cachedStructures;
+ 
+ public:
++	StructureFeature();
+ 	~StructureFeature();
+ 
+ 	virtual void addFeature(Level *level, int x, int z, int xOffs, int zOffs, byteArray blocks);
+@@ -55,4 +56,6 @@ protected:
+      * @return
+      */
+     virtual StructureStart *createStructureStart(int x, int z) = 0;
++
++	CRITICAL_SECTION m_csStructures;
+ };

@@ -1,41 +1,56 @@
-# LCE Large Worlds (64-bit goal)
+# LCE Large Worlds
 
-Source patches for Minecraft Legacy Console Edition aimed at removing the original world size limits and eventually supporting signed 64-bit coordinates, making the worlds essentially infinite. With added biome generation tweaks to prevent the world just being an ocean.
+Source patches for Minecraft Legacy Console Edition that remove the original world-size limits and make worlds effectively unbounded up to ±2,000,000,000 blocks (the int tile-coordinate limit). Includes biome-generation tweaks so the world isn't mostly ocean.
+
+True signed 64-bit coordinates are deferred: tile positions, chunk keys and packets are all 32-bit int, so ±2³¹ is the practical ceiling for now.
 
 ## Current Status
 
 | Goal | Status |
 |------|--------|
-| Remove original world boundaries (>5120×5120) | Done |
-| Survive past signed 32-bit limits without major artifacts | In progress |
-| True signed 64-bit world coordinates | Planned |
-| Fix Perlin noise overflow / generation issues | Planned |
-| Stable Far Lands | Planned |
+Remove original world boundaries (>5120×5120) |	Done
+Survive past the signed 32-bit coordinate limit without major artifacts |	Deferred (limit set at ±2,000,000,000)
+Float-precision fixes (camera, chunk geometry, culling) up to the limit |	Done on PC, see Patch 3
+Fix Perlin noise overflow / generation issues |	In progress
+Stable Far Lands | Planned |
+True signed 64-bit world coordinates |	Deferred 
+PS3 / other consoles |	Not ported yet
 
-## Patch 1 - Sliding Window + Modular Indexing
+## Patches
 
-- Converts `MultiPlayerChunkCache` and `ServerChunkCache` to a fixed 1024×1024 sliding window using bitmask indexing
-- Rewrites `LevelRenderer` global chunk indexing to use modular arithmetic
-- Raises concurrent chunk rebuild limit and command buffer size
-- Adds a critical section around structure feature caching for thread safety
-- Uses `VirtualAlloc` for the large cache arrays + some null safety fixes
+The n-th patches contain their previous patches as well (so patch 2 includes patch 1).
 
-Issues:
-- Actual 64-bit coordinates
-- Perlin noise / generation fixes | Fixed |
-- Far Lands stability 
-- Physics and rendering pipelines
+# Patch 1: Sliding window + modular indexing
+Converts MultiPlayerChunkCache and ServerChunkCache to a fixed 1024×1024 sliding window using bitmask indexing.
+Rewrites LevelRenderer global chunk indexing to use modular arithmetic.
+Raises the concurrent chunk-rebuild limit and command-buffer size.
+Adds a critical section around structure-feature caching for thread safety.
+Uses VirtualAlloc for the large cache arrays, plus some null-safety fixes.
 
-## Patch 2 - Server and Client Chunk Cache & 64bit Migration
+# Patch 2: Server/client chunk cache and 64-bit data migration
+Server uses a wrapped ring buffer; client uses an LRU cache (`std::unordered_map`) to cut memory overhead and collisions.
+Updates world dimensions in `LevelData`, data types (`__int64`), NBT saving and coordinate limits to support values up to 2,000,000,000 blocks.
+Resolves an infinite generation loop in structures, fixes negative lighting bounds, and removes rendering and network crashes past 32 million XZ, the old hard-coded limit by Notch to prevent DoS attacks in a very early version of the game. 4J used that old build as their reference.
+Removes the vanilla 32-million limit check, updates login/respawn packets, and adds safe coordinate clamping.
 
-- Migrates the server to a wrapped ring-buffer and the client to an LRU cache (`std::unordered_map`) to eliminate memory overhead and collisions.
-- Updates world dimensions in `LevelData`, data types (`__int64`), NBT saving, and coordinate limits to support values up to 2,000,000,000 blocks.
-- Resovles infinite generation loop in structures, fixed the negative lighting bounds, and eliminated rendering and network crashes past 32 million xz coordinates (hardcoded by Notch in a very early build).
-- Removes the vanilla 32-million hard limit check, updated login/respawn packets, and added safe coordinate clamping.
+# Patch 3: Large-world camera, geometry and culling precision (PC)
 
-Issues: 
-- Physics and rendering pipelines
-- Tick skew increasing with coordinates
+A `float` has 128-block resolution near 2·10⁹. This patch does the camera/chunk subtraction in double before narrowing to float:
+
+Chunk command buffers are baked relative to a 1024-block region (x & 1023); the draw loop applies (`regionOrigin - camera`) as a per chunk translation.
+Tesselator vertex/offset functions and `xo/yo/zo` use `double`; `TileRenderer` world-space geometry uses `double`.
+Gated by `LCE_CHUNK_RELATIVE_CAMERA` (defined in `LevelRenderer.h`; off for PS3, Vita, Orbis and Xbox).
+Manual step: in `TileRenderer.h`, change float x, float y, float z to double x, double y, double z in `tesselateTorch`, `tesselateCrossTexture`, `tesselateStemTexture`, `tesselateStemDirTexture`, `tesselateRowTexture`.
+Chunk clip boxes are stored chunk relative; `LevelRenderer::cull()` builds each camera-relative box in `double`. Fixes chunks flickering and see-through terrain at coordinates in the billions.
+
+## Known Issues
+Shorter effective view distance at roughly 50,000+ blocks (cause not yet found, no idea what it is).
+Frame-time cost at coordinates in the billions (needs profiling, possibly `MultiPlayerChunkCache`).
+Some tile renderers may still convert world coordinates to float (piston arms known); symptom is parts of blocks displaced by multiples of 128.
+Tick skew increasing with coordinates, so updates happen slowly while the world seems to run fine.
+Entity position packets may still use fixed-point `int` encodings that overflow far below 2·10⁹ (unverified).
+Entity spawning at large coordinates
+Possibly structure spawning as well I have not yet found any evidence of structures past the larger coordinates.
 
 ## Requirements
 

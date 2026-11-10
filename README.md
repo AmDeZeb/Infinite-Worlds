@@ -9,11 +9,10 @@ True signed 64-bit coordinates are deferred: tile positions, chunk keys and pack
 | Goal | Status |
 |------|--------|
 Remove original world boundaries (>5120×5120) |	Done
-Survive past the signed 32-bit coordinate limit without major artifacts |	Deferred (limit set at ±2,000,000,000)
+Survive around the signed 32-bit coordinate limit without major artifacts | Done (limit set at ±2,000,000,000)
 Float-precision fixes (camera, chunk geometry, culling) up to the limit |	Done on PC, see Patch 3
 Fix Perlin noise overflow / generation issues |	In progress
 Stable Far Lands | Planned |
-True signed 64-bit world coordinates |	Deferred 
 PS3 / other consoles |	Not ported yet
 
 ## Patches

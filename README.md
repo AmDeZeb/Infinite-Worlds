@@ -1,6 +1,6 @@
 # LCE Large Worlds
 
-Source patches for Legacy Console Edition that remove the original world-size limits and make worlds effectively unbounded up to ±2,000,000,000 blocks (the int tile-coordinate limit). Includes biome-generation tweaks so the world isn't mostly ocean.
+Source patches for Legacy Console Edition that remove the original world-size limits and make worlds effectively unbounded up to ±(2.147.483.647\blocks (the int tile-coordinate limit). Includes biome-generation tweaks so the world isn't mostly ocean. 
 
 True signed 64-bit coordinates are deferred: tile positions, chunk keys and packets are all 32-bit int, so ±2³¹ is the practical ceiling for now.
 

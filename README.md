@@ -1,6 +1,6 @@
 # LCE Large Worlds
 
-Source patches for Minecraft Legacy Console Edition that remove the original world-size limits and make worlds effectively unbounded up to ±2,000,000,000 blocks (the int tile-coordinate limit). Includes biome-generation tweaks so the world isn't mostly ocean.
+Source patches for Legacy Console Edition that remove the original world-size limits and make worlds effectively unbounded up to ±2,000,000,000 blocks (the int tile-coordinate limit). Includes biome-generation tweaks so the world isn't mostly ocean.
 
 True signed 64-bit coordinates are deferred: tile positions, chunk keys and packets are all 32-bit int, so ±2³¹ is the practical ceiling for now.
 
@@ -62,7 +62,7 @@ Currently tested against the one in this repo, any will do with working Windows 
 # 1. Get any  clean copy of the matching base source that supports Windows 
 
 # 2. Dry-run the patch
-git apply ./name.patch
+git apply --check ./name.patch
 
-# 3. Apply it (with Terminal active in your base source folder)
+# 3. Apply it (with Terminal active in your base source folder of course)
 git apply ./name.patch

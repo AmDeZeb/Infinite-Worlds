@@ -18,7 +18,7 @@ PS3 / other consoles |	Not ported yet
 
 ## Patches
 
-The n-th patches contain their previous patches as well (so patch 2 includes patch 1).
+The n-th patches contain their previous patches as well (so patch 2 includes patch 1, patch 3 includes patch 1 and 2 etc.).
 
 ### Patch 1: Sliding window + modular indexing
 Converts MultiPlayerChunkCache and ServerChunkCache to a fixed 1024×1024 sliding window using bitmask indexing.

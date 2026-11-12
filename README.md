@@ -1,6 +1,6 @@
 # LCE Large Worlds
 
-Source patches for Legacy Console Edition that remove the original world-size limits and make worlds effectively unbounded up to ±(2.147.483.647\blocks (the int tile-coordinate limit). Includes biome-generation tweaks so the world isn't mostly ocean. The 4J codebase is an absolute disaster to work with. I do not blame since Java to C++ direct translation WILL 100% no doubt cause a lot of unintended artifacts. The codebase was kinda taped together, and that was only possible due to the world size limit. Without that limit, you need to rewrite every single storage element, memory calling, guards, etc. 
+Source patches for Legacy Console Edition that remove the original world-size limits and make worlds effectively unbounded up to ±(2.147.483.647\blocks (the int tile-coordinate limit). Includes biome-generation tweaks so the world isn't mostly ocean. The 4J codebase is an absolute disaster to work with. I do not blame 4J at allsince Java to C++ direct translation WILL 100% no doubt cause a lot of unintended artifacts. If anything it's a miracle this even ran at 60fps on a PS3. The codebase was kinda taped together, and that was only possible due to the world size limit. Without that limit, you need to rewrite every single storage element, memory calling, guards, etc. 
 
 True signed 64-bit coordinates are deferred: tile positions, chunk keys and packets are all 32-bit int, so ±2³¹ is the practical ceiling for now.
 

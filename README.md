@@ -43,6 +43,15 @@ Gated by `LCE_CHUNK_RELATIVE_CAMERA` (defined in `LevelRenderer.h`; off for PS3,
 Manual step: in `TileRenderer.h`, change float x, float y, float z to double x, double y, double z in `tesselateTorch`, `tesselateCrossTexture`, `tesselateStemTexture`, `tesselateStemDirTexture`, `tesselateRowTexture`.
 Chunk clip boxes are stored chunk relative; `LevelRenderer::cull()` builds each camera-relative box in `double`. Fixes chunks flickering and see-through terrain at coordinates in the billions.
 
+### Patch 4: Hardening, memory safety and bug fixes
+Adds null/bounds guards on `Tile::tiles[]` across `Level.cpp`, `Region.cpp`, `Entity.cpp`, `ItemEntity.cpp`, `StructurePiece.cpp`, and `Chunk::rebuild` (which also gets a debug print and local `tileIds`).
+Protects `CompressedTileStorage`, `SparseDataStorage`, and `SparseLightStorage` against freed pointers via `isBad()` checks and a delayed-free queue on `read()` and destruction.
+Hardens `LevelChunk` with an `isDeleted` flag, safe destructor, `NULL` checks on upper/lower storage, broken sharing pointers in `unload()`, and stops `setBlocksAndData()` from deleting server-shared storage.
+Eliminates use-after-free crashes in `MultiPlayerChunkCache` by disabling eviction and moving replaced chunks to an `m_graveyard` (keeping full water-chunk setup), and comments out the unshare/compress loops in `MultiPlayerLevel`.
+Fixes `ServerChunkCache` slot-collision unloading, postprocess neighbour checks, lock acquisition (`drop`/`dontDrop`/`tick` with a >2,000 chunk drop threshold), unloaded-cache cleanup, and removes dead multithreaded save code.
+Resolves `ServerLevel` tick-list bugs (`tickPendingTicks`, `setTimeAndAdjustTileTicks`), adds update-thread `NULL` checks and destructor cleanup, de-duplicates `chunksToPoll`, raises `saveInterval` to 600, disables the aggressive `save()` chunk-drop loop, and adds a `[TPS]` logger to `MinecraftServer`.
+Fixes `RandomLevelSource::buildSurfaces` indexing (`x*16+z`), `PlayerChunkMap` and `TickNextTickData::hashCode` hashing, `LevelChunk::getBrightness` sky-exposed lighting, and routes `Level::getBrightness` / `getNeighbourBrightnesses` through `getChunk()`.
+
 ### Known Issues
 Shorter effective view distance at roughly 50,000+ blocks (cause not yet found, no idea what it is).
 Frame-time cost at coordinates in the billions (needs profiling, possibly `MultiPlayerChunkCache`).

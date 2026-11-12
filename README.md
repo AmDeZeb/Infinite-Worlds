@@ -87,4 +87,4 @@ Currently tested against the one in this repo, any will do with working Windows 
 git apply --check ./name.patch
 
 # 3. Apply it (with Terminal active in your base source folder of course)
-git apply ./name.patch
+git apply -p2 ./name.patch

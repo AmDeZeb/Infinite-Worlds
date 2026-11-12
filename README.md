@@ -53,13 +53,25 @@ Resolves `ServerLevel` tick-list bugs (`tickPendingTicks`, `setTimeAndAdjustTile
 Fixes `RandomLevelSource::buildSurfaces` indexing (`x*16+z`), `PlayerChunkMap` and `TickNextTickData::hashCode` hashing, `LevelChunk::getBrightness` sky-exposed lighting, and routes `Level::getBrightness` / `getNeighbourBrightnesses` through `getChunk()`.
 
 ### Known Issues
-Shorter effective view distance at roughly 50,000+ blocks (cause not yet found, no idea what it is).
-Frame-time cost at coordinates in the billions (needs profiling, possibly `MultiPlayerChunkCache`).
-Some tile renderers may still convert world coordinates to float (piston arms known); symptom is parts of blocks displaced by multiples of 128.
-Tick skew increasing with coordinates, so updates happen slowly while the world seems to run fine.
-Entity position packets may still use fixed-point `int` encodings that overflow far below 2·10⁹ (unverified).
-Entity spawning at large coordinates
-Possibly structure spawning as well I have not yet found any evidence of structures past the larger coordinates.
+1. Shorter effective view distance at roughly 50,000+ blocks (cause not yet found, no idea what it is)
+2. Frame-time cost at coordinates in the billions (needs profiling, possibly `MultiPlayerChunkCache`).
+3. Some tile renderers may still convert world coordinates to float (piston arms known); symptom is parts of blocks displaced by multiples of 128.
+4. Tick skew increasing with coordinates, so updates happen slowly while the world seems to run fine.
+5. Entity position packets may still use fixed-point `int` encodings that overflow far below 2·10⁹ (unverified).
+6. Entity spawning at large coordinates
+7. Possibly structure spawning as well I have not yet found any evidence of structures past the larger coordinates.
+
+
+### Issue Status
+| Issue | Status |
+|------|--------|
+1 |	Fixed (patch 4)
+2 | Fixed (patch 4)
+3 |	Fixed (patch 3)
+4 |	In progress
+5 | Fixed (patch 4)
+6 | Fixed (patch 4)
+7 |	Works (Stronghold, Jungle temple, Village)
 
 ## Requirements
 

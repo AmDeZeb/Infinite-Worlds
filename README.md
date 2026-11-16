@@ -23,30 +23,44 @@ PS3 / other consoles |	In progress |
 
 The n-th patches contain their previous patches as well (so patch 2 includes patch 1, patch 3 includes patch 1 and 2 etc.).
 
-### Patch 1(v0.0.1): Sliding window + modular indexing
+### Patch 1 (v0.0.1): Sliding window + modular indexing
 Converts MultiPlayerChunkCache and ServerChunkCache to a fixed 1024×1024 sliding window using bitmask indexing.
+
 Rewrites LevelRenderer global chunk indexing to use modular arithmetic.
+
 Raises the concurrent chunk-rebuild limit and command-buffer size.
+
 Adds a critical section around structure-feature caching for thread safety.
+
 Uses VirtualAlloc for the large cache arrays, plus some null-safety fixes.
 
-### Patch 2(v0.0.2): Server/client chunk cache and 64-bit data migration
+
+### Patch 2 (v0.0.2): Server/client chunk cache and 64-bit data migration
 Server uses a wrapped ring buffer; client uses an LRU cache (`std::unordered_map`) to cut memory overhead and collisions.
+
 Updates world dimensions in `LevelData`, data types (`__int64`), NBT saving and coordinate limits to support values up to 2,000,000,000 blocks.
-Resolves an infinite generation loop in structures, fixes negative lighting bounds, and removes rendering and network crashes past 32 million XZ, the old hard-coded limit by Notch to prevent DoS attacks in a very early version of the game. 4J used that old build as their reference.
+
+Resolves an infinite generation loop in structures, fixes negative lighting bounds, and removes rendering and network crashes past 32 million XZ, the old hard-coded limit by Notch to prevent DoS attacks in a very early version of the game. 
+4J used that old build as their reference.
+
 Removes the vanilla 32-million limit check, updates login/respawn packets, and adds safe coordinate clamping.
 
-### Patch 3(v0.0.3): Large-world camera, geometry and culling precision (PC)
+
+### Patch 3 (v0.0.3): Large-world camera, geometry and culling precision (PC)
 
 A `float` has 128-block resolution near 2·10⁹. This patch does the camera/chunk subtraction in double before narrowing to float:
 
 Chunk command buffers are baked relative to a 1024-block region (x & 1023); the draw loop applies (`regionOrigin - camera`) as a per chunk translation.
+
 Tesselator vertex/offset functions and `xo/yo/zo` use `double`; `TileRenderer` world-space geometry uses `double`.
+
 Gated by `LCE_CHUNK_RELATIVE_CAMERA` (defined in `LevelRenderer.h`; off for PS3, Vita, Orbis and Xbox).
+
 Manual step: in `TileRenderer.h`, change float x, float y, float z to double x, double y, double z in `tesselateTorch`, `tesselateCrossTexture`, `tesselateStemTexture`, `tesselateStemDirTexture`, `tesselateRowTexture`.
+
 Chunk clip boxes are stored chunk relative; `LevelRenderer::cull()` builds each camera-relative box in `double`. Fixes chunks flickering and see-through terrain at coordinates in the billions.
 
-### Patch 4(v0.0.4): Hardening, memory safety and bug fixes
+### Patch 4 (v0.0.4): Hardening, memory safety and bug fixes
 Adds null/bounds guards on `Tile::tiles[]` across `Level.cpp`, `Region.cpp`, `Entity.cpp`, `ItemEntity.cpp`, `StructurePiece.cpp`, and `Chunk::rebuild` (which also gets a debug print and local `tileIds`).
 Protects `CompressedTileStorage`, `SparseDataStorage`, and `SparseLightStorage` against freed pointers via `isBad()` checks and a delayed-free queue on `read()` and destruction.
 Hardens `LevelChunk` with an `isDeleted` flag, safe destructor, `NULL` checks on upper/lower storage, broken sharing pointers in `unload()`, and stops `setBlocksAndData()` from deleting server-shared storage.

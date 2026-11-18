@@ -94,6 +94,8 @@ Further hardens `SparseDataStorage` with Y-bound checks, invalid-pointer checks,
 
 Improves server tick handling by preventing duplicate chunk polling, adding bounds checks to the update-thread chunk list, and making pending tile tick processing safer. Adds periodic `[ticks]` diagnostics showing processed and dropped ticks and processing time, plus a `[TPS]` logger reporting average and maximum tick intervals and loaded chunk counts.
 
+Re-implements chunk eviction for future console support and to make sure long play sessions do not cause excessive memory usage. We are aiming for 256MB maximum. 
+
 ### Known Issues
 1. Shorter effective view distance at roughly 50,000+ blocks (cause not yet found, no idea what it is)
 2. Frame-time cost at coordinates in the billions (needs profiling, possibly `MultiPlayerChunkCache`).

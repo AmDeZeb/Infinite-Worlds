@@ -98,7 +98,7 @@ Improves server tick handling by preventing duplicate chunk polling, adding boun
 
 Re-implements chunk eviction for future console support and to make sure long play sessions do not cause excessive memory usage. We are aiming for 256MB maximum. 
 
-### Patch 6 (v0.2.0): Introduces chunk eviction logic
+### Patch 6 (v0.2.0): Introduces chunk eviction logic (First PoC for console ports!)
 
 Hooks the cache cleanup into the game loop. `Level::tick(shared_ptr<Entity>)` now calls `dimension->biomeSource->update()`, so the biome cache decay and eviction actually run during play. This is the part that stops biome data growing forever while you walk. Before this, nothing in these diffs drives `BiomeCache::update()` from the tick path. It was only a few Kb per chunk, but the less allocated and reserved RAM, the better, besides that it was an easy fix.
 

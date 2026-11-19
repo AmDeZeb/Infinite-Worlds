@@ -1,12 +1,13 @@
 # LCE Large Worlds
 
-Source patches for Legacy Console Edition that remove the original world-size limits and make worlds effectively unbounded up to ±2.147.483.647blocks (the int tile-coordinate limit). Includes biome-generation tweaks so the world isn't mostly ocean. The 4J codebase is an absolute disaster to work with. I do not blame 4J at allsince Java to C++ direct translation WILL 100% no doubt cause a lot of unintended artifacts. If anything it's a miracle this even ran at 60fps on a PS3. The codebase was kinda taped together, and that was only possible due to the world size limit. Without that limit, you need to rewrite every single storage element, memory calling, guards, etc. 
+Source patches for Legacy Console Edition that remove the original world-size limits and make worlds effectively unbounded up to ±2.147.483.647blocks (the int tile-coordinate limit). Includes biome-generation tweaks so the world isn't mostly ocean. The 4J codebase is an absolute disaster to work with. I do not blame 4J at allsince Java to C++ direct translation WILL 100% no doubt cause a lot of unintended artifacts. If anything it's a miracle this even ran at 60fps on a PS3. The codebase was kind of taped together, and that was only possible due to the world size limit. Without that limit, you need to rewrite every single storage element, memory calling, guards, etc. which is what we aim to do here.
 
 True signed 64-bit coordinates are deferred: tile positions, chunk keys and packets are all 32-bit int, so ±2³¹ is the practical ceiling for now.
 
 ## Current Status
 
 Patch 5 marks the first official playable build
+Patch 6 marks the first proof of concept for XBOX360/PS3 porting
 
 | Goal | Status |
 |------|--------|
@@ -15,8 +16,8 @@ Survive around the signed 32-bit coordinate limit without major artifacts | Done
 Float-precision fixes (camera, chunk geometry, culling) up to the limit |	Done
 Fix Perlin noise overflow / generation issues |	Done
 Fix world wide ticking and updates | Done
-Stable Far Lands | Done (through gen. mods |
-Play game start-to-finish w/ no bugs | In progress |
+Stable Far Lands | Done (through gen. mods) |
+Play game start-to-finish w/ no bugs | Done |
 PS3 / other consoles |	In progress |
 
 ## Patches
@@ -95,6 +96,14 @@ Further hardens `SparseDataStorage` with Y-bound checks, invalid-pointer checks,
 Improves server tick handling by preventing duplicate chunk polling, adding bounds checks to the update-thread chunk list, and making pending tile tick processing safer. Adds periodic `[ticks]` diagnostics showing processed and dropped ticks and processing time, plus a `[TPS]` logger reporting average and maximum tick intervals and loaded chunk counts.
 
 Re-implements chunk eviction for future console support and to make sure long play sessions do not cause excessive memory usage. We are aiming for 256MB maximum. 
+
+### Patch 6 (v0.2.0): Introduces chunk eviction logic
+
+Hooks the cache cleanup into the game loop. `Level::tick(shared_ptr<Entity>)` now calls `dimension->biomeSource->update()`, so the biome cache decay and eviction actually run during play. This is the part that stops biome data growing forever while you walk. Before this, nothing in these diffs drives `BiomeCache::update()` from the tick path. It was only a few Kb per chunk, but the less allocated and reserved RAM, the better, besides that it was an easy fix.
+
+Fixes `LevelChunk` initialisation. `sharingTilesAndData = false;` is now set at the top of `LevelChunk::init()` (next to `isDeleted = false;`) and at the start of the “load from save” constructor, both under `#ifdef SHARING_ENABLED`. It was previously set only at the end of the byteArray blocks constructor, so chunks built through the other paths had an uninitialised flag. That could trigger wrong share or unshare behaviour in `unload()`, the destructor and `setBlocksAndData()`. Two commented-out skyLight/blockLight lines were also removed.
+
+Re-enables the command-buffer debug print. In LevelRenderer::updateDirtyChunks() the /* ... */ around the throttled CBuffSize DebugPrintf is removed. It prints the command buffer size in MB every 100 calls. This is a diagnostic only, with no behavioural change, and you can re-comment it for release builds, release builds take it out anyway. 
 
 ### Known Issues
 1. Shorter effective view distance at roughly 50,000+ blocks (cause not yet found, no idea what it is)

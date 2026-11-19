@@ -6,8 +6,8 @@ True signed 64-bit coordinates are deferred: tile positions, chunk keys and pack
 
 ## Current Status
 
-Patch 5 marks the first official playable build
-Patch 6 marks the first proof of concept for XBOX360/PS3 porting
+Patch 5 marks the first official playable build on Windows!
+Patch 6 marks the first proof of concept for XBOX360/PS3 porting!
 
 | Goal | Status |
 |------|--------|

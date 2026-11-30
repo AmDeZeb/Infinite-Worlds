@@ -2,7 +2,7 @@
 
 Each patch contains all previous patches (patch 2 includes patch 1, patch 3 includes patches 1 and 2, and so on). Based on PC checkpoint 6 (v0.2.0).
 
-## PS3 Patch 2 (checkpoint 2): Hitch profiling, save/region hardening, second precision sweep and retuned caches
+## PS3 Patch 2 - Release 1 (checkpoint 2): Hitch profiling, save/region hardening, second precision sweep and retuned caches  (v1.0.0)
 
 ### Rendering and precision
 - Extends double-precision coordinate and offset fixes (`double` instead of `float` for `0.5f`-style offsets and locals) across 24 newly touched files, including `FallingTile`, `LiquidTile`, `MobSpawner` (`finalizeMobSettings` signature updated to `double xx, yy, zz`), `Path`, `PathFinder`, redstone/furnace tiles, beds, boats, buckets, mobs (`Blaze`, `Ghast`, `Zombie`), `DoorInteractGoal`, `EnchantmentTableEntity`, `SpikeFeature`, and entity packets.

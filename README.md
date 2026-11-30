@@ -8,12 +8,6 @@ True signed 64-bit coordinates are deferred: tile positions, chunk keys and pack
 
 ## Current Status
 
-Patch 5 marks the first official playable build on Windows!
-
-Patch 6 marks the first proof of concept for XBOX360/PS3 porting!
-
-Patch 1 - PS3 marks the first playable build on PS3!
-
 | Goal | Status |
 |------|--------|
 Remove original world boundaries (>5120×5120) |	Done
@@ -23,7 +17,7 @@ Fix Perlin noise overflow / generation issues |	Done
 Fix world wide ticking and updates | Done
 Stable Far Lands | Done (through gen. mods) |
 Play game start-to-finish w/ no bugs | Done |
-PS3 / other consoles |	Done |
+PS3 |	Done! |
 
 
 ### Known Issues

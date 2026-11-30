@@ -1,310 +1,70 @@
 # PS3 Port Changelog
 
-Changes needed to run the PC large-world patches on PS3. Each entry is one PS3 patch (checkpoint), newest first.
+Each patch contains all previous patches (patch 2 includes patch 1, patch 3 includes patches 1 and 2, and so on). Based on PC checkpoint 6 (v0.2.0).
 
-**Conventions**
-- PS3 patch N contains all earlier PS3 patches, and is based on a named PC patch.
-- Every entry uses the same sections, and any section with nothing to report is omitted:
-  **Scope**, **Platform gating**, **Compiler compatibility**, **Memory budget**, **Behaviour changes**, **Platform fixes**, **Diagnostics**, **Excluded from this patch**, **Not ported / differs from PC**, **Known issues**.
-- Tunable values live in the **Memory budget** table of each entry. A later entry only lists the rows that changed (patch 1 lists the full set).
-- Next entry: copy the template at the bottom of this file.
+## PS3 Patch 2 (checkpoint 2): Hitch profiling, save/region hardening, second precision sweep and retuned caches
 
----
+### Rendering and precision
+- Extends double-precision coordinate and offset fixes (`double` instead of `float` for `0.5f`-style offsets and locals) across 24 newly touched files, including `FallingTile`, `LiquidTile`, `MobSpawner` (`finalizeMobSettings` signature updated to `double xx, yy, zz`), `Path`, `PathFinder`, redstone/furnace tiles, beds, boats, buckets, mobs (`Blaze`, `Ghast`, `Zombie`), `DoorInteractGoal`, `EnchantmentTableEntity`, `SpikeFeature`, and entity packets.
+- Applies the same double-precision treatment in `TileRenderer` (torch, stem, stem-direction, row-texture and flower-pot tesselation) and `ItemFrameRenderer` / `FallingTileRenderer` translate offsets.
+- Expands the render grid from 16×16×16 to 34×34×16 (overworld), 22×22×16 (nether) and 16×16×16 (end), sets `PLAYER_VIEW_DISTANCE` to 6 (`PLAYER_RENDER_AREA` 144, `PlayerList` default view distance 6), and clamps requested render distance to `MAX_LEVEL_RENDER_SIZE[dim]`.
+- Sets fog start distance to `renderDistance` (was `5.0f`) and scales `GL_FOG_END` by 0.8 or 0.5 in the two branches.
+- Adds SPU chunk rebuild routing via `rebuild_SPU()` when `g_lceSpuRebuild` is set, sleeps `g_lceRebuildSleepMs` after non-urgent rebuilds, marks non-critical dirty chunks with `0x10000000` under `_CRITICAL_CHUNKS`, and removes `[DUP]` SPU and `RELATIVE_CAMERA` `printf` spam.
 
-## PS3 Patch 2 (checkpoint 2)
+### World, chunk handling and networking
+- Rewrites `ServerChunkCache` unloading and saving (gated under `_LARGE_WORLDS || __PS3__`): saves dirty chunks (`shouldSave(false)`) just before deleting them from the unloaded cache or drop queue, processes up to 4 dropped chunks per tick under `m_csLoadCreate`, saves entities for parked chunks on flush, and clamps save-all progress counts to at least 1. Increases `UNLOADED_KEEP_MS` from 1000 to 20000, `UNWATCHED_DROP_RADIUS` from 12 to 18, and `purgeUnloaded` interval from 1000 ms to 2000 ms.
+- Adds a lockless 64×64 direct-mapped fast cache (`x & 63`, `z & 63`, published with `__lwsync()`) in front of `MultiPlayerChunkCache`'s locked map, removes periodic `lastAccessTick` refreshes, and retunes cache limits (`MAX_CACHED_CHUNKS` 64 → 196, `EVICT_RADIUS` 24 → 14, `DROPPED_EVICT_DELAY_MS` 2000 → 5000, `EVICT_SCAN_INTERVAL_MS` 500 → 2000, `MAX_EVICTIONS_PER_SCAN` 128 → 8, `GRAVEYARD_GRACE_MS` 2000 → 3000).
+- Updates `MultiPlayerLevel` so the re-entry loop erases processed entries and skips removed entities, `entityRemoved` cleans up `reEntries` / `forced` / `entitiesById`, and `doSetTileAndData` keeps host-only `sendTileUpdated` and `tileUpdated` calls.
+- Rewrites `Level.cpp` per-thread lighting cache around position-tagged entries with write-back on eviction, cached blocking/emission values, queued-brightness propagation in `checkLight`, and an early-out for `block >= 15`. `LevelChunk` now reads block IDs once into a `static __thread` scratch buffer (`LC_TLS_BUF`) during emissive scans and chest-orientation fix-ups.
+- Replaces `LiquidTileDynamic` slope search with a depth-pruned search capped at depth 4 (`getSlopeDistancePruned`, `isBlockedOrSource`) and guards flow checks outside loaded chunks and build height.
+- Adds client-side landing scans (`yo` to `y`), `cancelDrop` support, aux-value drops and 255-clamped `Time` NBT tags to `FallingTile`, plus bounds/NULL guards in `HeavyTile::isFree` and `y > 0` checks in `checkSlide`.
+- Converts `coord * 32` via `toWrappedFixedPoint` (64-bit floor wrapped to 32-bit) in `AddExperienceOrbPacket`, `AddGlobalEntityPacket` and `TeleportEntityPacket` to prevent integer overflow far from origin.
+- Raises `IslandLayer` land chance from 1 in 6 to 2 in 5 (`nextRandom(5) < 2`), allows up to 50% ocean in `BiomeSource::getIsMatch` (was 15%), and raises `Options` default `flySpeed` from 1 to 8.0f.
+- Pops incoming packets one by one under `incoming_cs` in `Connection::tick` and caps client-side packet handling on PS3 to 8 ms per tick (`LCE_PACKET_BUDGET_US`) once `app.GetGameStarted()` is true.
 
-**Based on:** PC checkpoint 6 (v0.2.0), carried over from patch 1. The patch itself does not name a newer PC base, so confirm this if the PC side moved.
-
-**Theme:** frame-hitch profiling, save-file and region-file hardening, a second double-precision sweep, and retuned view distance, render grid and chunk caches.
-
-### Scope
-
-| | PS3 patch 1 | PS3 patch 2 |
-|---|---|---|
-| Files touched | 116 (115 modified + `MemLog.h`) | 150 (148 modified + `FileLog.h` + `MemLog.h`) |
-| Unchanged since patch 1 | n/a | 82 (81 modified + `MemLog.h`) |
-| Changed since patch 1 | n/a | 31 |
-| Newly touched | n/a | 37 (36 modified + new `FileLog.h`) |
-| Dropped | n/a | 3 |
-
-Method: per-file blob hashes compared first, then added and removed lines per file. `PS3_GAME/` (1176 files) is identical in both patches and is not counted, as in patch 1. The PC patch was not supplied for this entry, so the "identical to PC / differs / PS3-only" split from patch 1 is not recomputed.
-
-**Changed since patch 1 (31):**
-- **Rendering and client loop:** `LevelRenderer.cpp/.h`, `GameRenderer.cpp`, `Minecraft.cpp`, `TileRenderer.cpp`, `Chunk.cpp`, `ClientConnection.cpp`, `Consoles_App.cpp`.
-- **Chunk caches and levels:** `ServerChunkCache.cpp/.h`, `MultiPlayerChunkCache.cpp/.h`, `MultiPlayerLevel.cpp`, `Level.cpp`, `LevelChunk.cpp/.h`, `SparseDataStorage.cpp`.
-- **Server and players:** `MinecraftServer.cpp`, `PlayerList.cpp`, `ServerPlayer.cpp`, `Player.cpp`.
-- **Platform and save:** `Ps3Stubs.cpp`, `PS3_Minecraft.cpp`, `ConsoleSaveFileOriginal.cpp`.
-- **World and entities:** `LiquidTileDynamic.cpp`, `HeavyTile.cpp`, `EggTile.cpp`, `PrimedTnt.cpp`, `TeleportEntityPacket.cpp`, `BiomeSource.cpp`, `IslandLayer.cpp`.
-
-**Newly touched (37):**
-- **Save and region storage:** `RegionFile.cpp`, `RegionFileCache.cpp/.h`, `McRegionChunkStorage.cpp/.h`, `ConsoleSaveFileInputStream.cpp`, `ConsoleSaveFileOutputStream.cpp`.
-- **Double-precision sweep (24 files):** `FallingTile.cpp`, `LiquidTile.cpp`, `MobSpawner.cpp/.h`, `Path.cpp`, `PathFinder.cpp`, `TorchTile.cpp`, `DiodeTile.cpp`, `FurnaceTile.cpp`, `NotGateTile.cpp`, `BedItem.cpp`, `BedTile.cpp`, `BoatItem.cpp`, `BucketItem.cpp`, `Blaze.cpp`, `Ghast.cpp`, `Zombie.cpp`, `DoorInteractGoal.cpp`, `EnchantmentTableEntity.cpp`, `SpikeFeature.cpp`, `AddExperienceOrbPacket.cpp`, `AddGlobalEntityPacket.cpp`, `FallingTileRenderer.cpp`, `ItemFrameRenderer.cpp`.
-- **Client and networking:** `Connection.cpp`, `SoundEngine.cpp`, `UIController.cpp`, `Options.cpp`, `Console_Utils.cpp`.
-- **New file:** `FileLog.h`.
-
-### Platform gating
-- `MinecraftServer::stopServer` now waits for the storage manager to go idle on PS3 too (`_DURANGO || __ORBIS__ || __PSVITA__ || __PS3__`) before levels are destroyed.
-- `ServerChunkCache`: the new save paths for parked (unloaded) chunks sit inside `_LARGE_WORLDS || __PS3__`.
-
-### Compiler compatibility
-- **Thread-local scratch buffers:** `LC_TLS_BUF` in `LevelChunk.h` is `static __thread` on PS3 and `static thread_local` elsewhere. `LevelChunk.cpp` uses it for the block-ID scratch buffer.
-- **Allocation pairs:** `delete [] inData.data` and `delete[] compData` now match their `new[]`. `ConsoleSaveFileOriginal` also deletes `allFilesInSave`.
-- **Declarations:** `ServerChunkCache.h` no longer re-declares `tick`, `shouldSave` and `gatherStats` in the large-world block (patch 1 had added them).
-- **Signatures:** `MobSpawner::finalizeMobSettings` takes `double xx, yy, zz` (header and source).
-- **Format specifiers:** the new timing logs print 64-bit values with `%llu` and explicit `unsigned long long` casts.
-- **`nullptr`:** one more `nullptr` became `NULL` in `Consoles_App.cpp`.
-
-### Memory budget
-Only rows that changed since patch 1. All other rows from patch 1 are unchanged, including the 40 MB command buffer, 1 concurrent rebuild, 64×64 `XZSIZE` and `MAX_VIEW_DISTANCE` 16.
-
-| Setting | PS3 patch 1 | PS3 patch 2 |
-|---|---|---|
-| `UNLOADED_KEEP_MS` (PS3) | 1000 | 20000 (same as non-PS3) |
-| `UNWATCHED_DROP_RADIUS` (PS3) | 12 | 18 (non-PS3 is 24) |
-| `purgeUnloaded` minimum interval | 1000 ms | 2000 ms |
-| `MultiPlayerChunkCache::MAX_CACHED_CHUNKS` | 64 | 196 |
-| `EVICT_RADIUS` | 24 | 14 |
-| `DROPPED_EVICT_DELAY_MS` | 2000 | 5000 |
-| `EVICT_SCAN_INTERVAL_MS` | 500 | 2000 |
-| `MAX_EVICTIONS_PER_SCAN` | 128 | 8 |
-| `GRAVEYARD_GRACE_MS` | 2000 | 3000 |
-| Render grid (overworld / nether / end) | 16 / 16 / 16 | 34 / 22 / 16 |
-| `PLAYER_VIEW_DISTANCE` (`_LARGE_WORLDS` / PS3) | 4 / 16 | 6 / 6 |
-| `PLAYER_RENDER_AREA` (PS3) | 256 | 144 (`6 * 6 * 4`) |
-| `PlayerList` default view distance | 4 | 6 |
-| `MultiPlayerChunkCache` fast cache (new) | n/a | 64×64 = 4096 chunk pointers |
-
-### Behaviour changes
-- **`ServerChunkCache` saving:**
-  - A chunk is saved only if `shouldSave(false)` is true (`save()`, `saveEntities()`, `setUnsaved(false)`), and the save now happens just before the chunk is deleted from the unloaded cache (destructor, `purgeUnloaded`) or unloaded from the drop queue.
-  - The drop queue is processed in a loop of up to 4 chunks per tick, with the pop done under `m_csLoadCreate`.
-  - The flush path also saves entities for parked chunks (`m_unloadedSince`), and the save-all progress count is clamped to at least 1 so progress cannot divide by zero.
-  - The "Compressing lighting/blocks" PIX marker is removed, along with the `[SCC-CREATE]` and `[SCC] client cache` logs.
-- **`MultiPlayerChunkCache`:** a direct-mapped fast cache (`x & 63`, `z & 63`) is checked before the locked map lookup. It is cleared on eviction, graveyard moves and removal, and published with `__lwsync()` on PS3. The periodic `lastAccessTick` refresh in lookups is gone.
-- **`MultiPlayerLevel`:**
-  - The re-entry loop now erases processed entries and skips removed entities.
-  - `entityRemoved` clears `reEntries`, `forced` and `entitiesById` for removed non-player entities.
-  - `doSetTileAndData` drops the 4J comments but keeps the host-only `sendTileUpdated` and `tileUpdated` calls for visually important changes.
-- **`Connection::tick`:** incoming packets are popped one at a time under `incoming_cs` (patch 1 batched them into a vector). On PS3, once the game has started, the client-side listener is limited to 8 ms of packet handling per tick (`LCE_PACKET_BUDGET_US`); the rest waits for the next tick. `ClientConnection` sets `g_lcePacketBudgetEnabled = app.GetGameStarted()`.
-- **Lighting (`Level.cpp`):**
-  - The per-thread light cache is rewritten around position-tagged entries with write-back on eviction, plus cached blocking and emission values.
-  - `checkLight` propagation is reworked to push neighbours with the brightness they were queued at, and the cache origin is stored in a meta slot.
-  - There is an early-out for `block >= 15`.
-  - `LevelChunk` reads block IDs once into a thread-local buffer instead of calling `get()` per block, in the emissive scan and the chest-orientation fix-up.
-- **Water flow (`LiquidTileDynamic`):** the slope search is replaced by a depth-pruned search capped at depth 4 (`getSlopeDistancePruned`, `isBlockedOrSource`). Flow checks return false outside loaded chunks and the build height.
-- **Falling blocks:**
-  - `FallingTile` gets a client-side landing scan between `yo` and `y`.
-  - It honours `cancelDrop`, drops with the block's aux value, and saves the `Time` tag clamped to 255.
-  - `HeavyTile::isFree` returns false for out-of-range or NULL tile IDs, and `checkSlide` requires `y > 0`.
-- **Fixed-point packets:** `AddExperienceOrbPacket`, `AddGlobalEntityPacket` and `TeleportEntityPacket` convert `coord * 32` through `toWrappedFixedPoint` (floor in 64-bit, then wrap to 32-bit) instead of an `int` conversion that overflows far from the origin.
-- **Second double-precision sweep:** `0.5f`-style offsets and `float` locals became `double` in 24 newly touched files (list under Scope). `TileRenderer` now has the same treatment for torch, stem, stem-direction, row-texture and flower-pot tesselation. `ItemFrameRenderer` and `FallingTileRenderer` compute their translate offsets in `double`.
-- **Rendering:**
-  - Fog start distance is `renderDistance` (was a fixed `5.0f`), and `GL_FOG_END` is scaled by 0.8 or 0.5 in the two branches.
-  - `LevelRenderer` clamps the requested render distance to `MAX_LEVEL_RENDER_SIZE[dim]`.
-  - Rebuilds can run on SPU through `rebuild_SPU()` when `g_lceSpuRebuild` is set, and sleep `g_lceRebuildSleepMs` after a rebuild when no chunk is very near.
-  - Under `_CRITICAL_CHUNKS`, dirty-chunk pushes carry a non-critical bit (`0x10000000`).
-  - The `[DUP]` SPU debug and the `RELATIVE_CAMERA` `printf`s are removed.
-- **World generation:**
-  - `IslandLayer` land chance goes from `nextRandom(6) == 0` (1 in 6, patch 1) to `nextRandom(5) < 2` (2 in 5).
-  - `BiomeSource::getIsMatch` allows up to 50% ocean (was 15%). The 0.0015 biome-presence threshold is unchanged from patch 1.
-- **Server shutdown and saves:** `stopServer` calls `McRegionChunkStorage::WaitForAllSaves()` after `saveAllChunks()`. `McRegionChunkStorage`'s destructor and `flush()` also wait.
-- **Defaults:** `Options` default `flySpeed` goes from 1 to 8.0f. This is not PS3-gated, so it applies to every platform in a shared tree.
-
-### Platform fixes
-- **`ConsoleSaveFileOriginal`:**
-  - Heap commits are bounds-checked against `MAX_PAGE_COUNT` and fail to NULL instead of asserting.
-  - A failed or corrupt decompress now zeroes the heap and writes a fresh header.
-  - Seek, read and write are clamped and checked (negative offsets, past-end writes, overflow of the needed heap size).
-  - Writes and reads wait for storage to go idle through a new `WaitForStorageIdleLocked` helper, which releases the save lock while it sleeps.
-  - The destructor waits for storage idle, decommits the heap and frees the file list.
-- **`RegionFile`:**
-  - Null and size guards throughout, and `close()` is idempotent.
-  - `write()` holds save access and releases it on every early exit.
-  - Sector scans and frees are bounds-checked.
-  - `writeFile` results are checked when growing the file, with `insertInitialSectors()` for an empty file.
-  - `compData` is freed on all paths.
-- **`RegionFileCache`:** a global critical section guards `_getRegionFile` and `_clear`. `Lock`, `Unlock` and `ScopedLock` are exposed, and a NULL save file returns NULL (size delta 0).
-- **`ConsoleSaveFileInputStream` / `OutputStream`:** byte counters are initialised and zero-length and NULL buffers are handled. The buffer argument is now `b.data` (it was `&b.data`), and the `assert` is now `offset <= b.length && length <= b.length - offset`.
-- **`Ps3Stubs.cpp`:**
-  - `DeleteCriticalSection` ignores NULL. On `0x8001000a` (busy) it locks for up to 50 ms, unlocks and retries instead of asserting.
-  - `VirtualAlloc` failures are also written through `FileLog`.
-- **`SoundEngine`:**
-  - The `m_bHeardTrackA` memset is fixed (`sizeof(bool) * (iEndMax + 1)`).
-  - Music paths are built in one place with a `PS3_MUSIC_SUBDIR` macro (default `"music/"`).
-  - A stream that fails to open logs, waits 5 s and returns to idle.
-  - The stream is closed only if it is open.
-- **`ServerPlayer`:** the `flags` bitset is zeroed (`memset(flags, 0, (2048 / 32) * sizeof(unsigned int))`).
+### Save, region and platform hardening
+- Hardens `ConsoleSaveFileOriginal`: bounds-checks heap commits against `MAX_PAGE_COUNT` (returning `NULL` instead of asserting), zeroes the heap and writes a fresh header on corrupt decompress, clamps seek/read/write offsets, waits for storage idle via `WaitForStorageIdleLocked` (releasing the save lock while sleeping), and cleans up memory and `allFilesInSave` in the destructor.
+- Hardens `RegionFile` and `RegionFileCache`: adds a global critical section (`Lock`, `Unlock`, `ScopedLock`) around `_getRegionFile` and `_clear`, makes `close()` idempotent, guards `write()` save access on all early exits, bounds-checks sector scans/frees, verifies `writeFile` growth with `insertInitialSectors()`, and frees `compData` on all paths.
+- Fixes `ConsoleSaveFileInputStream` and `OutputStream` byte counters, zero-length/NULL buffer checks, `b.data` buffer passing (was `&b.data`), and slice bounds assertions.
+- Updates `MinecraftServer::stopServer` to wait for storage idle on PS3 (`__PS3__`) and call `McRegionChunkStorage::WaitForAllSaves()` (also called in `McRegionChunkStorage` destructor and `flush()`).
+- Fixes `Ps3Stubs.cpp` `DeleteCriticalSection` to ignore `NULL` and retry busy mutexes (`0x8001000a`) for up to 50 ms instead of asserting, and logs `VirtualAlloc` failures to `FileLog`.
+- Fixes `SoundEngine` (`m_bHeardTrackA` memset size, unified `PS3_MUSIC_SUBDIR` path building, 5 s backoff on failed stream opens, closing only open streams) and zeroes `ServerPlayer::flags`.
+- Fixes `delete[]` mismatches (`inData.data`, `compData`), removes duplicate `ServerChunkCache.h` declarations, converts one remaining `nullptr` to `NULL` in `Consoles_App.cpp`, and updates 64-bit log format specifiers to `%llu`.
 
 ### Diagnostics
-- **`FileLog.h` (new):** `FileLog(fmt, ...)` writes to tty (`SYS_TTYP_USER1`) and appends to the first writable of `/dev_hdd0/tmp/mc_log.txt`, `/dev_usb000/mc_log.txt`, `/dev_hdd0/mc_log.txt`. Override with `FILELOG_PATHS`. Each call opens, appends and closes the file. Non-PS3 builds use `fopen` on the same paths.
-- **`FileLog` call sites:** startup checkpoints in `PS3_Minecraft.cpp` (`main start`, license check and loop), `[MEM after loadLevel]` in `MinecraftServer`, and `VirtualAlloc` failures.
-- **Hitch timers (PS3 only, via `app.DebugPrintf`):**
-
-  | Tag | Where | Threshold |
-  |---|---|---|
-  | `[MAIN-HITCH]`, `[MAIN-PERF]` | `PS3_Minecraft.cpp` main loop | `g_lceHitchMs`, plus a 2 s average/max report |
-  | `[RUN-HITCH]`, `[RUN-PERF]` | `Minecraft::run` | `g_lceHitchMs`, plus a 2 s report |
-  | `[TICK-HITCH]` | `Minecraft::tick` | 10 ms |
-  | `[CS-STALL]` | `m_setLevelCS` lock | 2 ms |
-  | `[GR-HITCH]`, `[SKYCULL]` | `GameRenderer` | `g_lceHitchMs` / 10 ms |
-  | `[MPLVL-HITCH]` | `MultiPlayerLevel::tick` | 10 ms |
-  | `[CONN-HITCH]`, `[CONN-FREE]`, `[CC-HITCH]`, `[TILEUPD-HITCH]` | `Connection` / `ClientConnection` | 10 ms / 5 ms / 10 ms / 10 ms |
-  | `[LIGHT-HITCH]` | `Level::checkLight` | 5 ms |
-  | `[UITICK-HITCH]`, `[UI-HITCH]` | `UIController`, main loop | 10 ms / 5 ms |
-  | `[MUSIC-HITCH]`, `[RUNMIDDLE-CALL]`, `[PAUSECHK-HITCH]` | main loop | 2 ms / 20 ms / 2 ms |
-
-- **`LevelRenderer` profiler:** `LCE_PERF_SCOPE` counters (cull, render check, entities, sky, clouds, dirty, rebuild) and `[HITCH]`/`[PERF]` reports. A config reader for `/dev_hdd0/game/NPEB01899/USRDIR/lce_cfg.txt` (path overridable with `LCE_CFG_FILE`) takes `spu_rebuild=`, `rebuild_sleep_ms=` and `hitch_ms=`. Defaults are 0, 0 and 40. Also prints the command-buffer size.
-
-### Excluded from this patch
-Three files from patch 1 are not in patch 2. Their patch 1 edits were whitespace or comment only, and they are back to the base: `Common/GameRules/ConsoleGenerateStructure.cpp`, `Windows64/Miles/include/mss.h`, `EnderDragon.cpp`.
+- Adds `FileLog.h` (`FileLog(fmt, ...)`), writing to `SYS_TTYP_USER1` and appending to `/dev_hdd0/tmp/mc_log.txt` (with USB/HDD fallbacks), hooked up at PS3 startup checkpoints, `[MEM after loadLevel]`, and `VirtualAlloc` failures.
+- Adds PS3 frame-hitch and subsystem timers (`[MAIN-HITCH]`, `[RUN-HITCH]`, `[TICK-HITCH]`, `[CS-STALL]`, `[GR-HITCH]`, `[MPLVL-HITCH]`, `[CONN-HITCH]`, `[LIGHT-HITCH]`, `[UITICK-HITCH]`, `[MUSIC-HITCH]`, etc.) and `LevelRenderer` `LCE_PERF_SCOPE` counters with an `lce_cfg.txt` runtime config loader (`spu_rebuild`, `rebuild_sleep_ms`, `hitch_ms`).
 
 ### Known issues
-- **All `app.DebugPrintf` output is off.** Both `CMinecraftApp::DebugPrintf` overloads and `DebugPrintf` in `Console_Utils.cpp` now start with an unconditional `return;`. Every `[…-HITCH]` and `[…-PERF]` line above prints nothing. The `FileLog("%s", buf)` added inside `CMinecraftApp::DebugPrintf` comes after the `return` and is unreachable. Only direct `FileLog()` calls reach the log, so the profiling in this patch needs a switch (a macro, say) before it is useful.
-- **Config file is never read.** `LcePerfReport()` and `LcePerfFrameGap()` are marked `unused` and have no call sites in the patch. `lce_cfg.txt` is therefore not read, `g_lceSpuRebuild` and `g_lceRebuildSleepMs` stay 0, `g_lceHitchMs` stays 40, and the `[PERF]` summary never prints.
-- **`DoorInteractGoal::tick` typo.** `newDoorDirX` is computed from `doorZ` instead of `doorX`. This was introduced by the double-precision sweep and skews the door-passing dot product.
-- **`PlayerList.cpp` view-distance block (since patch 1).** The `#if` is `defined(__PSVITA__) && defined(__PS3__)`, which can never be true, and the `#else` branch reads `viewDistance 10;` with no `=`. That branch does not compile on any build that reaches it. If PS3 builds do not define `_LARGE_WORLDS`, the new value of 6 never applies to them. Probably meant `||`.
-- **`MultiPlayerLevel.cpp` includes `<sys/sys_time.h>` unguarded.** It is a PS3-only header, so a shared or PC build breaks.
-- **`FileLog.h` include paths are inconsistent** (`"../../FileLog.h"`, `"..\Minecraft.Client\FileLog.h"`, `"FileLog.h"`). Check they resolve in a clean build without relying on extra include directories.
+- **DebugPrintf output is muted:** `CMinecraftApp::DebugPrintf` and `Console_Utils::DebugPrintf` currently start with an early `return;`, silencing all `[…-HITCH]`/`[…-PERF]` logs and making the trailing `FileLog` call inside `DebugPrintf` unreachable.
+- **Profiler config file is unused:** `LcePerfReport()` and `LcePerfFrameGap()` are marked `unused` with no call sites, so `lce_cfg.txt` is never read and `g_lceSpuRebuild`, `g_lceRebuildSleepMs` and `g_lceHitchMs` stay at defaults (`0`, `0`, `40`).
+- **`DoorInteractGoal::tick` typo:** `newDoorDirX` is computed from `doorZ` instead of `doorX`, skewing the door-passing dot product.
+- **`PlayerList.cpp` view-distance preprocessor bug (since patch 1):** `#if defined(__PSVITA__) && defined(__PS3__)` can never be true, and its `#else` branch has a syntax error (`viewDistance 10;` missing `=`).
+- **Unguarded PS3 header:** `MultiPlayerLevel.cpp` includes `<sys/sys_time.h>` without `#ifdef __PS3__`, breaking non-PS3 builds.
+- **Inconsistent `FileLog.h` include paths:** Mixed relative paths (`"../../FileLog.h"`, `"..\Minecraft.Client\FileLog.h"`, `"FileLog.h"`) may require extra include directories in clean builds.
 
----
+## PS3 Patch 1 (checkpoint 1): Initial PS3 port of PC large-world patches (v0.2.0)
 
-## PS3 Patch 1 (checkpoint 1)
+### Platform gating and carried-over PC work
+- Carries over 55 files unchanged from PC checkpoint 6 (v0.2.0), including double-precision `Tesselator`, `TileRenderer`, `TntRenderer`, wrapped entity networking (`TrackedEntity`, `ServerPlayer`, `ClientConnection`), `BiomeCache`, structure features, and 64-bit coordinate limits.
+- Expands 119 `#ifdef _LARGE_WORLDS` gates across 47 files to `#if defined(_LARGE_WORLDS) || defined(__PS3__)` so PS3 compiles the large-world chunk cache, packet, save, structure and UI paths.
+- Hides the world-size selector on PS3 in `UIScene_LaunchMoreOptionsMenu` (`LMO_WORLD_SIZE_UI` gated by `_LARGE_WORLDS && !__PS3__`).
+- Enables `LCE_CHUNK_RELATIVE_CAMERA` unconditionally in `LevelRenderer.h`, tracks `lastRX/RY/RZ` in `LevelRenderer.cpp` to pass `newRegion` into `RenderManager.CBuffCall()`, and disables SPU chunk rebuild paths (`#if defined __PS3__ && !defined DISABLE_SPU_CODE && 0`).
 
-**Based on:** PC checkpoint 6 (v0.2.0)
+### Compiler and PS3 SDK compatibility
+- Replaces C++11 lambdas with `static inline` helpers (`isSafePtr`, `isValidStoragePtr`, `isBadPtr`, `isLiquidTile`), replaces `auto` with `AUTO_VAR(...)` or explicit types, moves local structs into anonymous namespaces, and replaces `nullptr` with `NULL`.
+- Normalises 64-bit integer types (`int64_t` / `__uint64` via `<stdint.h>`), adds explicit `(__int64)` casts to `std::min`/`max` calls in `LevelData`, and fixes `_int64` to `__int64` in `DerivedLevelData::getXZSize`.
+- Wraps Windows SEH `__try`/`__except` blocks in `CompressedTileStorage` and `SparseDataStorage` with `#ifndef __PS3__`, substituting pointer sanity checks.
+- Replaces `thread_local` / Windows TLS with `pthread_key`/`pthread_once` for `Chunk::tileIds`, per-thread `Tesselator` initialisation (`Tesselator::CreateNewThreadStorage`), and `static __thread` fields in `BiomeDecorator`.
+- Implements 32/64-bit atomics in `ServerChunkCache` via `cellAtomic*` + `__lwsync` (`ps3_compat`), maps `Sleep()` to `sys_timer_usleep`, replaces `XMemSet128` in `RandomLevelSource` with `new[]`/`memset`/`delete[]`, and updates 64-bit log format specifiers to `%lld`.
 
-### Scope
+### Memory budget and cache tuning
+- Shrinks `ServerChunkCache` sliding window from 1024×1024 to 64×64 (`XZSIZE`), swaps `VirtualAlloc` for `calloc`/`free` (`CHUNK_CACHE_ALLOC`/`FREE`), and lowers `UNLOADED_KEEP_MS` (20000 → 1000) and `UNWATCHED_DROP_RADIUS` (24 → 12).
+- Tunes `MultiPlayerChunkCache` for PS3 RAM: `MAX_CACHED_CHUNKS` 1024 → 64, `DROPPED_KEEP_RADIUS` 20 → 10, `MAX_EVICTIONS_PER_SCAN` 512 → 128, and `GRAVEYARD_GRACE_MS` 15000 → 2000.
+- Sets `MAX_COMMANDBUFFER_ALLOCATIONS` to 40 MB (large-world branch), `MAX_CONCURRENT_CHUNK_REBUILDS` to 1, render grid to 16×16×16 across all dimensions, `PLAYER_VIEW_DISTANCE` to 4 under `_LARGE_WORLDS` (16 on PS3, `PLAYER_RENDER_AREA` 256), `PlayerChunkMap::MAX_VIEW_DISTANCE` to 16, and `PlayerList` default view distance to 4.
 
-| | PC cp6 | PS3 patch 1 |
-|---|---|---|
-| Files touched | 88 (87 modified + `MemLog.h`) | 116 (115 modified + `MemLog.h`) |
-| Identical code to PC | n/a | 55 of PC's 88 files |
-| Differs from PC | n/a | 33 of PC's 88 files |
-| PS3-only edits | n/a | 28 files |
-
-Method: added lines compared per file, ignoring comments and whitespace.
-
-**Carried over from PC unchanged:**
-- **Rendering and geometry:** `Tesselator.cpp/.h`, `TileRenderer.cpp/.h`, `TntRenderer.cpp`, which is the whole double-precision work from PC patches 3 and 5.
-- **Entity networking and tracking:** `TrackedEntity.cpp`, `ServerPlayer.cpp`, `ClientConnection.cpp`.
-- **Biome and structures:** `BiomeCache.cpp`, `StructureFeature.cpp/.h`.
-- **World and entities:** `Region.cpp`, `Mob.cpp`, `HangingEntity.cpp`, `ItemEntity.cpp`, `PistonBaseTile`, `SparseLightStorage.cpp`.
-- **Smaller one-liners:** about 30 more, such as the `__int64`/`double` fixes in the Nether, Stronghold and Village pieces.
-
-### Platform gating
-- The 119 `#ifdef _LARGE_WORLDS` gates across 47 modified files became `#if defined(_LARGE_WORLDS) || defined(__PS3__)`, so PS3 compiles the large-world paths.
-- Areas covered:
-  - **Chunk caches:** `ServerChunkCache`, `ChunkSource`, `Level`, `LevelChunk`, `PlayerChunkMap`.
-  - **Packets:** `AddEntityPacket`, `AddMobPacket`, `ChunkTilesUpdatePacket`, `LoginPacket`, `RespawnPacket`, `TileUpdatePacket`, `TeleportEntityPacket`.
-  - **Save and storage:** `ConsoleSaveFileOriginal/Split`, `DirectoryLevelStorage`, `MapItem`, `MapItemSavedData`.
-  - **Features, rendering and client:** `Stronghold`, `NetherBridge`, `Village`, `GameRenderer`, `Minimap`, `Textures`, `Minecraft.cpp`, `PlayerConnection`, `UIScene_CreateWorldMenu`.
-- `UIScene_LaunchMoreOptionsMenu`: the world-size selector is hidden on PS3. The gate is now `_LARGE_WORLDS && !__PS3__`, wrapped in a new `LMO_WORLD_SIZE_UI` macro.
-- `LCE_CHUNK_RELATIVE_CAMERA` is defined unconditionally in `LevelRenderer.h`. PC switches it off for PS3, Vita, Orbis and Xbox.
-- `LevelRenderer.cpp` tracks the last region (`lastRX/RY/RZ`) and calls `RenderManager.CBuffCall(list, newRegion)`. PC always passes `true`.
-- The SPU rebuild paths are disabled with `#if defined __PS3__ && !defined DISABLE_SPU_CODE && 0`.
-
-### Compiler compatibility
-- **Lambdas became `static inline` helpers:**
-  - `isSafePtr` and `isValidStoragePtr` in `LevelChunk.cpp`.
-  - `isBadPtr` in `CompressedTileStorage.cpp` and `SparseDataStorage.cpp`.
-  - `isLiquidTile` in `StructurePiece.cpp`.
-- **`auto`:** replaced by `AUTO_VAR(...)` or explicit types such as `CacheIter`.
-- **Local structs:** moved to anonymous namespaces (`EvictCandidate`, `EvictFarthest`, `UnloadedCand`).
-- **`nullptr`:** became `NULL` in `LevelChunk` and `Consoles_App`.
-- **64-bit types:**
-  - `__int64` became `int64_t`/`__uint64`, with `<stdint.h>` on PS3 (`<cstdint>` elsewhere).
-  - `std::min`/`max` calls in `LevelData` got `(__int64)` casts.
-  - `_int64` in `DerivedLevelData::getXZSize` was corrected to `__int64`.
-- **SEH:** the `__try/__except` blocks in `CompressedTileStorage::get` and `SparseDataStorage` are wrapped in `#ifndef __PS3__`. Pointer sanity checks replace them.
-- **Thread-local storage:**
-  - `Chunk.cpp` uses `pthread_key`/`pthread_once` for the per-thread `tileIds` buffer.
-  - It creates a `Tesselator` per thread (`Tesselator::CreateNewThreadStorage`) if none exists.
-  - `BiomeDecorator`'s `level`, `random`, `xo` and `zo` became `static __thread` (`thread_local` elsewhere).
-- **Atomics:** `ServerChunkCache.cpp` has a `ps3_compat` namespace with 32/64-bit atomics built on `cellAtomic*` plus `__lwsync`. The `PS3_ATOMIC_INT`/`BOOL`/`INT64` macros map to `std::atomic` elsewhere.
-- **Sleep:** `Sleep()` maps to `sys_timer_usleep` on PS3.
-- **Allocation:** `RandomLevelSource` uses `new[]` and `memset` for the chunk block buffer on PS3, freed afterwards. PC keeps `XMemSet128`.
-- **Format specifiers:** log formats use `%lld` for 64-bit values.
-
-### Memory budget
-
-| Setting | PC cp6 | PS3 patch 1 |
-|---|---|---|
-| `ServerChunkCache` window (`XZSIZE`) | 1024×1024 | 64×64 |
-| Chunk cache allocation | `VirtualAlloc` | `calloc`/`free` on PS3 (`CHUNK_CACHE_ALLOC`/`FREE`) |
-| `UNLOADED_KEEP_MS` | 20000 | 1000 |
-| `UNWATCHED_DROP_RADIUS` | 24 | 12 |
-| `MultiPlayerChunkCache::MAX_CACHED_CHUNKS` | 1024 | 64 |
-| `DROPPED_KEEP_RADIUS` | 20 | 10 |
-| `MAX_EVICTIONS_PER_SCAN` | 512 | 128 |
-| `GRAVEYARD_GRACE_MS` | 15000 | 2000 |
-| `MAX_COMMANDBUFFER_ALLOCATIONS` | 1 GiB | 40 MB (large-world branch, now taken on PS3); the `#else` branch is 160 MB |
-| `MAX_CONCURRENT_CHUNK_REBUILDS` | 4 | 1 |
-| Render grid (overworld / nether / end) | 40 / 44 / n/a | 16 / 16 / 16 |
-| `PLAYER_VIEW_DISTANCE` | 18 (original large worlds) | 4 under `_LARGE_WORLDS`, 16 on PS3; `PLAYER_RENDER_AREA` 256 |
-| `PlayerChunkMap::MAX_VIEW_DISTANCE` | 30 | 16 |
-| `PlayerList` default view distance | n/a | 4 |
-
-### Behaviour changes
-- **`MultiPlayerLevel`:** the PC patch comments out the unshare and compress loops. PS3 keeps the compress loop active: it scans up to 64 positions per tick and calls `compressLighting()`, `compressBlocks()` and `compressData()` on the first loaded chunk it finds. The unshare check is removed.
-- **`ServerChunkCache`:**
-  - The slot CAS (`compare_exchange_strong`) is used only where `std::atomic` exists. PS3 uses its own path.
-  - `PIXBeginNamedEvent` markers wrap the compress, recheck-gaps, lava-light, post-process and flush phases.
-  - The Windows-only heap-minimise and `MemLog` tick logging are removed.
-- **`ServerChunkCache.h`:** declarations are made explicit (`hasChunk`, `drop`, `create`, `getChunk`, `getChunkLoadedOrUnloaded`, `getCache`, `load`, `save`, `tick`, `shouldSave`, `gatherStats`).
-- **`MultiPlayerChunkCache`:**
-  - The water-chunk setup and iterator code is rewritten without `auto`.
-  - `evictChunks` uses `int64_t` throughout.
-  - The graveyard scan adds a `chunk != NULL` check.
-  - `v->m_csTileEntities` replaces `LevelChunk::m_csTileEntities`.
-
-### Platform fixes
-- **`Ps3Stubs.cpp` `VirtualAlloc`/`VirtualFree`:**
-  - Allocation flags are tested as bit masks.
-  - The commit size is rounded to 1 MB.
-  - The virtual size is clamped to 128 MB and rounded to 32 MB.
-  - Failures return `NULL` with a logged error instead of asserting.
-  - Appending memory on commit is made safe.
-  - `MEM_RELEASE` is now implemented through `sys_vm_unmap`.
-- **`SQRNetworkManager_PS3`:** adds an offline check using `sceNpManagerGetStatus`. It goes offline or fails initialisation if the NP status is not online.
-- **`SonyCommerce_PS3`:** adds licence-callback logging. It calls `CheckForTrialUpgradeKey_Callback(NULL, true)` directly.
-- **`PS3_Minecraft.cpp`:** the trophy-init wait loop is skipped (`while(false && …)`).
-- **`PS3LeaderboardManager`:** `CloseSession()` is disabled by an early `return` and commented-out blocks.
-- **`UIScene_LoadOrJoinMenu`:** adds save-info logging and calls `GetSavesInfo` on init.
-
-### Diagnostics
-- `MemLog.h` added (the `MemLog()` helper used by the chunk-cache logging).
-
----
-
-## Template for the next entry
-
-Copy this block above Patch 2 and delete any section with nothing to report.
-
-```
-## PS3 Patch N (checkpoint N)
-
-**Based on:** PC checkpoint X (vA.B.C)
-
-### Scope
-| | PS3 patch N-1 | PS3 patch N |
-|---|---|---|
-| Files touched | | |
-| Unchanged since previous patch | n/a | |
-| Changed since previous patch | n/a | |
-| Newly touched | n/a | |
-| Dropped | n/a | |
-
-### Platform gating
-### Compiler compatibility
-### Memory budget
-Only rows that changed since the previous entry.
-
-| Setting | PS3 patch N-1 | PS3 patch N |
-|---|---|---|
-
-### Behaviour changes
-### Platform fixes
-### Diagnostics
-### Excluded from this patch
-### Not ported / differs from PC
-### Known issues
-```
+### Behaviour changes and platform fixes
+- Re-enables the per-tick chunk compression loop in `MultiPlayerLevel` (scanning up to 64 positions per tick to call `compressLighting()`, `compressBlocks()`, and `compressData()`) while keeping the unshare check removed.
+- Adds `PIXBeginNamedEvent` profiling markers across `ServerChunkCache` phases, removes Windows heap-minimise calls, adds explicit declarations in `ServerChunkCache.h`, and adds `chunk != NULL` guards and `v->m_csTileEntities` locking in `MultiPlayerChunkCache`.
+- Overhauls `Ps3Stubs.cpp` `VirtualAlloc`/`VirtualFree` (bitmask flag checks, 1 MB commit rounding, 128 MB virtual cap rounded to 32 MB, `NULL` return on failure instead of assert, safe commit appends, and `sys_vm_unmap` support for `MEM_RELEASE`).
+- Adds `sceNpManagerGetStatus` offline fallback in `SQRNetworkManager_PS3`, direct `CheckForTrialUpgradeKey_Callback(NULL, true)` bypass in `SonyCommerce_PS3`, skips the trophy-init wait loop in `PS3_Minecraft.cpp`, disables `PS3LeaderboardManager::CloseSession()`, adds save-info logging in `UIScene_LoadOrJoinMenu`, and adds `MemLog.h`.

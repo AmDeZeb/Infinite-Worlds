@@ -70,7 +70,7 @@ These were all found during development and have since been addressed.
 
 ## Requirements
 
-You need a clean copy of the LCE source that matches the base these patches were generated against. They are currently tested against the source in this repo; any copy that builds on 32-bit Windows will do.
+You need a clean copy of the LCE source that matches the base these patches were generated against. They are currently tested against the v1.04 source circulating around.
 
 ## Applying EBOOT.BIN to PS3/XBOX360
 

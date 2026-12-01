@@ -70,15 +70,15 @@ You need a clean copy of the LCE source that matches the base these patches were
 ## Applying EBOOT.BIN to PS3/XBOX360
 
 ```bash
-# 1. Download the corresponding EBOOT.BIN or default.xex Release version
+ 1. Download the corresponding EBOOT.BIN or default.xex Release version
 
-# 2. Install PS3 CFW or HEN or XBOX360 Bad Update
+ 2. Install PS3 CFW or HEN or XBOX360 Bad Update
 
-# 3. Take a USB, put the EBOOT.BIN/default.xex on the stick (or use webmanMODftp/xboxftp with ethernet port)
+ 3. Take a USB, put the EBOOT.BIN/default.xex on the stick (or use webmanMODftp/xboxftp with ethernet port)
 
-# 4. Replace the EBOOT.BIN/default.xex file in the ../USRDIR folder on PS3 or game root folder on X360 with the modified EBOOT.BIN/default.xex
+ 4. Replace the EBOOT.BIN/default.xex file in the ../USRDIR folder on PS3 or game root folder on X360 with the modified EBOOT.BIN/default.xex
 
-# 5. Start the game
+ 5. Start the game
 ```
 
 ## Applying a patch to a source folder if you want to test

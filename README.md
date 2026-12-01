@@ -23,7 +23,10 @@ Legacy Console Edition was built around a hard world-size limit, and the 4J code
 
 Remove the limit, though, and you have to rewrite nearly every storage element, memory call and guard. That's what this project does. It also includes biome-generation tweaks so the world isn't mostly ocean.
 
-## Goals
+## Current goals
+ - **Trying to port 1.04 to 1.84 update to confirm portability to different versions**
+
+## Goal archive
 
 - **Boundless worlds.** Remove the original world boundaries (>5120×5120 (864×864 for old-gen).
 - **Stability at the edge.** Survive around the signed 32-bit coordinate limit without major artifacts.

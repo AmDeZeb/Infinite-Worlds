@@ -1,7 +1,7 @@
 # LCE - Larger Worlds: Source patches that remove the world-size limits in Legacy Console Edition
 
-[![Demonstration](https://img.youtube.com/vi/JNoF8rSa8wY/0.jpg)](https://www.youtube.com/watch?v=JNoF8rSa8wY)
-
+https://github.com/user-attachments/assets/04c2c46f-ea0b-415e-9123-57474f8ed5bd
+https://youtu.be/JNoF8rSa8wY?si=7NUU3IurFuH8VcOF
 ## Links
 
 - Visit the **[changelogs](./changelogs/)** folder for what changed in each patch.

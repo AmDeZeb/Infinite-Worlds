@@ -8,10 +8,10 @@
 ## FAQ
 
 **How big can worlds get?**
-Worlds are effectively unbounded up to ±2,147,483,647 blocks (the `int` tile-coordinate limit). The practical limit is currently set at ±2,000,000,000.
+Worlds are effectively unbounded up to ±2,147,483,647 blocks (the `int` tile-coordinate limit). 
 
 **Are true 64-bit coordinates supported?**
-Not yet. Tile positions, chunk keys and packets are all 32-bit `int`, so ±2³¹ is the practical ceiling for now.
+No. Tile positions, chunk keys and packets are all 32-bit `int`, so ±2³¹ is the practical ceiling for now.
 
 **Does it work on PS3?**
 Yes.
@@ -66,7 +66,7 @@ These were all found during development and have since been addressed.
 
 You need a clean copy of the LCE source that matches the base these patches were generated against. They are currently tested against the source in this repo; any copy that builds on 32-bit Windows will do.
 
-## Applying the patch
+## Applying the patch to a source folder
 
 ```bash
 # 1. Get a clean copy of the matching base source (one that supports Windows)
@@ -86,11 +86,6 @@ git apply -p2 ./name.patch
 - Code contributions through PRs are welcome. For large changes, discuss your plans first so work isn't wasted.
 
 ## Credits
-
 - 4J Studios, for the original Legacy Console Edition codebase
-- All past, present, and future contributors to this project
-- *(add anyone else you want to thank)*
 
-## License
 
-*(Add your license here and state the terms for reading, distributing and modifying the patches. Also say whether people may host their own downloads.)*

@@ -1,4 +1,4 @@
-# LCE - Larger Worlds: Source patches that remove the world-size limits in Legacy Console Edition
+# LCE - Infinite Worlds: Source patches that remove the world-size limits in Legacy Console Edition
 
 https://github.com/user-attachments/assets/04c2c46f-ea0b-415e-9123-57474f8ed5bd
 

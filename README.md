@@ -3,7 +3,7 @@
 ## Links
 
 - Visit the **[changelogs](./changelogs/)** folder for what changed in each patch.
-- Visit the **Releases** page to download the latest patch. *(add link)*
+- Visit the **[Releases](./Releases/)** page to download the latest .BIN file, make sure to rename (case sensitive) the file to EBOOT.BIN. 
 
 ## FAQ
 
@@ -11,27 +11,28 @@
 Worlds are effectively unbounded up to ±2,147,483,647 blocks (the `int` tile-coordinate limit). 
 
 **Are true 64-bit coordinates supported?**
-No. Tile positions, chunk keys and packets are all 32-bit `int`, so ±2³¹ is the practical ceiling for now.
+No. Tile positions, chunk keys and packets are all 32-bit `int`, so ±2³¹ is the practical ceiling for now. Also there is no reason to increase it
 
-**Does it work on PS3?**
-Yes.
+**What platforms will this be supported on**
+For now, we have Windows and PS3 working, with XBOX360 being in the works right now. A challenge will be getting it on XBOX ONE and PS4.
+
+
 
 ## Why did you make this?
-
-Legacy Console Edition was built around a hard world-size limit, and the 4J codebase was taped together on the assumption that the limit would never go away. That isn't a criticism of 4J. A direct Java-to-C++ translation will inevitably cause unintended artifacts, and it's a miracle the game ran at 60fps on a PS3 at all.
+Legacy Console Edition was built around a hard world-size limit, and the 4J codebase was taped together on the assumption that the limit would never go away. That isn't a criticism of 4J. A direct Java-to-C++ translation will inevitably cause unintended artifacts, and it's a miracle the game ran at 60fps on a PS3 at all. 4J also was forced by Sony to prevent save file sizes to be crazy large since it has license agreements with every game how much it can take up. That combined with the rest was just a logical conclusion to make capped worlds.
 
 Remove the limit, though, and you have to rewrite nearly every storage element, memory call and guard. That's what this project does. It also includes biome-generation tweaks so the world isn't mostly ocean.
 
 ## Goals
 
-- **Boundless worlds.** Remove the original world boundaries (>5120×5120).
+- **Boundless worlds.** Remove the original world boundaries (>5120×5120 (864×864 for old-gen).
 - **Stability at the edge.** Survive around the signed 32-bit coordinate limit without major artifacts.
-- **Precision.** Fix float-precision problems (camera, chunk geometry, culling) all the way to the limit.
+- **Precision.** Fix float-precision problems (camera, chunk geometry, culling, entity, pathfinders, dynamic blocks) all the way to the limit.
 - **Correct generation.** Fix Perlin noise overflow and other generation issues.
-- **Living worlds.** Keep world-wide ticking and updates working at any distance.
-- **Far Lands.** Keep them stable (through generation mods).
+- **Living worlds.** Keep world-wide ticking and updates working at any distance (same performance at spawn vs xz 2000000000).
+- **Far Lands.** Keep them stable (just one modulo wrapper that is changed).
 - **Playability.** Play the game start to finish with no bugs.
-- **True 64-bit coordinates.** Deferred until tile positions, chunk keys and packets move beyond 32-bit `int`.
+
 
 ## What's the current state of development?
 
@@ -66,7 +67,21 @@ These were all found during development and have since been addressed.
 
 You need a clean copy of the LCE source that matches the base these patches were generated against. They are currently tested against the source in this repo; any copy that builds on 32-bit Windows will do.
 
-## Applying the patch to a source folder
+## Applying EBOOT.BIN to PS3
+
+```bash
+# 1. Download the corresponding EBOOT.BIN Release version
+
+# 2. Install PS3 CFW or HEN or XBOX360 Bad Update
+
+# 3. Take a USB, put the EBOOT.BIN on the stick (or use webmanMODftp/xboxftp with ethernet port)
+
+# 4. Replace the EBOOT.BIN file in the ../USRDIR folder with the modified EBOOT.BIN
+
+# 5. Start the game
+```
+
+## Applying a patch to a source folder if you want to test
 
 ```bash
 # 1. Get a clean copy of the matching base source (one that supports Windows)
@@ -77,6 +92,8 @@ git apply --check ./name.patch
 # 3. Apply it (run from the root of your base source folder)
 git apply -p2 ./name.patch
 ```
+
+
 
 ## How can I help?
 

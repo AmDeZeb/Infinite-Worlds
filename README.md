@@ -83,7 +83,7 @@ You need a clean copy of the LCE source that matches the base these patches were
 
  4. Replace the EBOOT.BIN/default.xex file in the ../USRDIR folder on PS3 or game root folder on X360 with the modified EBOOT.BIN/default.xex
 
- 5. Start the game
+ 5. Start the game with HEN active
 ```
 
 ## Applying a patch to a source folder if you want to test

@@ -107,7 +107,5 @@ git apply -p2 ./name.patch
 - Help verify entity packet encodings and structure generation at extreme distances.
 - Code contributions through PRs are welcome. For large changes, discuss your plans first so work isn't wasted.
 
-## Credits
-- 4J Studios, for the original Legacy Console Edition codebase
 
 

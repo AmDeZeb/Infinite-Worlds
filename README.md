@@ -6,7 +6,7 @@ https://github.com/user-attachments/assets/04c2c46f-ea0b-415e-9123-57474f8ed5bd
 
 - Visit the **[changelogs](./changelogs/)** folder for what changed in each patch.
 - Visit the **[Releases](./Releases/)** page to download the latest .BIN/.xex file, make sure to rename (case sensitive) the file to EBOOT.BIN/default.xex. 
-
+- Demo: https://youtu.be/JNoF8rSa8wY?si=7NUU3IurFuH8VcOF
 ## FAQ
 
 **How big can worlds get?**

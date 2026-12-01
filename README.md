@@ -3,7 +3,7 @@
 ## Links
 
 - Visit the **[changelogs](./changelogs/)** folder for what changed in each patch.
-- Visit the **[Releases](./Releases/)** page to download the latest .BIN file, make sure to rename (case sensitive) the file to EBOOT.BIN. 
+- Visit the **[Releases](./Releases/)** page to download the latest .BIN/.xex file, make sure to rename (case sensitive) the file to EBOOT.BIN/default.xex. 
 
 ## FAQ
 

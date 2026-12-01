@@ -44,7 +44,7 @@ All of the main goals are complete.
 | Goal | Status |
 |------|--------|
 | Remove original world boundaries (>5120×5120) | Done |
-| Survive around the signed 32-bit limit without major artifacts | Done (limit set at ±2,000,000,000) |
+| Survive around the signed 32-bit limit without major artifacts | Done |
 | Float-precision fixes (camera, chunk geometry, culling) | Done |
 | Fix Perlin noise overflow / generation issues | Done |
 | Fix world-wide ticking and updates | Done |

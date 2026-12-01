@@ -67,16 +67,16 @@ These were all found during development and have since been addressed.
 
 You need a clean copy of the LCE source that matches the base these patches were generated against. They are currently tested against the source in this repo; any copy that builds on 32-bit Windows will do.
 
-## Applying EBOOT.BIN to PS3
+## Applying EBOOT.BIN to PS3/XBOX360
 
 ```bash
-# 1. Download the corresponding EBOOT.BIN Release version
+# 1. Download the corresponding EBOOT.BIN or default.xex Release version
 
 # 2. Install PS3 CFW or HEN or XBOX360 Bad Update
 
-# 3. Take a USB, put the EBOOT.BIN on the stick (or use webmanMODftp/xboxftp with ethernet port)
+# 3. Take a USB, put the EBOOT.BIN/default.xex on the stick (or use webmanMODftp/xboxftp with ethernet port)
 
-# 4. Replace the EBOOT.BIN file in the ../USRDIR folder with the modified EBOOT.BIN
+# 4. Replace the EBOOT.BIN/default.xex file in the ../USRDIR folder on PS3 or game root folder on X360 with the modified EBOOT.BIN/default.xex
 
 # 5. Start the game
 ```

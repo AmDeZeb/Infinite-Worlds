@@ -37,7 +37,7 @@ Remove the limit, though, and you have to rewrite nearly every storage element, 
 - **Playability.** Play the game start to finish with no bugs.
 
 
-## What's the current state of development?
+## What's the current state?
 
 All of the main goals are complete.
 

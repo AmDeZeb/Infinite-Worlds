@@ -2,7 +2,7 @@
 
 Each patch contains all previous patches (patch 2 includes patch 1, patch 3 includes patches 1 and 2, and so on). Based on PC checkpoint 6 (v0.2.0).
 
-## PS3 Patch 3 (checkpoint 3): Packet budget and view distance retune
+## PS3 Patch 3 - (checkpoint 3): Packet budget and view distance retune
 
 ### Changes from the Patch 2 entry
 - Raises the PS3 client packet budget (`LCE_PACKET_BUDGET_US`) from 8 ms to 30 ms per tick. At least one packet is always eligible; past 30 ms, handling stops if the next packet is estimated at 256 bytes or more, and past 60 ms it stops regardless of size.
@@ -26,7 +26,7 @@ Each patch contains all previous patches (patch 2 includes patch 1, patch 3 incl
 #### Diagnostics
 - Includes `[CONN-FREE]` (packet destruction over 5 ms), `[CC-HITCH]`, `[TILEUPD-HITCH]`, `[SKYCULL]`, `[UI-HITCH]`, `[RUNMIDDLE-CALL]`, `[PAUSECHK-HITCH]`, `[RUN-PERF]`, `[MAIN-PERF]`, `[TPS]` and `[ticks]` logging.
 
-## PS3 Patch 2 - Release 1 (checkpoint 2): Hitch profiling, save/region hardening, second precision sweep and retuned caches  (v1.0.0) for 1.04/TU14
+## PS3 Patch 2 - (checkpoint 2): Hitch profiling, save/region hardening, second precision sweep and retuned caches  (v1.0.0) for 1.04/TU14
 
 ### Rendering and precision
 - Extends double-precision coordinate and offset fixes (`double` instead of `float` for `0.5f`-style offsets and locals) across 24 newly touched files, including `FallingTile`, `LiquidTile`, `MobSpawner` (`finalizeMobSettings` signature updated to `double xx, yy, zz`), `Path`, `PathFinder`, redstone/furnace tiles, beds, boats, buckets, mobs (`Blaze`, `Ghast`, `Zombie`), `DoorInteractGoal`, `EnchantmentTableEntity`, `SpikeFeature`, and entity packets.

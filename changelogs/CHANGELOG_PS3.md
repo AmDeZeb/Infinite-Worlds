@@ -2,7 +2,7 @@
 
 Each patch contains all previous patches (patch 2 includes patch 1, patch 3 includes patches 1 and 2, and so on). Based on PC checkpoint 6 (v0.2.0).
 
-## PS3 Patch 3 - (checkpoint 3): Packet budget and view distance retune
+## PS3 Patch 3 - (checkpoint 3) - v0.9.0-beta: Packet budget and view distance retune
 
 ### Changes from the Patch 2 entry
 - Raises the PS3 client packet budget (`LCE_PACKET_BUDGET_US`) from 8 ms to 30 ms per tick. At least one packet is always eligible; past 30 ms, handling stops if the next packet is estimated at 256 bytes or more, and past 60 ms it stops regardless of size.

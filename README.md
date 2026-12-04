@@ -51,7 +51,6 @@ All of the main goals are complete.
 | Fix Perlin noise overflow / generation issues | Done |
 | Fix world-wide ticking and updates | Done |
 | Stable Far Lands | Done (through generation mods) |
-| Play game start to finish with no bugs | Done |
 | PS3 | Done |
 
 ### Known issues (historical)

@@ -2,6 +2,42 @@
 
 Each patch contains all previous patches (patch 2 includes patch 1, patch 3 includes patches 1 and 2, and so on). Based on PC checkpoint 6 (v0.2.0).
 
+## PS3 Patch 3 (checkpoint 3): Packet budget and view distance retune
+
+> This entry was compiled from the cumulative checkpoint 3 patch and the Patch 1 and 2 entries below, without a separate checkpoint 2 diff. Only the first section is known to differ from what Patch 2 records.
+
+### Changes from the Patch 2 entry
+- Raises the PS3 client packet budget (`LCE_PACKET_BUDGET_US`) from 8 ms to 30 ms per tick. At least one packet is always eligible; past 30 ms, handling stops if the next packet is estimated at 256 bytes or more, and past 60 ms it stops regardless of size.
+- Sets the `PlayerList` default view distance to 8 in the `_LARGE_WORLDS` branch (Patch 2 records 6).
+
+### Also present in checkpoint 3, not listed in earlier entries
+These may date from an earlier checkpoint.
+
+#### Performance and threading
+- Comments out the above-normal priority of the "Chunk update" thread on PS3.
+- Shortens the PS3 sleep in the `updateDirtyChunks` path from 5 ms to 1 ms, and removes the per-call `Sleep(1)` from `ServerChunkCache::create`.
+- Changes the `Connection` read and write thread wake timeouts from 100 ms to 2 ms.
+- Ticks server connections before levels in `MinecraftServer::tick`.
+- Limits non-forced chunk saves to 4 per call, sets `ServerLevel::saveInterval` to 600 ticks for large worlds and PS3, and limits each unloaded-chunk purge to 2 dirty saves and 256 frees.
+- Reduces the start-region radius from 196 to 48 blocks (non-Vita) and prepares only the overworld.
+- Releases spare entity-list capacity on PS3 in `LevelChunk::removeEntity` using a vector swap.
+
+#### Mobs and spawning
+- Lowers spawn limits: monsters 50 → 16, animals 50 → 8, chickens 8 → 4, wolves 8 → 4, squid 5 → 3. Raises mooshrooms 2 → 4.
+- Runs `MobSpawner::tick` every 20 ticks and reduces its chunk radius from 8 to 6.
+- Reduces the hard despawn distance from 128 to 84 blocks for large worlds and PS3.
+- Makes random strolling more frequent (1 in 120 → 1 in 35).
+
+#### Diagnostics
+- Includes `[CONN-FREE]` (packet destruction over 5 ms), `[CC-HITCH]`, `[TILEUPD-HITCH]`, `[SKYCULL]`, `[UI-HITCH]`, `[RUNMIDDLE-CALL]`, `[PAUSECHK-HITCH]`, `[RUN-PERF]`, `[MAIN-PERF]`, `[TPS]` and `[ticks]` logging.
+
+### Known issues
+- **Still present from Patch 2:** muted `DebugPrintf` output (including all the logs above), unused profiler config file, `DoorInteractGoal::tick` typo, `PlayerList.cpp` preprocessor bug, unguarded `<sys/sys_time.h>` in `MultiPlayerLevel.cpp`, and inconsistent `FileLog.h` include paths.
+- **World size not set in packet constructors:** both `RespawnPacket` constructors and the default `LoginPacket` constructor declare a local `__int64 m_xzSize` that shadows the member. In particular, the parameterised `RespawnPacket` constructor never stores the `xzSize` passed to it.
+- **Broken pointer guard:** in `CompressedTileStorage::getData`, the second `isBadPtr` check has no `return`, so `int k = 0;` becomes the body of the `if`.
+- **Unguarded PS3 code:** `ClientConnection::tick` uses `g_lcePacketBudgetEnabled` outside `#ifdef __PS3__`, and `SparseDataStorage::tick` calls `sys_time_get_system_time()` into an unused variable without a guard. Both affect non-PS3 builds.
+- **Duplicate music tick:** `soundEngine->playMusicTick()` is now called in `Minecraft::run_middle` as well as in the PS3 main loop, so it runs twice per frame in game.
+
 ## PS3 Patch 2 - Release 1 (checkpoint 2): Hitch profiling, save/region hardening, second precision sweep and retuned caches  (v1.0.0) for 1.04/TU14
 
 ### Rendering and precision

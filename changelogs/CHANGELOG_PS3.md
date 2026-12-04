@@ -10,9 +10,6 @@ Each patch contains all previous patches (patch 2 includes patch 1, patch 3 incl
 - Raises the PS3 client packet budget (`LCE_PACKET_BUDGET_US`) from 8 ms to 30 ms per tick. At least one packet is always eligible; past 30 ms, handling stops if the next packet is estimated at 256 bytes or more, and past 60 ms it stops regardless of size.
 - Sets the `PlayerList` default view distance to 8 in the `_LARGE_WORLDS` branch (Patch 2 records 6).
 
-### Also present in checkpoint 3, not listed in earlier entries
-These may date from an earlier checkpoint.
-
 #### Performance and threading
 - Comments out the above-normal priority of the "Chunk update" thread on PS3.
 - Shortens the PS3 sleep in the `updateDirtyChunks` path from 5 ms to 1 ms, and removes the per-call `Sleep(1)` from `ServerChunkCache::create`.
@@ -30,13 +27,6 @@ These may date from an earlier checkpoint.
 
 #### Diagnostics
 - Includes `[CONN-FREE]` (packet destruction over 5 ms), `[CC-HITCH]`, `[TILEUPD-HITCH]`, `[SKYCULL]`, `[UI-HITCH]`, `[RUNMIDDLE-CALL]`, `[PAUSECHK-HITCH]`, `[RUN-PERF]`, `[MAIN-PERF]`, `[TPS]` and `[ticks]` logging.
-
-### Known issues
-- **Still present from Patch 2:** muted `DebugPrintf` output (including all the logs above), unused profiler config file, `DoorInteractGoal::tick` typo, `PlayerList.cpp` preprocessor bug, unguarded `<sys/sys_time.h>` in `MultiPlayerLevel.cpp`, and inconsistent `FileLog.h` include paths.
-- **World size not set in packet constructors:** both `RespawnPacket` constructors and the default `LoginPacket` constructor declare a local `__int64 m_xzSize` that shadows the member. In particular, the parameterised `RespawnPacket` constructor never stores the `xzSize` passed to it.
-- **Broken pointer guard:** in `CompressedTileStorage::getData`, the second `isBadPtr` check has no `return`, so `int k = 0;` becomes the body of the `if`.
-- **Unguarded PS3 code:** `ClientConnection::tick` uses `g_lcePacketBudgetEnabled` outside `#ifdef __PS3__`, and `SparseDataStorage::tick` calls `sys_time_get_system_time()` into an unused variable without a guard. Both affect non-PS3 builds.
-- **Duplicate music tick:** `soundEngine->playMusicTick()` is now called in `Minecraft::run_middle` as well as in the PS3 main loop, so it runs twice per frame in game.
 
 ## PS3 Patch 2 - Release 1 (checkpoint 2): Hitch profiling, save/region hardening, second precision sweep and retuned caches  (v1.0.0) for 1.04/TU14
 

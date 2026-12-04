@@ -4,8 +4,6 @@ Each patch contains all previous patches (patch 2 includes patch 1, patch 3 incl
 
 ## PS3 Patch 3 (checkpoint 3): Packet budget and view distance retune
 
-> This entry was compiled from the cumulative checkpoint 3 patch and the Patch 1 and 2 entries below, without a separate checkpoint 2 diff. Only the first section is known to differ from what Patch 2 records.
-
 ### Changes from the Patch 2 entry
 - Raises the PS3 client packet budget (`LCE_PACKET_BUDGET_US`) from 8 ms to 30 ms per tick. At least one packet is always eligible; past 30 ms, handling stops if the next packet is estimated at 256 bytes or more, and past 60 ms it stops regardless of size.
 - Sets the `PlayerList` default view distance to 8 in the `_LARGE_WORLDS` branch (Patch 2 records 6).

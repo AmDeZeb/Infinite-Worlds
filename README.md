@@ -77,7 +77,7 @@ You need a clean copy of the LCE source that matches the base these patches were
 
  3. Take a USB, put the EBOOT.BIN/default.xex on the stick (or use webmanMODftp/xboxftp with ethernet port)
 
- 4. Replace the EBOOT.BIN/default.xex file in the ../USRDIR folder on PS3 or game root folder on X360 with the modified EBOOT.BIN/default.xex
+ 4. Replace the EBOOT.BIN/default.xex file in the /dev_hdd0/game/NPEB01899/USRDIR/ (for now only NPEB01899) folder on PS3 or game root folder on X360 with the modified EBOOT.BIN/default.xex
 
  5. Start the game with HEN active
 ```

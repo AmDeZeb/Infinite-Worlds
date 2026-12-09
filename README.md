@@ -71,11 +71,11 @@ You need a clean copy of the LCE source that matches the base these patches were
 ## Applying EBOOT.BIN to PS3/XBOX360
 
 ```bash
-1. Download the matching `EBOOT.BIN` (PS3) from **[Releases](./Releases/)**, along with the required `USRDIR` files linked in **`NECESSARY.txt`**.
+1. Download the matching EBOOT.BIN (PS3) from Releases, along with the required USRDIR files linked in NECESSARY.txt.
 2. Then make sure your console is running PS3 CFW/HEN
-3. Copy the modded executable and required `USRDIR` files to a USB drive, or transfer them over Ethernet (Wifi is too slow) via webMAN MOD FTP (PS3) / Xbox FTP.
+3. Copy the modded executable and required USRDIR files to a USB drive, or transfer them over Ethernet (Wifi is too slow) via webMAN MOD FTP (PS3) / Xbox FTP.
 4. Copy the NPEB01899 contents and overwrite EBOOT.BIN inside /dev_hdd0/game/NPEB01899/USRDIR/.
-   If you want to keep existing install side-by-side, copy the full game folder to a separate TITLE_ID directory (e.g., /dev_hdd0/game/NPEB02423/), update TITLE_ID inside PARAM.SFO to match (`NPEB02423`), and run Rebuild Database so both versions appear separately on the XMB.
+   If you want to keep existing install side-by-side, copy the full game folder to a separate TITLE_ID directory (e.g., /dev_hdd0/game/NPEB02423/), update TITLE_ID inside PARAM.SFO to match (NPEB02423), and run Rebuild Database so both versions appear separately on the XMB.
 5. Enable HEN (if applicable) and launch the game.
 ```
 

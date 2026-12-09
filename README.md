@@ -83,7 +83,7 @@ You need a clean copy of the LCE source that matches the base these patches were
 
 EBOOT.BIN is NPDRM-signed for NPEB01899, so changing the folder and PARAM.SFO alone will error on boot. You need to:
 
-1. Put the modded files in /dev_hdd0/game/NPEB02423/ and set`TITLE_ID to NPEB02423 in PARAM.SFO Editor.
+1. Put the modded files in /dev_hdd0/game/NPEB02423/ and set TITLE_ID to NPEB02423 in PARAM.SFO Editor.
 2. Put EBOOT.BIN in TrueAncestor SELF Resigner, run resigner.exe, and pick Decrypt EBOOT.BIN only (1).
 3. Move or delete the old EBOOT.BIN from the TrueAncestor folder so it doesn't reuse NPEB01899.
 4. Pick Resign to NPDRM EBOOT (3) and enter EP4433-NPEB02423_00-MINECRAFTPS30000.

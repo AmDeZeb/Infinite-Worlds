@@ -75,9 +75,20 @@ You need a clean copy of the LCE source that matches the base these patches were
 2. Then make sure your console is running PS3 CFW/HEN
 3. Copy the modded executable and required USRDIR files to a USB drive, or transfer them over Ethernet (Wifi is too slow) via webMAN MOD FTP (PS3) / Xbox FTP.
 4. Copy the NPEB01899 contents and overwrite EBOOT.BIN inside /dev_hdd0/game/NPEB01899/USRDIR/.
-   If you want to keep existing install side-by-side, copy the full game folder to a separate TITLE_ID directory (e.g., /dev_hdd0/game/NPEB02423/), update TITLE_ID inside PARAM.SFO to match (NPEB02423), and run Rebuild Database so both versions appear separately on the XMB.
+   If you want to keep existing install side-by-side, copy the full game folder to a separate TITLE_ID directory (e.g., /dev_hdd0/game/NPEB02423/), update TITLE_ID inside PARAM.SFO to match (NPEB02423), and run Rebuild Database so both versions appear separately on the XMB. Check the optional steps under here.
 5. Enable HEN (if applicable) and launch the game.
 ```
+
+### Optional: Run Under a Custom TITLE_ID (e.g., NPEB02423)
+
+EBOOT.BI` is NPDRM-signed for NPEB01899, so changing the folder and PARAM.SFO alone will error on boot. You need to:
+
+1. Put the modded files in /dev_hdd0/game/NPEB02423/ and set`TITLE_ID to NPEB02423 in PARAM.SFO Editor.
+2. Put EBOOT.BIN in TrueAncestor SELF Resigner, run resigner.exe, and pick Decrypt EBOOT.BIN only (1).
+3. Move or delete the old EBOOT.BIN from the TrueAncestor folder so it doesn't reuse NPEB01899.
+4. Pick Resign to NPDRM EBOOT (3) and enter EP4433-NPEB02423_00-MINECRAFTPS30000.
+5. Copy the new EBOOT.BIN to /dev_hdd0/game/NPEB02423/USRDIR/ and run Rebuild Database on your PS3.
+   Note: it doesn't have to be 02423, it can be any 5-digit number that is not already used as a TITLE_ID in your game folders.
 
 ## Applying a patch to the source folder (if installed) if you want to test
 

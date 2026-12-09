@@ -23,7 +23,7 @@ Legacy Console Edition was built around a hard world-size limit, and the 4J code
 Remove the limit, though, and you have to rewrite nearly every storage element, memory call and guard. That's what this project does. It also includes biome-generation tweaks so the world isn't mostly ocean.
 
 ## Current goals
- - **Trying to port 1.04 to 1.84 update to confirm portability to different versions**
+ - **Trying to port 1.08 to 1.84 update to confirm portability to different versions**
 
 ## Goal archive
 
@@ -66,7 +66,7 @@ These were all found during development and have since been addressed.
 
 ## Requirements
 
-You need a clean copy of the LCE source that matches the base these patches were generated against. They are currently tested against the v1.04 source circulating around.
+You need a clean copy of the LCE source that matches the base these patches were generated against. They are currently tested against the v1.08 source circulating around.
 
 ## Applying EBOOT.BIN to PS3/XBOX360
 

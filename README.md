@@ -71,18 +71,15 @@ You need a clean copy of the LCE source that matches the base these patches were
 ## Applying EBOOT.BIN to PS3/XBOX360
 
 ```bash
- 1. Download the corresponding EBOOT.BIN or default.xex Release version
-
- 2. Install PS3 CFW or HEN or XBOX360 Bad Update
-
- 3. Take a USB, put the EBOOT.BIN/default.xex on the stick (or use webmanMODftp/xboxftp with ethernet port)
-
- 4. Replace the EBOOT.BIN/default.xex file in the /dev_hdd0/game/NPEB01899/USRDIR/ (for now only NPEB01899) folder on PS3 or game root folder on X360 with the modified EBOOT.BIN/default.xex
-
- 5. Start the game with HEN active
+1. Download the matching `EBOOT.BIN` (PS3) from **[Releases](./Releases/)**, along with the required `USRDIR` files linked in **`NECESSARY.txt`**.
+2. Then make sure your console is running PS3 CFW/HEN
+3. Copy the modded executable and required `USRDIR` files to a USB drive, or transfer them over Ethernet (Wifi is too slow) via webMAN MOD FTP (PS3) / Xbox FTP.
+4. Copy the NPEB01899 contents and overwrite EBOOT.BIN inside /dev_hdd0/game/NPEB01899/USRDIR/.
+   If you want to keep existing install side-by-side, copy the full game folder to a separate TITLE_ID directory (e.g., /dev_hdd0/game/NPEB02423/), update TITLE_ID inside PARAM.SFO to match (`NPEB02423`), and run Rebuild Database so both versions appear separately on the XMB.
+5. Enable HEN (if applicable) and launch the game.
 ```
 
-## Applying a patch to a source folder if you want to test
+## Applying a patch to the source folder (if installed) if you want to test
 
 ```bash
 # 1. Get a clean copy of the matching base source (one that supports Windows)
@@ -93,7 +90,6 @@ git apply --check ./name.patch
 # 3. Apply it (run from the root of your base source folder)
 git apply -p2 ./name.patch
 ```
-
 
 
 ## How can I help?

@@ -81,7 +81,7 @@ You need a clean copy of the LCE source that matches the base these patches were
 
 ### Optional: Run Under a Custom TITLE_ID (e.g., NPEB02423)
 
-EBOOT.BI` is NPDRM-signed for NPEB01899, so changing the folder and PARAM.SFO alone will error on boot. You need to:
+EBOOT.BIN is NPDRM-signed for NPEB01899, so changing the folder and PARAM.SFO alone will error on boot. You need to:
 
 1. Put the modded files in /dev_hdd0/game/NPEB02423/ and set`TITLE_ID to NPEB02423 in PARAM.SFO Editor.
 2. Put EBOOT.BIN in TrueAncestor SELF Resigner, run resigner.exe, and pick Decrypt EBOOT.BIN only (1).

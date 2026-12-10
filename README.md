@@ -85,6 +85,7 @@ EBOOT.BIN is NPDRM-signed for NPEB01899, so changing the folder and PARAM.SFO al
 ```bash
 1. Put the modded files in /dev_hdd0/game/NPEB02423/ and set TITLE_ID to NPEB02423 in PARAM.SFO Editor.
 2. Put EBOOT.BIN in TrueAncestor SELF Resigner, run resigner.exe, and pick Decrypt EBOOT.BIN only (1).
+  (Note: first enter "o" 2 times to select output method to 3.xx, since 4.xx will not work!)
 3. Move or delete the old EBOOT.BIN from the TrueAncestor folder so it doesn't reuse NPEB01899.
 4. Pick Resign to NPDRM EBOOT (3) and enter EP4433-NPEB02423_00-MINECRAFTPS30000.
 5. Copy the new EBOOT.BIN to /dev_hdd0/game/NPEB02423/USRDIR/ and run Rebuild Database on your PS3.

@@ -2,6 +2,63 @@
 
 Each patch contains all previous patches (patch 2 includes patch 1, patch 3 includes patches 1 and 2, and so on). Based on PC checkpoint 6 (v0.2.0).
 
+## PS3 Patch 6 - (checkpoint 6): Chunk loading crash fixes, chest/mob save fix, and performance
+
+Fixes the freezes and crashes under chunk loading (issue #2). Tested on a real PS3.
+
+### Memory and crash fixes
+- Frees unloaded chunks faster the further behind it is: `ServerChunkCache::purgeUnloaded` now runs every 2000, 250 or 100 ms depending on the backlog, with up to 4 dirty saves per pass (was a fixed 2 every 2000 ms). This stops memory from filling up while flying.
+- Pages the open save to the internal hard drive when memory is short: the save buffer in `Ps3Stubs.cpp` only takes spare physical memory (keeping at least 8 MB resident), and `VirtualTrimPhysical()` gives some back when free memory drops below 12 MB.
+- Removes the `__debugbreak()` when the save cannot grow. It stopped the thread while it held the save lock, which blocked all chunk loading and saving. The chunk is now skipped, and its old copy stays in the save.
+- Frees the chunks of a dimension 15 seconds after the last player leaves it (`MultiPlayerChunkCache::tickAbandoned`). They used to stay in memory until you left the world.
+- Fixes a possible deadlock when a forced save starts while an earlier save is still being written.
+
+### World saving fixes
+- Fixes chests, furnaces, mobs and dropped items disappearing from chunks that were saved after being unloaded. `OldChunkStorage` now also saves the contents of `m_unloadedEntitiesTag`.
+- Fixes mobs being left out of a save when nothing had changed since the previous one, and mobs that left a chunk coming back as duplicates.
+- Keeps an unloaded chunk in memory until its own save has been written, so going back to it can never load an old version (`McRegionChunkStorage::LastQueuedSave` / `IsSaveDone`).
+- Fixes the Load Game menu no longer responding when the storage was still busy. The load now starts as soon as the storage is free.
+
+### Rendering fixes
+- Fixes invisible chunks after loading a world, teleporting or changing dimension: `LevelRenderer::resortChunks` now releases all old chunk positions before assigning new ones.
+- Protects the chunk reference counts with `m_csChunkFlags`, as rebuild threads change other bits of the same byte.
+- Fixes some placed blocks staying invisible to the host until a neighbouring block changed (`MultiPlayerLevel::doSetTileAndData`).
+
+### Performance
+- Lets the server thread run after each chunk section is drawn (`sys_ppu_thread_yield`), as both threads have the same priority.
+- Limits the server to 5 catch-up ticks after a slow moment (was up to 40). World time runs slightly slower during heavy chunk loading instead.
+- Grows region files by 64 to 256 KB at a time instead of only what one chunk needs, so the data stored after them is moved far less often.
+- Frees at most 8 chunks per pass (was 256) and stops after about 25 ms, unless 300 or more chunks are waiting.
+- Stops retrying scheduled block updates for chunks that are no longer in memory. They are saved with the chunk and continue when it loads.
+- Waits about 1 minute and picks another track when a music file cannot be opened, instead of retrying the same one within a second.
+
+### Diagnostics
+- Adds a hitch log at `/dev_hdd0/tmp/mc_hitch.txt`. Lines stay in memory while playing and are written when you save or leave the world. The first write of each session replaces the old file.
+- The log includes the existing hitch timers for slow frames, plus new `[SRV-HITCH]`, `[SRV]`, `[CHUNKS]`, `[SAVED]` and `[FRAMES]` lines.
+
+### Known issues
+- **Dimension changes can still freeze:** in one PS3 test, the server stalled for about 2.5 seconds when entering the nether and about 7 seconds when returning.
+- **Mobs and time can run slower while exploring:** about 25% slower in the busiest moments of the same test. It recovers when you stop.
+- **Open worlds are limited to about 127 MB:** once a world is full, chunks that need more space are not saved.
+- **Older worlds:** chests, mobs and items already lost in an earlier patch cannot be recovered.
+
+## PS3 Patch 5 - (checkpoint 5): Compatibility with the original 1.08 game
+
+Mostly groundwork for running the mod alongside the original 1.08 game's own code, which needs the same class layouts and texture IDs. Also includes the small changes from checkpoint 4, which has no entry of its own.
+
+### Class layouts
+- Removes the unused `xoo`, `yoo` and `zoo` fields from `Tesselator` on PS3, so it matches the original game's layout, and adds a compile-time check that it stays 232 bytes.
+- Makes `LevelChunk::isUnloaded()` non-virtual, as the extra virtual function shifted every later one.
+
+### Textures and fonts
+- Removes `TN_MISC_ADDITIONALMAPICONS` from the PS3 texture list so all texture IDs match the original game. `Minimap` now loads `misc/additionalmapicons.png` by name instead.
+- Makes `Textures::IsTUImage` ignore a trailing `.png`, so fonts load from the Title Update folder.
+- Makes `BufferedImage` find the `.png` extension by its dot instead of cutting off the last 4 characters.
+
+### From checkpoint 4
+- Replaces the random main menu splash texts with "Infinite Worlds by AmDeZeb" in an animated rainbow.
+- Turns off `FileLog` output, so `/dev_hdd0/tmp/mc_log.txt` is no longer written.
+
 ## PS3 Patch 3 - (checkpoint 3) - v0.9.0-beta: Packet budget and view distance retune
 
 ### Changes from the Patch 2 entry

@@ -2,7 +2,7 @@
 
 Each patch contains all previous patches (patch 2 includes patch 1, patch 3 includes patches 1 and 2, and so on). Based on PC checkpoint 6 (v0.2.0).
 
-## PS3 Patch 6 - (checkpoint 6): Chunk loading crash fixes, chest/mob save fix, and performance
+## PS3 Patch 6 - (checkpoint 6): Chunk loading crash fixes, chest/mob save fix, and performance - (v1.1.0) for 1.08/TU14
 
 Fixes the freezes and crashes under chunk loading (issue #2). Tested on a real PS3.
 
@@ -83,7 +83,7 @@ Mostly groundwork for running the mod alongside the original 1.08 game's own cod
 #### Diagnostics
 - Includes `[CONN-FREE]` (packet destruction over 5 ms), `[CC-HITCH]`, `[TILEUPD-HITCH]`, `[SKYCULL]`, `[UI-HITCH]`, `[RUNMIDDLE-CALL]`, `[PAUSECHK-HITCH]`, `[RUN-PERF]`, `[MAIN-PERF]`, `[TPS]` and `[ticks]` logging.
 
-## PS3 Patch 2 - (checkpoint 2): Hitch profiling, save/region hardening, second precision sweep and retuned caches  (v1.0.0) for 1.04/TU14
+## PS3 Patch 2 - (checkpoint 2): Hitch profiling, save/region hardening, second precision sweep and retuned caches - (v1.0.0) for 1.08/TU14
 
 ### Rendering and precision
 - Extends double-precision coordinate and offset fixes (`double` instead of `float` for `0.5f`-style offsets and locals) across 24 newly touched files, including `FallingTile`, `LiquidTile`, `MobSpawner` (`finalizeMobSettings` signature updated to `double xx, yy, zz`), `Path`, `PathFinder`, redstone/furnace tiles, beds, boats, buckets, mobs (`Blaze`, `Ghast`, `Zombie`), `DoorInteractGoal`, `EnchantmentTableEntity`, `SpikeFeature`, and entity packets.

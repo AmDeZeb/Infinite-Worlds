@@ -1,7 +1,7 @@
-diff --git a/_patch_old/Minecraft.Client/Chunk.cpp b/_patch_new/Minecraft.Client/Chunk.cpp
-index 99933db..14d489d 100644
---- a/_patch_old/Minecraft.Client/Chunk.cpp
-+++ b/_patch_new/Minecraft.Client/Chunk.cpp
+diff --git a/Minecraft.Client/Chunk.cpp b/Minecraft.Client/Chunk.cpp
+index 99933db..fcf3e51 100644
+--- a/Minecraft.Client/Chunk.cpp
++++ b/Minecraft.Client/Chunk.cpp
 @@ -7,41 +7,50 @@
  #include "..\Minecraft.World\net.minecraft.world.level.tile.h"
  #include "..\Minecraft.World\net.minecraft.world.level.tile.entity.h"
@@ -181,10 +181,10 @@ index 99933db..14d489d 100644
  		}
  
  		g_rebuildDataIn.copyFromTesselator();
-diff --git a/_patch_old/Minecraft.Client/ClientConnection.cpp b/_patch_new/Minecraft.Client/ClientConnection.cpp
-index b80eaed..d1064f5 100644
---- a/_patch_old/Minecraft.Client/ClientConnection.cpp
-+++ b/_patch_new/Minecraft.Client/ClientConnection.cpp
+diff --git a/Minecraft.Client/ClientConnection.cpp b/Minecraft.Client/ClientConnection.cpp
+index b80eaed..937623c 100644
+--- a/Minecraft.Client/ClientConnection.cpp
++++ b/Minecraft.Client/ClientConnection.cpp
 @@ -1,4 +1,4 @@
 -#include "stdafx.h"
 +﻿#include "stdafx.h"
@@ -437,10 +437,10 @@ index b80eaed..d1064f5 100644
  	float yRot = packet->yRot * 360 / 256.0f;
  	float xRot = packet->xRot * 360 / 256.0f;
  
-diff --git a/_patch_old/Minecraft.Client/Common/Consoles_App.cpp b/_patch_new/Minecraft.Client/Common/Consoles_App.cpp
+diff --git a/Minecraft.Client/Common/Consoles_App.cpp b/Minecraft.Client/Common/Consoles_App.cpp
 index 12aecb3..5879830 100644
---- a/_patch_old/Minecraft.Client/Common/Consoles_App.cpp
-+++ b/_patch_new/Minecraft.Client/Common/Consoles_App.cpp
+--- a/Minecraft.Client/Common/Consoles_App.cpp
++++ b/Minecraft.Client/Common/Consoles_App.cpp
 @@ -3217,7 +3217,7 @@ void CMinecraftApp::HandleXuiActions(void)
  								bool gameStarted = false;
  								for(int i = 0; i < pMinecraft->levels.length; i++)
@@ -450,10 +450,10 @@ index 12aecb3..5879830 100644
  									{
  										gameStarted = true;
  										break;
-diff --git a/_patch_old/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp b/_patch_new/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp
+diff --git a/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp b/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp
 index 0476b0e..73dc5ee 100644
---- a/_patch_old/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp
-+++ b/_patch_new/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp
+--- a/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp
++++ b/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp
 @@ -7,6 +7,8 @@
  #include "..\..\..\Minecraft.World\StringHelpers.h"
  #include "..\..\..\Minecraft.World\net.minecraft.h"
@@ -463,10 +463,10 @@ index 0476b0e..73dc5ee 100644
  ConsoleGenerateStructure::ConsoleGenerateStructure() : StructurePiece(0)
  {
  	m_x = m_y = m_z = 0;
-diff --git a/_patch_old/Minecraft.Client/Common/UI/UIScene_CreateWorldMenu.cpp b/_patch_new/Minecraft.Client/Common/UI/UIScene_CreateWorldMenu.cpp
+diff --git a/Minecraft.Client/Common/UI/UIScene_CreateWorldMenu.cpp b/Minecraft.Client/Common/UI/UIScene_CreateWorldMenu.cpp
 index fa41909..bcf204c 100644
---- a/_patch_old/Minecraft.Client/Common/UI/UIScene_CreateWorldMenu.cpp
-+++ b/_patch_new/Minecraft.Client/Common/UI/UIScene_CreateWorldMenu.cpp
+--- a/Minecraft.Client/Common/UI/UIScene_CreateWorldMenu.cpp
++++ b/Minecraft.Client/Common/UI/UIScene_CreateWorldMenu.cpp
 @@ -1176,7 +1176,7 @@ void UIScene_CreateWorldMenu::CreateGame(UIScene_CreateWorldMenu* pClass, DWORD
  
  	param->settings = app.GetGameHostOption( eGameHostOption_All );
@@ -476,10 +476,10 @@ index fa41909..bcf204c 100644
  	switch(pClass->m_MoreOptionsParams.worldSize)
  	{
  	case 0:
-diff --git a/_patch_old/Minecraft.Client/Common/UI/UIScene_LaunchMoreOptionsMenu.cpp b/_patch_new/Minecraft.Client/Common/UI/UIScene_LaunchMoreOptionsMenu.cpp
-index 6d472b5..e6b333f 100644
---- a/_patch_old/Minecraft.Client/Common/UI/UIScene_LaunchMoreOptionsMenu.cpp
-+++ b/_patch_new/Minecraft.Client/Common/UI/UIScene_LaunchMoreOptionsMenu.cpp
+diff --git a/Minecraft.Client/Common/UI/UIScene_LaunchMoreOptionsMenu.cpp b/Minecraft.Client/Common/UI/UIScene_LaunchMoreOptionsMenu.cpp
+index 6d472b5..9e30319 100644
+--- a/Minecraft.Client/Common/UI/UIScene_LaunchMoreOptionsMenu.cpp
++++ b/Minecraft.Client/Common/UI/UIScene_LaunchMoreOptionsMenu.cpp
 @@ -5,7 +5,11 @@
  #define GAME_CREATE_ONLINE_TIMER_ID 0
  #define GAME_CREATE_ONLINE_TIMER_TIME 100
@@ -553,10 +553,10 @@ index 6d472b5..e6b333f 100644
 -}
 +}
 \ No newline at end of file
-diff --git a/_patch_old/Minecraft.Client/Common/UI/UIScene_LoadOrJoinMenu.cpp b/_patch_new/Minecraft.Client/Common/UI/UIScene_LoadOrJoinMenu.cpp
+diff --git a/Minecraft.Client/Common/UI/UIScene_LoadOrJoinMenu.cpp b/Minecraft.Client/Common/UI/UIScene_LoadOrJoinMenu.cpp
 index 1d90da7..6965dac 100644
---- a/_patch_old/Minecraft.Client/Common/UI/UIScene_LoadOrJoinMenu.cpp
-+++ b/_patch_new/Minecraft.Client/Common/UI/UIScene_LoadOrJoinMenu.cpp
+--- a/Minecraft.Client/Common/UI/UIScene_LoadOrJoinMenu.cpp
++++ b/Minecraft.Client/Common/UI/UIScene_LoadOrJoinMenu.cpp
 @@ -396,6 +396,8 @@ void UIScene_LoadOrJoinMenu::updateTooltips()
  // 
  void UIScene_LoadOrJoinMenu::Initialise()
@@ -596,10 +596,10 @@ index 1d90da7..6965dac 100644
                  //CD - Fix - Adding define for ORBIS/XBOXONE
  #if defined(_XBOX_ONE) || defined(__ORBIS__)
                  m_spaceIndicatorSaves.reset();
-diff --git a/_patch_old/Minecraft.Client/GameRenderer.cpp b/_patch_new/Minecraft.Client/GameRenderer.cpp
+diff --git a/Minecraft.Client/GameRenderer.cpp b/Minecraft.Client/GameRenderer.cpp
 index 508b3a1..609cb0d 100644
---- a/_patch_old/Minecraft.Client/GameRenderer.cpp
-+++ b/_patch_new/Minecraft.Client/GameRenderer.cpp
+--- a/Minecraft.Client/GameRenderer.cpp
++++ b/Minecraft.Client/GameRenderer.cpp
 @@ -309,8 +309,8 @@ void GameRenderer::pick(float a)
  	// 4J - added - stop blocks right at the edge of the world from being pickable so we shouldn't be able to directly destroy or create anything there
  	if( mc->hitResult )
@@ -620,10 +620,10 @@ index 508b3a1..609cb0d 100644
  	Chunk::CreateNewThreadStorage();
  #endif
  	Tile::CreateNewThreadStorage();
-diff --git a/_patch_old/Minecraft.Client/Gui.cpp b/_patch_new/Minecraft.Client/Gui.cpp
+diff --git a/Minecraft.Client/Gui.cpp b/Minecraft.Client/Gui.cpp
 index 7d76edb..6d9e8aa 100644
---- a/_patch_old/Minecraft.Client/Gui.cpp
-+++ b/_patch_new/Minecraft.Client/Gui.cpp
+--- a/Minecraft.Client/Gui.cpp
++++ b/Minecraft.Client/Gui.cpp
 @@ -843,13 +843,20 @@ void Gui::render(float a, bool mouseFree, int xMouse, int yMouse)
  		int px = Mth::floor(minecraft->player->x);
  		int py = Mth::floor(minecraft->player->y);
@@ -650,10 +650,10 @@ index 7d76edb..6d9e8aa 100644
  		}
  
          glPopMatrix();
-diff --git a/_patch_old/Minecraft.Client/LevelRenderer.cpp b/_patch_new/Minecraft.Client/LevelRenderer.cpp
-index 9836007..f9512ef 100644
---- a/_patch_old/Minecraft.Client/LevelRenderer.cpp
-+++ b/_patch_new/Minecraft.Client/LevelRenderer.cpp
+diff --git a/Minecraft.Client/LevelRenderer.cpp b/Minecraft.Client/LevelRenderer.cpp
+index 9836007..74c11f6 100644
+--- a/Minecraft.Client/LevelRenderer.cpp
++++ b/Minecraft.Client/LevelRenderer.cpp
 @@ -71,34 +71,29 @@ static LevelRenderer_FindNearestChunk_DataIn g_findNearestChunkDataIn __attribut
  
  const unsigned int HALO_RING_RADIUS = 100;
@@ -1018,10 +1018,10 @@ index 9836007..f9512ef 100644
  void LevelRenderer::staticCtor()
  {
  	s_rebuildCompleteEvents = new C4JThread::EventArray(MAX_CHUNK_REBUILD_THREADS);
-diff --git a/_patch_old/Minecraft.Client/LevelRenderer.h b/_patch_new/Minecraft.Client/LevelRenderer.h
-index 41eb359..3059047 100644
---- a/_patch_old/Minecraft.Client/LevelRenderer.h
-+++ b/_patch_new/Minecraft.Client/LevelRenderer.h
+diff --git a/Minecraft.Client/LevelRenderer.h b/Minecraft.Client/LevelRenderer.h
+index 41eb359..15c9868 100644
+--- a/Minecraft.Client/LevelRenderer.h
++++ b/Minecraft.Client/LevelRenderer.h
 @@ -24,6 +24,8 @@ class IconRegister;
  class Tesselator;
  using namespace std;
@@ -1063,7 +1063,7 @@ index 41eb359..3059047 100644
  public:
  	LevelRenderer(Minecraft *mc, Textures *textures);
  private:
-@@ -207,11 +214,14 @@ public:
+@@ -207,9 +214,12 @@ public:
  	static const int    DIMENSION_OFFSETS[3];
  	// This is the TOTAL area of columns of chunks to be allocated for render round the players. So for one player, it would be a region of
  	// sqrt(PLAYER_RENDER_AREA) x sqrt(PLAYER_RENDER_AREA)
@@ -1076,11 +1076,8 @@ index 41eb359..3059047 100644
 +	static const int	PLAYER_VIEW_DISTANCE = 16;
 +	static const int	PLAYER_RENDER_AREA = 256;
  #else
--	static const int	PLAYER_RENDER_AREA = 400;
-+	static const int	PLAYER_RENDER_AREA = 400;
+ 	static const int	PLAYER_RENDER_AREA = 400;
  #endif
- 
- 	static int			getDimensionIndexFromId(int id);
 @@ -261,8 +271,8 @@ public:
  	__int64				lastDirtyChunkFound;
  	static const int	FORCE_DIRTY_CHUNK_CHECK_PERIOD_MS = 250;
@@ -1092,11 +1089,11 @@ index 41eb359..3059047 100644
  	static const int MAX_CHUNK_REBUILD_THREADS = MAX_CONCURRENT_CHUNK_REBUILDS - 1;
  	static Chunk permaChunk[MAX_CONCURRENT_CHUNK_REBUILDS];
  	static C4JThread *rebuildThreads[MAX_CHUNK_REBUILD_THREADS];
-diff --git a/_patch_new/Minecraft.Client/MemLog.h b/_patch_new/Minecraft.Client/MemLog.h
+diff --git a/Minecraft.Client/MemLog.h b/Minecraft.Client/MemLog.h
 new file mode 100644
-index 0000000..2e4a3b8
+index 0000000..483f639
 --- /dev/null
-+++ b/_patch_new/Minecraft.Client/MemLog.h
++++ b/Minecraft.Client/MemLog.h
 @@ -0,0 +1,34 @@
 +#pragma once
 +#if defined(_WIN32) || defined(_WINDOWS64)
@@ -1133,10 +1130,10 @@ index 0000000..2e4a3b8
 +inline void MemLogProcess(const char *tag) {}
 +#endif
 \ No newline at end of file
-diff --git a/_patch_old/Minecraft.Client/Minecraft.cpp b/_patch_new/Minecraft.Client/Minecraft.cpp
+diff --git a/Minecraft.Client/Minecraft.cpp b/Minecraft.Client/Minecraft.cpp
 index 1892fb3..97250af 100644
---- a/_patch_old/Minecraft.Client/Minecraft.cpp
-+++ b/_patch_new/Minecraft.Client/Minecraft.cpp
+--- a/Minecraft.Client/Minecraft.cpp
++++ b/Minecraft.Client/Minecraft.cpp
 @@ -4372,7 +4372,7 @@ void Minecraft::main()
  	ColourTable::staticCtor();
  	app.loadDefaultGameRules();
@@ -1146,10 +1143,10 @@ index 1892fb3..97250af 100644
  	LevelRenderer::staticCtor();
  #endif
  
-diff --git a/_patch_old/Minecraft.Client/MinecraftServer.cpp b/_patch_new/Minecraft.Client/MinecraftServer.cpp
+diff --git a/Minecraft.Client/MinecraftServer.cpp b/Minecraft.Client/MinecraftServer.cpp
 index ceb9554..aee20a3 100644
---- a/_patch_old/Minecraft.Client/MinecraftServer.cpp
-+++ b/_patch_new/Minecraft.Client/MinecraftServer.cpp
+--- a/Minecraft.Client/MinecraftServer.cpp
++++ b/Minecraft.Client/MinecraftServer.cpp
 @@ -524,7 +524,7 @@ bool MinecraftServer::loadLevel(LevelStorageSource *storageSource, const wstring
  #ifdef __PSVITA__
  	int r = 48;
@@ -1215,10 +1212,10 @@ index ceb9554..aee20a3 100644
      vector<wstring> toRemove;
      for (AUTO_VAR(it, ironTimers.begin()); it != ironTimers.end(); it++ )
  	{
-diff --git a/_patch_old/Minecraft.Client/Minimap.cpp b/_patch_new/Minecraft.Client/Minimap.cpp
+diff --git a/Minecraft.Client/Minimap.cpp b/Minecraft.Client/Minimap.cpp
 index c18cd26..eca4a87 100644
---- a/_patch_old/Minecraft.Client/Minimap.cpp
-+++ b/_patch_new/Minecraft.Client/Minimap.cpp
+--- a/Minecraft.Client/Minimap.cpp
++++ b/Minecraft.Client/Minimap.cpp
 @@ -146,7 +146,7 @@ void Minimap::render(shared_ptr<Player> player, Textures *textures, shared_ptr<M
  
  	AUTO_VAR(itEnd, data->decorations.end());
@@ -1246,10 +1243,10 @@ index c18cd26..eca4a87 100644
  	// For players on the edge of the world
  	textures->bind(textures->loadTexture(TN_MISC_ADDITIONALMAPICONS));
  
-diff --git a/_patch_old/Minecraft.Client/MultiPlayerChunkCache.cpp b/_patch_new/Minecraft.Client/MultiPlayerChunkCache.cpp
+diff --git a/Minecraft.Client/MultiPlayerChunkCache.cpp b/Minecraft.Client/MultiPlayerChunkCache.cpp
 index 8c6c90e..a580bac 100644
---- a/_patch_old/Minecraft.Client/MultiPlayerChunkCache.cpp
-+++ b/_patch_new/Minecraft.Client/MultiPlayerChunkCache.cpp
+--- a/Minecraft.Client/MultiPlayerChunkCache.cpp
++++ b/Minecraft.Client/MultiPlayerChunkCache.cpp
 @@ -1,4 +1,5 @@
  #include "stdafx.h"
 +#include "MultiPlayerLocalPlayer.h"
@@ -1862,10 +1859,10 @@ index 8c6c90e..a580bac 100644
 +	LeaveCriticalSection(&m_csLoadCreate);
  }
 \ No newline at end of file
-diff --git a/_patch_old/Minecraft.Client/MultiPlayerChunkCache.h b/_patch_new/Minecraft.Client/MultiPlayerChunkCache.h
+diff --git a/Minecraft.Client/MultiPlayerChunkCache.h b/Minecraft.Client/MultiPlayerChunkCache.h
 index 8fc427a..6112e6a 100644
---- a/_patch_old/Minecraft.Client/MultiPlayerChunkCache.h
-+++ b/_patch_new/Minecraft.Client/MultiPlayerChunkCache.h
+--- a/Minecraft.Client/MultiPlayerChunkCache.h
++++ b/Minecraft.Client/MultiPlayerChunkCache.h
 @@ -1,47 +1,86 @@
  #pragma once
 +
@@ -1973,10 +1970,10 @@ index 8fc427a..6112e6a 100644
 +	LevelChunk **getCache() { return NULL; }
  };
 \ No newline at end of file
-diff --git a/_patch_old/Minecraft.Client/MultiPlayerLevel.cpp b/_patch_new/Minecraft.Client/MultiPlayerLevel.cpp
+diff --git a/Minecraft.Client/MultiPlayerLevel.cpp b/Minecraft.Client/MultiPlayerLevel.cpp
 index 24b12bc..d37a470 100644
---- a/_patch_old/Minecraft.Client/MultiPlayerLevel.cpp
-+++ b/_patch_new/Minecraft.Client/MultiPlayerLevel.cpp
+--- a/Minecraft.Client/MultiPlayerLevel.cpp
++++ b/Minecraft.Client/MultiPlayerLevel.cpp
 @@ -153,39 +153,8 @@ void MultiPlayerLevel::tick()
  	chunkCache->tick();
  	tickTiles();
@@ -2043,10 +2040,10 @@ index 24b12bc..d37a470 100644
 -
 +}
 \ No newline at end of file
-diff --git a/_patch_old/Minecraft.Client/PS3/Leaderboards/PS3LeaderboardManager.cpp b/_patch_new/Minecraft.Client/PS3/Leaderboards/PS3LeaderboardManager.cpp
-index 38380bf..f358052 100644
---- a/_patch_old/Minecraft.Client/PS3/Leaderboards/PS3LeaderboardManager.cpp
-+++ b/_patch_new/Minecraft.Client/PS3/Leaderboards/PS3LeaderboardManager.cpp
+diff --git a/Minecraft.Client/PS3/Leaderboards/PS3LeaderboardManager.cpp b/Minecraft.Client/PS3/Leaderboards/PS3LeaderboardManager.cpp
+index 38380bf..bd68bc3 100644
+--- a/Minecraft.Client/PS3/Leaderboards/PS3LeaderboardManager.cpp
++++ b/Minecraft.Client/PS3/Leaderboards/PS3LeaderboardManager.cpp
 @@ -650,7 +650,7 @@ void PS3LeaderboardManager::Tick()
  
  bool PS3LeaderboardManager::OpenSession()
@@ -2056,7 +2053,7 @@ index 38380bf..f358052 100644
  	{
  		if (m_threadScoreboard == NULL)
  		{
-@@ -667,16 +667,18 @@ bool PS3LeaderboardManager::OpenSession()
+@@ -667,16 +667,13 @@ bool PS3LeaderboardManager::OpenSession()
  		app.DebugPrintf("[LeaderboardManager] OpenSession(): Another session opened, total=%i\n", m_openSessions+1);
  	}
  
@@ -2067,20 +2064,18 @@ index 38380bf..f358052 100644
  
  void PS3LeaderboardManager::CloseSession()
  {
-+	/*
- 	m_openSessions--;
- 
- 	if (m_openSessions == 0)	app.DebugPrintf("[LeaderboardManager] CloseSession(): Quitting sceNpScore utility.\n");
+-	m_openSessions--;
+-
+-	if (m_openSessions == 0)	app.DebugPrintf("[LeaderboardManager] CloseSession(): Quitting sceNpScore utility.\n");
 -	else						app.DebugPrintf("[LeaderboardManager] CloseSession(): %i sessions still open.\n", m_openSessions);
-+	else						app.DebugPrintf("[LeaderboardManager] CloseSession(): %i sessions still open.\n", m_openSessions);*/
 +	return;
  }
  
  void PS3LeaderboardManager::DeleteSession() {}
-diff --git a/_patch_old/Minecraft.Client/PS3/Network/SQRNetworkManager_PS3.cpp b/_patch_new/Minecraft.Client/PS3/Network/SQRNetworkManager_PS3.cpp
+diff --git a/Minecraft.Client/PS3/Network/SQRNetworkManager_PS3.cpp b/Minecraft.Client/PS3/Network/SQRNetworkManager_PS3.cpp
 index 46b1916..41a621c 100644
---- a/_patch_old/Minecraft.Client/PS3/Network/SQRNetworkManager_PS3.cpp
-+++ b/_patch_new/Minecraft.Client/PS3/Network/SQRNetworkManager_PS3.cpp
+--- a/Minecraft.Client/PS3/Network/SQRNetworkManager_PS3.cpp
++++ b/Minecraft.Client/PS3/Network/SQRNetworkManager_PS3.cpp
 @@ -501,7 +501,10 @@ void SQRNetworkManager_PS3::CreateAndJoinRoom(int hostIndex, int localPlayerMask
  		}
  	}
@@ -2109,10 +2104,10 @@ index 46b1916..41a621c 100644
  			break;
  		case CELL_SYSUTIL_NET_CTL_NETSTART_UNLOADED:
  			break;
-diff --git a/_patch_old/Minecraft.Client/PS3/Network/SonyCommerce_PS3.cpp b/_patch_new/Minecraft.Client/PS3/Network/SonyCommerce_PS3.cpp
-index 230e030..6805e4f 100644
---- a/_patch_old/Minecraft.Client/PS3/Network/SonyCommerce_PS3.cpp
-+++ b/_patch_new/Minecraft.Client/PS3/Network/SonyCommerce_PS3.cpp
+diff --git a/Minecraft.Client/PS3/Network/SonyCommerce_PS3.cpp b/Minecraft.Client/PS3/Network/SonyCommerce_PS3.cpp
+index 230e030..293ebbf 100644
+--- a/Minecraft.Client/PS3/Network/SonyCommerce_PS3.cpp
++++ b/Minecraft.Client/PS3/Network/SonyCommerce_PS3.cpp
 @@ -83,15 +83,14 @@ void SonyCommerce_PS3::Init()
  
  void SonyCommerce_PS3::CheckForTrialUpgradeKey_Callback(LPVOID param, bool bFullVersion)
@@ -2149,10 +2144,10 @@ index 230e030..6805e4f 100644
  }
  
  int SonyCommerce_PS3::Shutdown()
-diff --git a/_patch_old/Minecraft.Client/PS3/PS3Extras/Ps3Stubs.cpp b/_patch_new/Minecraft.Client/PS3/PS3Extras/Ps3Stubs.cpp
-index 47cd710..5a7eabc 100644
---- a/_patch_old/Minecraft.Client/PS3/PS3Extras/Ps3Stubs.cpp
-+++ b/_patch_new/Minecraft.Client/PS3/PS3Extras/Ps3Stubs.cpp
+diff --git a/Minecraft.Client/PS3/PS3Extras/Ps3Stubs.cpp b/Minecraft.Client/PS3/PS3Extras/Ps3Stubs.cpp
+index 47cd710..c477ac9 100644
+--- a/Minecraft.Client/PS3/PS3Extras/Ps3Stubs.cpp
++++ b/Minecraft.Client/PS3/PS3Extras/Ps3Stubs.cpp
 @@ -268,37 +268,64 @@ LPVOID VirtualAlloc(LPVOID lpAddress, SIZE_T dwSize, DWORD flAllocationType, DWO
  { 
  	int err;
@@ -2261,10 +2256,10 @@ index 47cd710..5a7eabc 100644
  	}
  	return TRUE;
  }
-diff --git a/_patch_old/Minecraft.Client/PS3/PS3_Minecraft.cpp b/_patch_new/Minecraft.Client/PS3/PS3_Minecraft.cpp
-index 821a47d..47077db 100644
---- a/_patch_old/Minecraft.Client/PS3/PS3_Minecraft.cpp
-+++ b/_patch_new/Minecraft.Client/PS3/PS3_Minecraft.cpp
+diff --git a/Minecraft.Client/PS3/PS3_Minecraft.cpp b/Minecraft.Client/PS3/PS3_Minecraft.cpp
+index 821a47d..dd401a4 100644
+--- a/Minecraft.Client/PS3/PS3_Minecraft.cpp
++++ b/Minecraft.Client/PS3/PS3_Minecraft.cpp
 @@ -882,6 +882,7 @@ int main()
  		app.GAME_DEFINED_PROFILE_DATA_BYTES*XUSER_MAX_COUNT,
  		&app.uiGameDefinedDataChangedBitmask);
@@ -2300,10 +2295,10 @@ index 821a47d..47077db 100644
  
  	if(ShutdownManager::ShouldRun(ShutdownManager::eMainThread))
  	{
-diff --git a/_patch_old/Minecraft.Client/PlayerChunkMap.cpp b/_patch_new/Minecraft.Client/PlayerChunkMap.cpp
+diff --git a/Minecraft.Client/PlayerChunkMap.cpp b/Minecraft.Client/PlayerChunkMap.cpp
 index aedd5a9..b79ff6f 100644
---- a/_patch_old/Minecraft.Client/PlayerChunkMap.cpp
-+++ b/_patch_new/Minecraft.Client/PlayerChunkMap.cpp
+--- a/Minecraft.Client/PlayerChunkMap.cpp
++++ b/Minecraft.Client/PlayerChunkMap.cpp
 @@ -72,7 +72,7 @@ void PlayerChunkMap::PlayerChunk::add(shared_ptr<ServerPlayer> player, bool send
  	
  	player->chunksToSend.push_back(pos);
@@ -2365,10 +2360,10 @@ index aedd5a9..b79ff6f 100644
  	getLevel()->cache->dontDrop(xc,zc);
  #endif
  
-diff --git a/_patch_old/Minecraft.Client/PlayerChunkMap.h b/_patch_new/Minecraft.Client/PlayerChunkMap.h
+diff --git a/Minecraft.Client/PlayerChunkMap.h b/Minecraft.Client/PlayerChunkMap.h
 index 6132427..15c37db 100644
---- a/_patch_old/Minecraft.Client/PlayerChunkMap.h
-+++ b/_patch_new/Minecraft.Client/PlayerChunkMap.h
+--- a/Minecraft.Client/PlayerChunkMap.h
++++ b/Minecraft.Client/PlayerChunkMap.h
 @@ -11,8 +11,8 @@ using namespace std;
  class PlayerChunkMap
  {
@@ -2380,10 +2375,10 @@ index 6132427..15c37db 100644
  #else
  	static const int MAX_VIEW_DISTANCE = 15;
  #endif
-diff --git a/_patch_old/Minecraft.Client/PlayerConnection.cpp b/_patch_new/Minecraft.Client/PlayerConnection.cpp
-index f0e538a..1929b18 100644
---- a/_patch_old/Minecraft.Client/PlayerConnection.cpp
-+++ b/_patch_new/Minecraft.Client/PlayerConnection.cpp
+diff --git a/Minecraft.Client/PlayerConnection.cpp b/Minecraft.Client/PlayerConnection.cpp
+index f0e538a..6e40f55 100644
+--- a/Minecraft.Client/PlayerConnection.cpp
++++ b/Minecraft.Client/PlayerConnection.cpp
 @@ -191,7 +191,6 @@ void PlayerConnection::handleMovePlayer(shared_ptr<MovePlayerPacket> packet)
  #ifndef _CONTENT_PACKAGE
  					wprintf(L"%ls was caught trying to crash the server with an invalid position.", player->name.c_str());
@@ -2410,10 +2405,10 @@ index f0e538a..1929b18 100644
  			int scale = MapItemSavedData::MAP_SIZE * 2 * (1 << mapScale);
  			int centreXC = (int) (Math::round(player->x / scale) * scale);
  			int centreZC = (int) (Math::round(player->z / scale) * scale);
-diff --git a/_patch_old/Minecraft.Client/PlayerList.cpp b/_patch_new/Minecraft.Client/PlayerList.cpp
+diff --git a/Minecraft.Client/PlayerList.cpp b/Minecraft.Client/PlayerList.cpp
 index 7921cbf..d21ff6c 100644
---- a/_patch_old/Minecraft.Client/PlayerList.cpp
-+++ b/_patch_new/Minecraft.Client/PlayerList.cpp
+--- a/Minecraft.Client/PlayerList.cpp
++++ b/Minecraft.Client/PlayerList.cpp
 @@ -42,12 +42,12 @@ PlayerList::PlayerList(MinecraftServer *server)
  	overrideGameMode = NULL;
  	allowCheatsForAllPlayers = false;
@@ -2447,10 +2442,10 @@ index 7921cbf..d21ff6c 100644
 +	app.DebugPrintf("PlayerList::setViewDistance: %d -> %d\n", viewDistance, newViewDistance);
  	viewDistance = newViewDistance;
  }
-diff --git a/_patch_old/Minecraft.Client/ServerChunkCache.cpp b/_patch_new/Minecraft.Client/ServerChunkCache.cpp
-index 1fe1a86..225823b 100644
---- a/_patch_old/Minecraft.Client/ServerChunkCache.cpp
-+++ b/_patch_new/Minecraft.Client/ServerChunkCache.cpp
+diff --git a/Minecraft.Client/ServerChunkCache.cpp b/Minecraft.Client/ServerChunkCache.cpp
+index 1fe1a86..31e8d0c 100644
+--- a/Minecraft.Client/ServerChunkCache.cpp
++++ b/Minecraft.Client/ServerChunkCache.cpp
 @@ -11,67 +11,157 @@
  #include "..\Minecraft.World\ThreadName.h"
  #include "..\Minecraft.World\compression.h"
@@ -3925,10 +3920,10 @@ index 1fe1a86..225823b 100644
 -}
 +}
 \ No newline at end of file
-diff --git a/_patch_old/Minecraft.Client/ServerChunkCache.h b/_patch_new/Minecraft.Client/ServerChunkCache.h
+diff --git a/Minecraft.Client/ServerChunkCache.h b/Minecraft.Client/ServerChunkCache.h
 index 058cecc..b7f8029 100644
---- a/_patch_old/Minecraft.Client/ServerChunkCache.h
-+++ b/_patch_new/Minecraft.Client/ServerChunkCache.h
+--- a/Minecraft.Client/ServerChunkCache.h
++++ b/Minecraft.Client/ServerChunkCache.h
 @@ -1,86 +1,121 @@
  #pragma once
 +
@@ -4097,10 +4092,10 @@ index 058cecc..b7f8029 100644
 -};
 +};
 \ No newline at end of file
-diff --git a/_patch_old/Minecraft.Client/ServerLevel.cpp b/_patch_new/Minecraft.Client/ServerLevel.cpp
-index de8c66c..146a9ed 100644
---- a/_patch_old/Minecraft.Client/ServerLevel.cpp
-+++ b/_patch_new/Minecraft.Client/ServerLevel.cpp
+diff --git a/Minecraft.Client/ServerLevel.cpp b/Minecraft.Client/ServerLevel.cpp
+index de8c66c..4bc047e 100644
+--- a/Minecraft.Client/ServerLevel.cpp
++++ b/Minecraft.Client/ServerLevel.cpp
 @@ -61,7 +61,7 @@ void ServerLevel::staticCtor()
  	m_updateThread = new C4JThread(runUpdate, NULL, "Tile update");
  	m_updateThread->SetProcessor(CPU_CORE_TILE_UPDATE);
@@ -4427,12 +4422,12 @@ index de8c66c..146a9ed 100644
              int z = ((val >> 8) & 15);
              int yy = this->getTopRainBlock(x + xo, z + zo);
 -            if (shouldFreeze(x + xo, yy - 1, z + zo))
--			{
++			if (yy > 0 && yy < Level::maxBuildHeight)
+ 			{
 -                setTile(x + xo, yy - 1, z + zo, Tile::ice_Id);
 -            }
 -            if (isRaining() && shouldSnow(x + xo, yy, z + zo))
-+			if (yy > 0 && yy < Level::maxBuildHeight)
- 			{
+-			{
 -                setTile(x + xo, yy, z + zo, Tile::topSnow_Id);
 +				if (shouldFreeze(x + xo, yy - 1, z + zo))
 +				{
@@ -4631,26 +4626,27 @@ index de8c66c..146a9ed 100644
  	if(bAutosave)
  	{
  		chunkSource->saveAllEntities();
-@@ -890,12 +835,10 @@ void ServerLevel::save(bool force, ProgressListener *progressListener, bool bAut
+@@ -890,44 +835,19 @@ void ServerLevel::save(bool force, ProgressListener *progressListener, bool bAut
  	{
  		chunkSource->save(force, progressListener);
  
 -#ifdef _LARGE_WORLDS
 -		// 4J Stu - Only do this if there are players in the level
-+#if defined(_LARGE_WORLDS) || defined(__PS3__)
-+		/*
- 		if(chunkMap->players.size() > 0)
- 		{
+-		if(chunkMap->players.size() > 0)
+-		{
 -			// 4J Stu - This will come in a later change anyway
 -			// clean cache
- 			vector<LevelChunk *> *loadedChunkList = cache->getLoadedChunkList();
- 			for (AUTO_VAR(it, loadedChunkList->begin()); it != loadedChunkList->end(); ++it)
- 			{
-@@ -906,28 +849,19 @@ void ServerLevel::save(bool force, ProgressListener *progressListener, bool bAut
- 				}
- 			}
- 		}
-+		*/
+-			vector<LevelChunk *> *loadedChunkList = cache->getLoadedChunkList();
+-			for (AUTO_VAR(it, loadedChunkList->begin()); it != loadedChunkList->end(); ++it)
+-			{
+-				LevelChunk *lc = *it;
+-				if (!chunkMap->hasChunk(lc->x, lc->z) )
+-				{
+-					cache->drop(lc->x, lc->z);
+-				}
+-			}
+-		}
++#if defined(_LARGE_WORLDS) || defined(__PS3__)
  #endif
  	}
 -
@@ -4676,7 +4672,7 @@ index de8c66c..146a9ed 100644
  		DLCPack * pDLCPack=pDLCTexPack->getDLCInfoParentPack();
  
  		if(!pDLCPack->hasPurchasedFile( DLCManager::e_DLCType_Texture, L"" ))
-@@ -943,7 +877,6 @@ void ServerLevel::saveToDisc(ProgressListener *progressListener, bool autosave)
+@@ -943,7 +863,6 @@ void ServerLevel::saveToDisc(ProgressListener *progressListener, bool autosave)
  void ServerLevel::saveLevelData()
  {
  	checkSession();
@@ -4684,7 +4680,7 @@ index de8c66c..146a9ed 100644
  	levelStorage->saveLevelData(levelData, &players);
  	savedDataStorage->save();
  }
-@@ -955,13 +888,12 @@ void ServerLevel::entityAdded(shared_ptr<Entity> e)
+@@ -955,13 +874,12 @@ void ServerLevel::entityAdded(shared_ptr<Entity> e)
  	vector<shared_ptr<Entity> > *es = e->getSubEntities();
  	if (es != NULL)
  	{
@@ -4699,7 +4695,7 @@ index de8c66c..146a9ed 100644
  }
  
  void ServerLevel::entityRemoved(shared_ptr<Entity> e)
-@@ -971,13 +903,12 @@ void ServerLevel::entityRemoved(shared_ptr<Entity> e)
+@@ -971,13 +889,12 @@ void ServerLevel::entityRemoved(shared_ptr<Entity> e)
  	vector<shared_ptr<Entity> > *es = e->getSubEntities();
  	if (es != NULL)
  	{
@@ -4714,7 +4710,7 @@ index de8c66c..146a9ed 100644
  }
  
  shared_ptr<Entity> ServerLevel::getEntity(int id)
-@@ -1003,8 +934,6 @@ void ServerLevel::broadcastEntityEvent(shared_ptr<Entity> e, byte event)
+@@ -1003,8 +920,6 @@ void ServerLevel::broadcastEntityEvent(shared_ptr<Entity> e, byte event)
  
  shared_ptr<Explosion> ServerLevel::explode(shared_ptr<Entity> source, double x, double y, double z, float r, bool fire, bool destroyBlocks)
  {
@@ -4723,7 +4719,7 @@ index de8c66c..146a9ed 100644
      shared_ptr<Explosion> explosion = shared_ptr<Explosion>( new Explosion(this, source, x, y, z, r) );
      explosion->fire = fire;
  	explosion->destroyBlocks = destroyBlocks;
-@@ -1047,8 +976,6 @@ shared_ptr<Explosion> ServerLevel::explode(shared_ptr<Entity> source, double x,
+@@ -1047,8 +962,6 @@ shared_ptr<Explosion> ServerLevel::explode(shared_ptr<Entity> source, double x,
          if (player->distanceToSqr(x, y, z) < 64 * 64)
  		{
  			Vec3 *knockbackVec = explosion->getHitPlayerKnockback(player);
@@ -4732,7 +4728,7 @@ index de8c66c..146a9ed 100644
  			player->connection->send( shared_ptr<ExplodePacket>( new ExplodePacket(x, y, z, r, &explosion->toBlow, knockbackVec, knockbackOnly)));
  			sentTo.push_back( player );
          }
-@@ -1059,10 +986,7 @@ shared_ptr<Explosion> ServerLevel::explode(shared_ptr<Entity> source, double x,
+@@ -1059,10 +972,7 @@ shared_ptr<Explosion> ServerLevel::explode(shared_ptr<Entity> source, double x,
  
  void ServerLevel::tileEvent(int x, int y, int z, int tile, int b0, int b1)
  {
@@ -4743,7 +4739,7 @@ index de8c66c..146a9ed 100644
  	for(AUTO_VAR(it, tileEvents[activeTileEventsList].begin()); it != tileEvents[activeTileEventsList].end(); ++it)
  	{
  		if ((*it).equals(newEvent))
-@@ -1075,14 +999,11 @@ void ServerLevel::tileEvent(int x, int y, int z, int tile, int b0, int b1)
+@@ -1075,14 +985,11 @@ void ServerLevel::tileEvent(int x, int y, int z, int tile, int b0, int b1)
  
  void ServerLevel::runTileEvents()
  {
@@ -4758,7 +4754,7 @@ index de8c66c..146a9ed 100644
  		for(AUTO_VAR(it, tileEvents[runList].begin()); it != tileEvents[runList].end(); ++it)
  		{
  			if (doTileEvent(&(*it)))
-@@ -1126,7 +1047,6 @@ void ServerLevel::tickWeather()
+@@ -1126,7 +1033,6 @@ void ServerLevel::tickWeather()
              server->getPlayers()->broadcastAll( shared_ptr<GameEventPacket>( new GameEventPacket(GameEventPacket::START_RAINING, 0) ) );
          }
      }
@@ -4766,7 +4762,7 @@ index de8c66c..146a9ed 100644
  }
  
  MinecraftServer *ServerLevel::getServer()
-@@ -1141,9 +1061,8 @@ EntityTracker *ServerLevel::getTracker()
+@@ -1141,9 +1047,8 @@ EntityTracker *ServerLevel::getTracker()
  
  void ServerLevel::setTimeAndAdjustTileTicks(__int64 newTime)
  {
@@ -4777,7 +4773,7 @@ index de8c66c..146a9ed 100644
  	vector<TickNextTickData> temp;
  	for(AUTO_VAR(it, tickNextTickList.begin()); it != tickNextTickList.end(); ++it)
  	{
-@@ -1151,10 +1070,13 @@ void ServerLevel::setTimeAndAdjustTileTicks(__int64 newTime)
+@@ -1151,10 +1056,13 @@ void ServerLevel::setTimeAndAdjustTileTicks(__int64 newTime)
  		temp.back().m_delay += delta;
  	}
  	tickNextTickList.clear();
@@ -4791,7 +4787,7 @@ index de8c66c..146a9ed 100644
  	setTime(newTime);
  }
  
-@@ -1163,7 +1085,6 @@ PlayerChunkMap *ServerLevel::getChunkMap()
+@@ -1163,7 +1071,6 @@ PlayerChunkMap *ServerLevel::getChunkMap()
  	return chunkMap;
  }
  
@@ -4799,7 +4795,7 @@ index de8c66c..146a9ed 100644
  void ServerLevel::queueSendTileUpdate(int x, int y, int z)
  {
  	EnterCriticalSection(&m_csQueueSendTileUpdates);
-@@ -1184,58 +1105,41 @@ void ServerLevel::runQueuedSendTileUpdates()
+@@ -1184,58 +1091,41 @@ void ServerLevel::runQueuedSendTileUpdates()
  	LeaveCriticalSection(&m_csQueueSendTileUpdates);
  }
  
@@ -4858,7 +4854,7 @@ index de8c66c..146a9ed 100644
  			removeEntityImmediately(m_experienceOrbEntities.front());
  		}
  		LeaveCriticalSection(&m_limiterCS);
-@@ -1243,35 +1147,30 @@ bool ServerLevel::addEntity(shared_ptr<Entity> e)
+@@ -1243,35 +1133,30 @@ bool ServerLevel::addEntity(shared_ptr<Entity> e)
  	return Level::addEntity(e);
  }
  
@@ -4894,7 +4890,7 @@ index de8c66c..146a9ed 100644
  		LeaveCriticalSection(&m_limiterCS);
  	}
  	else if( dynamic_pointer_cast<PrimedTnt>(e) != NULL )
-@@ -1288,59 +1187,46 @@ void ServerLevel::entityAddedExtra(shared_ptr<Entity> e)
+@@ -1288,59 +1173,46 @@ void ServerLevel::entityAddedExtra(shared_ptr<Entity> e)
  	}
  }
  
@@ -4954,7 +4950,7 @@ index de8c66c..146a9ed 100644
  		LeaveCriticalSection(&m_limiterCS);
  	} 
  	else if( dynamic_pointer_cast<PrimedTnt>(e) != NULL )
-@@ -1383,16 +1269,20 @@ int ServerLevel::runUpdate(void* lpParam)
+@@ -1383,16 +1255,20 @@ int ServerLevel::runUpdate(void* lpParam)
  		if(!ShutdownManager::ShouldRun(ShutdownManager::eRunUpdateThread)) break;
  
  		PIXBeginNamedEvent(0,"Updating tiles to be ticked");
@@ -4980,7 +4976,7 @@ index de8c66c..146a9ed 100644
  				int cx = m_updateChunkX[iLev][i];
  				int cz = m_updateChunkZ[iLev][i];
  				int minx = 0;
-@@ -1411,6 +1301,7 @@ int ServerLevel::runUpdate(void* lpParam)
+@@ -1411,6 +1287,7 @@ int ServerLevel::runUpdate(void* lpParam)
  				if( !m_level[iLev]->hasChunk(cx - 1, cz + 1) ) { minx = 4;  maxz = 11; }
  
  				LevelChunk *lc = m_level[iLev]->getChunk(cx, cz);
@@ -4988,7 +4984,7 @@ index de8c66c..146a9ed 100644
  
  				for (int j = 0; j < 80; j++)
  				{
-@@ -1422,14 +1313,11 @@ int ServerLevel::runUpdate(void* lpParam)
+@@ -1422,14 +1299,11 @@ int ServerLevel::runUpdate(void* lpParam)
  					if( ( z < minz ) || ( z > maxz ) ) continue;
  					int y = ((val >> 16) & (Level::maxBuildHeight - 1));
  
@@ -5003,7 +4999,7 @@ index de8c66c..146a9ed 100644
  					if (Tile::tiles[id] != NULL && Tile::tiles[id]->isTicking() && Tile::tiles[id]->shouldTileTick(m_level[iLev],x + (cx * 16), y, z + (cz * 16) ) )
  					{
  						if(id == Tile::grass_Id) ++grassTicks;
-@@ -1447,7 +1335,7 @@ int ServerLevel::runUpdate(void* lpParam)
+@@ -1447,7 +1321,7 @@ int ServerLevel::runUpdate(void* lpParam)
  		PIXEndNamedEvent();
  #ifdef __PS3__
  		Sleep(10);
@@ -5012,10 +5008,10 @@ index de8c66c..146a9ed 100644
  	}
  
  	ShutdownManager::HasFinished(ShutdownManager::eRunUpdateThread);
-diff --git a/_patch_old/Minecraft.Client/ServerPlayer.cpp b/_patch_new/Minecraft.Client/ServerPlayer.cpp
+diff --git a/Minecraft.Client/ServerPlayer.cpp b/Minecraft.Client/ServerPlayer.cpp
 index 489e6f3..d8e395b 100644
---- a/_patch_old/Minecraft.Client/ServerPlayer.cpp
-+++ b/_patch_new/Minecraft.Client/ServerPlayer.cpp
+--- a/Minecraft.Client/ServerPlayer.cpp
++++ b/Minecraft.Client/ServerPlayer.cpp
 @@ -28,7 +28,7 @@
  #include "LevelRenderer.h"
  
@@ -5098,10 +5094,10 @@ index 489e6f3..d8e395b 100644
  //	printf("[%d] %s: sendChunks: %d, empty: %d\n",tickCount, connection->getNetworkPlayer()->GetUID().getOnlineID(),sendChunks,chunksToSend.empty());
  	if (!chunksToSend.empty())
  	{
-diff --git a/_patch_old/Minecraft.Client/Tesselator.cpp b/_patch_new/Minecraft.Client/Tesselator.cpp
-index 366b09e..f267221 100644
---- a/_patch_old/Minecraft.Client/Tesselator.cpp
-+++ b/_patch_new/Minecraft.Client/Tesselator.cpp
+diff --git a/Minecraft.Client/Tesselator.cpp b/Minecraft.Client/Tesselator.cpp
+index 366b09e..65c6a08 100644
+--- a/Minecraft.Client/Tesselator.cpp
++++ b/Minecraft.Client/Tesselator.cpp
 @@ -331,7 +331,7 @@ void Tesselator::color(byte r, byte g, byte b)
  	color(r & 0xff, g & 0xff, b & 0xff);
  }
@@ -5204,10 +5200,10 @@ index 366b09e..f267221 100644
  {
      xo += x;
      yo += y;
-diff --git a/_patch_old/Minecraft.Client/Tesselator.h b/_patch_new/Minecraft.Client/Tesselator.h
-index 72a458c..94fde95 100644
---- a/_patch_old/Minecraft.Client/Tesselator.h
-+++ b/_patch_new/Minecraft.Client/Tesselator.h
+diff --git a/Minecraft.Client/Tesselator.h b/Minecraft.Client/Tesselator.h
+index 72a458c..27499f5 100644
+--- a/Minecraft.Client/Tesselator.h
++++ b/Minecraft.Client/Tesselator.h
 @@ -9,7 +9,7 @@ private:
  	static bool TRIANGLE_MODE;
      static bool USE_VBO;
@@ -5245,10 +5241,10 @@ index 72a458c..94fde95 100644
  	bool setMipmapEnable(bool enable);	// 4J added
  
  	bool hasMaxVertices(); // 4J Added
-diff --git a/_patch_old/Minecraft.Client/Textures.cpp b/_patch_new/Minecraft.Client/Textures.cpp
+diff --git a/Minecraft.Client/Textures.cpp b/Minecraft.Client/Textures.cpp
 index ce7a9bf..9fad9f9 100644
---- a/_patch_old/Minecraft.Client/Textures.cpp
-+++ b/_patch_new/Minecraft.Client/Textures.cpp
+--- a/Minecraft.Client/Textures.cpp
++++ b/Minecraft.Client/Textures.cpp
 @@ -120,7 +120,7 @@ wchar_t *Textures::preLoaded[TN_COUNT] =
  	L"mob/wolf_collar",
  	L"mob/zombie_villager",
@@ -5267,10 +5263,10 @@ index ce7a9bf..9fad9f9 100644
  	TN_MISC_ADDITIONALMAPICONS,
  #endif
  
-diff --git a/_patch_old/Minecraft.Client/Textures.h b/_patch_new/Minecraft.Client/Textures.h
+diff --git a/Minecraft.Client/Textures.h b/Minecraft.Client/Textures.h
 index eb0799e..0d9fe1a 100644
---- a/_patch_old/Minecraft.Client/Textures.h
-+++ b/_patch_new/Minecraft.Client/Textures.h
+--- a/Minecraft.Client/Textures.h
++++ b/Minecraft.Client/Textures.h
 @@ -113,7 +113,7 @@ typedef enum _TEXTURE_NAME
  	TN_MOB_WOLF_COLLAR,
  	TN_MOB_ZOMBIE_VILLAGER,
@@ -5280,10 +5276,10 @@ index eb0799e..0d9fe1a 100644
  	TN_MISC_ADDITIONALMAPICONS,
  #endif
  
-diff --git a/_patch_old/Minecraft.Client/TileRenderer.cpp b/_patch_new/Minecraft.Client/TileRenderer.cpp
+diff --git a/Minecraft.Client/TileRenderer.cpp b/Minecraft.Client/TileRenderer.cpp
 index 3b8d4c4..273898a 100644
---- a/_patch_old/Minecraft.Client/TileRenderer.cpp
-+++ b/_patch_new/Minecraft.Client/TileRenderer.cpp
+--- a/Minecraft.Client/TileRenderer.cpp
++++ b/Minecraft.Client/TileRenderer.cpp
 @@ -522,11 +522,11 @@ bool TileRenderer::tesselateBedInWorld( Tile* tt, int x, int y, int z )
  		float v0 = tex->getV0(true);
  		float v1 = tex->getV1(true);
@@ -8104,10 +8100,10 @@ index 3b8d4c4..273898a 100644
  	}
  
  }
-diff --git a/_patch_old/Minecraft.Client/TileRenderer.h b/_patch_new/Minecraft.Client/TileRenderer.h
+diff --git a/Minecraft.Client/TileRenderer.h b/Minecraft.Client/TileRenderer.h
 index 4045ece..a351e62 100644
---- a/_patch_old/Minecraft.Client/TileRenderer.h
-+++ b/_patch_new/Minecraft.Client/TileRenderer.h
+--- a/Minecraft.Client/TileRenderer.h
++++ b/Minecraft.Client/TileRenderer.h
 @@ -115,9 +115,9 @@ private:
  	void tesselatePistonBaseForceExtended( Tile* tile, int x, int y, int z, int forceData = -1 ); // 4J added data param
  	private:
@@ -8143,10 +8139,10 @@ index 4045ece..a351e62 100644
  	bool tesselateWaterInWorld( Tile* tt, int x, int y, int z );
  	private:
  	float getWaterHeight( int x, int y, int z, Material* m );
-diff --git a/_patch_old/Minecraft.Client/TntRenderer.cpp b/_patch_new/Minecraft.Client/TntRenderer.cpp
+diff --git a/Minecraft.Client/TntRenderer.cpp b/Minecraft.Client/TntRenderer.cpp
 index 3bb7484..921b407 100644
---- a/_patch_old/Minecraft.Client/TntRenderer.cpp
-+++ b/_patch_new/Minecraft.Client/TntRenderer.cpp
+--- a/Minecraft.Client/TntRenderer.cpp
++++ b/Minecraft.Client/TntRenderer.cpp
 @@ -16,7 +16,7 @@ void TntRenderer::render(shared_ptr<Entity> _tnt, double x, double y, double z,
  	shared_ptr<PrimedTnt> tnt = dynamic_pointer_cast<PrimedTnt>(_tnt);
  
@@ -8156,10 +8152,10 @@ index 3bb7484..921b407 100644
      if (tnt->life - a + 1 < 10)
  	{
          float g = 1 - ((tnt->life - a + 1) / 10.0f);
-diff --git a/_patch_old/Minecraft.Client/TrackedEntity.cpp b/_patch_new/Minecraft.Client/TrackedEntity.cpp
-index 70f25c9..d427305 100644
---- a/_patch_old/Minecraft.Client/TrackedEntity.cpp
-+++ b/_patch_new/Minecraft.Client/TrackedEntity.cpp
+diff --git a/Minecraft.Client/TrackedEntity.cpp b/Minecraft.Client/TrackedEntity.cpp
+index 70f25c9..df610b1 100644
+--- a/Minecraft.Client/TrackedEntity.cpp
++++ b/Minecraft.Client/TrackedEntity.cpp
 @@ -20,6 +20,11 @@
  #include "PlayerChunkMap.h"
  #include <qnet.h>
@@ -8221,32 +8217,19 @@ index 70f25c9..d427305 100644
  			return packet;
  		}
  		break;
-@@ -904,9 +909,9 @@ shared_ptr<Packet> TrackedEntity::getAddEntityPacket()
- 		}
- 
- 		shared_ptr<AddEntityPacket> packet = shared_ptr<AddEntityPacket>(new AddEntityPacket(e, AddEntityPacket::ITEM_FRAME, frame->dir, yRotp, xRotp, xp, yp, zp));
--		packet->x = Mth::floor(frame->xTile * 32.0f);
--		packet->y = Mth::floor(frame->yTile * 32.0f);
--		packet->z = Mth::floor(frame->zTile * 32.0f);
-+		packet->x = toWrappedFixedPoint((double)frame->xTile * 32.0);
-+		packet->y = toWrappedFixedPoint((double)frame->yTile * 32.0);
-+		packet->z = toWrappedFixedPoint((double)frame->zTile * 32.0);
- 		return packet;
- 	}
- 	if (e->GetType() == eTYPE_EXPERIENCEORB)
-diff --git a/_patch_old/Minecraft.Client/Windows64/Miles/include/mss.h b/_patch_new/Minecraft.Client/Windows64/Miles/include/mss.h
+diff --git a/Minecraft.Client/Windows64/Miles/include/mss.h b/Minecraft.Client/Windows64/Miles/include/mss.h
 index 531dcbc..f5aefdd 100644
---- a/_patch_old/Minecraft.Client/Windows64/Miles/include/mss.h
-+++ b/_patch_new/Minecraft.Client/Windows64/Miles/include/mss.h
+--- a/Minecraft.Client/Windows64/Miles/include/mss.h
++++ b/Minecraft.Client/Windows64/Miles/include/mss.h
 @@ -8427,3 +8427,4 @@ typedef struct _FLTPROVIDER
  RADDEFEND
  
  #endif // MSS_H
 +	
-diff --git a/_patch_old/Minecraft.World/AddEntityPacket.cpp b/_patch_new/Minecraft.World/AddEntityPacket.cpp
-index 6231537..9df7b15 100644
---- a/_patch_old/Minecraft.World/AddEntityPacket.cpp
-+++ b/_patch_new/Minecraft.World/AddEntityPacket.cpp
+diff --git a/Minecraft.World/AddEntityPacket.cpp b/Minecraft.World/AddEntityPacket.cpp
+index 6231537..ea3e828 100644
+--- a/Minecraft.World/AddEntityPacket.cpp
++++ b/Minecraft.World/AddEntityPacket.cpp
 @@ -56,7 +56,7 @@ void AddEntityPacket::read(DataInputStream *dis) // throws IOException  TODO 4J
  {
  	id = dis->readShort();
@@ -8276,10 +8259,10 @@ index 6231537..9df7b15 100644
 +	return 2 + 1 + 6 + 1 + 1 + 4 + ( data > -1 ? 6 : 0 );
 +#endif
  }
-diff --git a/_patch_old/Minecraft.World/AddIslandLayer.cpp b/_patch_new/Minecraft.World/AddIslandLayer.cpp
+diff --git a/Minecraft.World/AddIslandLayer.cpp b/Minecraft.World/AddIslandLayer.cpp
 index 21e9a96..1513cfb 100644
---- a/_patch_old/Minecraft.World/AddIslandLayer.cpp
-+++ b/_patch_new/Minecraft.World/AddIslandLayer.cpp
+--- a/Minecraft.World/AddIslandLayer.cpp
++++ b/Minecraft.World/AddIslandLayer.cpp
 @@ -34,7 +34,7 @@ intArray AddIslandLayer::getArea(int xo, int yo, int w, int h)
  				if (n2 != 0 && nextRandom(odds++) == 0) swap = n2;
  				if (n3 != 0 && nextRandom(odds++) == 0) swap = n3;
@@ -8298,10 +8281,10 @@ index 21e9a96..1513cfb 100644
  				{
  					if (c == Biome::iceFlats->id) result[x + y * w] = Biome::frozenOcean->id;
  					else result[x + y * w] = 0;
-diff --git a/_patch_old/Minecraft.World/AddMobPacket.cpp b/_patch_new/Minecraft.World/AddMobPacket.cpp
+diff --git a/Minecraft.World/AddMobPacket.cpp b/Minecraft.World/AddMobPacket.cpp
 index 7e744c0..41260ee 100644
---- a/_patch_old/Minecraft.World/AddMobPacket.cpp
-+++ b/_patch_new/Minecraft.World/AddMobPacket.cpp
+--- a/Minecraft.World/AddMobPacket.cpp
++++ b/Minecraft.World/AddMobPacket.cpp
 @@ -68,7 +68,7 @@ void AddMobPacket::read(DataInputStream *dis) //throws IOException
  {
  	id = dis->readShort();
@@ -8320,10 +8303,10 @@ index 7e744c0..41260ee 100644
  	dos->writeInt(x);
  	dos->writeInt(y);
  	dos->writeInt(z);
-diff --git a/_patch_old/Minecraft.World/BiomeCache.cpp b/_patch_new/Minecraft.World/BiomeCache.cpp
-index 0d9c017..13ad610 100644
---- a/_patch_old/Minecraft.World/BiomeCache.cpp
-+++ b/_patch_new/Minecraft.World/BiomeCache.cpp
+diff --git a/Minecraft.World/BiomeCache.cpp b/Minecraft.World/BiomeCache.cpp
+index 0d9c017..84e9817 100644
+--- a/Minecraft.World/BiomeCache.cpp
++++ b/Minecraft.World/BiomeCache.cpp
 @@ -79,54 +79,76 @@ BiomeCache::~BiomeCache()
  	DeleteCriticalSection(&m_CS);
  }
@@ -8464,10 +8447,10 @@ index 0d9c017..13ad610 100644
 +
 +#undef GET_BLOCK_UNLOCKED
 \ No newline at end of file
-diff --git a/_patch_old/Minecraft.World/BiomeDecorator.cpp b/_patch_new/Minecraft.World/BiomeDecorator.cpp
+diff --git a/Minecraft.World/BiomeDecorator.cpp b/Minecraft.World/BiomeDecorator.cpp
 index 6ca7386..70bbcaa 100644
---- a/_patch_old/Minecraft.World/BiomeDecorator.cpp
-+++ b/_patch_new/Minecraft.World/BiomeDecorator.cpp
+--- a/Minecraft.World/BiomeDecorator.cpp
++++ b/Minecraft.World/BiomeDecorator.cpp
 @@ -4,29 +4,31 @@
  #include "net.minecraft.world.level.levelgen.feature.h"
  #include "net.minecraft.world.level.biome.h"
@@ -8528,10 +8511,10 @@ index 6ca7386..70bbcaa 100644
  }
  
  
-diff --git a/_patch_old/Minecraft.World/BiomeDecorator.h b/_patch_new/Minecraft.World/BiomeDecorator.h
+diff --git a/Minecraft.World/BiomeDecorator.h b/Minecraft.World/BiomeDecorator.h
 index 0156004..1999329 100644
---- a/_patch_old/Minecraft.World/BiomeDecorator.h
-+++ b/_patch_new/Minecraft.World/BiomeDecorator.h
+--- a/Minecraft.World/BiomeDecorator.h
++++ b/Minecraft.World/BiomeDecorator.h
 @@ -16,10 +16,17 @@ class BiomeDecorator
  	friend class BeachBiome;
  	friend class JungleBiome;
@@ -8554,10 +8537,10 @@ index 0156004..1999329 100644
  	Biome *biome;
  
  public:
-diff --git a/_patch_old/Minecraft.World/BiomeSource.cpp b/_patch_new/Minecraft.World/BiomeSource.cpp
+diff --git a/Minecraft.World/BiomeSource.cpp b/Minecraft.World/BiomeSource.cpp
 index b16efd3..974874a 100644
---- a/_patch_old/Minecraft.World/BiomeSource.cpp
-+++ b/_patch_new/Minecraft.World/BiomeSource.cpp
+--- a/Minecraft.World/BiomeSource.cpp
++++ b/Minecraft.World/BiomeSource.cpp
 @@ -619,7 +619,7 @@ bool BiomeSource::getIsMatch(float *frac)
  		if(i == 15 || i == 17 || i == 18 || i == 19 || i == 22) continue;
  
@@ -8567,10 +8550,10 @@ index b16efd3..974874a 100644
  		{
  			typeCount++;
  		}
-diff --git a/_patch_old/Minecraft.World/C4JThread.cpp b/_patch_new/Minecraft.World/C4JThread.cpp
+diff --git a/Minecraft.World/C4JThread.cpp b/Minecraft.World/C4JThread.cpp
 index 4b9760c..566fa90 100644
---- a/_patch_old/Minecraft.World/C4JThread.cpp
-+++ b/_patch_new/Minecraft.World/C4JThread.cpp
+--- a/Minecraft.World/C4JThread.cpp
++++ b/Minecraft.World/C4JThread.cpp
 @@ -20,7 +20,7 @@ std::vector<C4JThread*> C4JThread::ms_threadList;
  CRITICAL_SECTION C4JThread::ms_threadListCS;
  
@@ -8589,10 +8572,10 @@ index 4b9760c..566fa90 100644
  	m_size = size;
  	m_mode = mode;
  #ifdef __PS3__
-diff --git a/_patch_old/Minecraft.World/ChunkPos.cpp b/_patch_new/Minecraft.World/ChunkPos.cpp
-index 3f9674a..deaac72 100644
---- a/_patch_old/Minecraft.World/ChunkPos.cpp
-+++ b/_patch_new/Minecraft.World/ChunkPos.cpp
+diff --git a/Minecraft.World/ChunkPos.cpp b/Minecraft.World/ChunkPos.cpp
+index 3f9674a..e3da847 100644
+--- a/Minecraft.World/ChunkPos.cpp
++++ b/Minecraft.World/ChunkPos.cpp
 @@ -5,7 +5,6 @@
  ChunkPos::ChunkPos(int x, int z) : x( x ), z( z )
  {
@@ -8661,10 +8644,10 @@ index 3f9674a..deaac72 100644
 -
 +}
 \ No newline at end of file
-diff --git a/_patch_old/Minecraft.World/ChunkPos.h b/_patch_new/Minecraft.World/ChunkPos.h
+diff --git a/Minecraft.World/ChunkPos.h b/Minecraft.World/ChunkPos.h
 index f1d483c..2255329 100644
---- a/_patch_old/Minecraft.World/ChunkPos.h
-+++ b/_patch_new/Minecraft.World/ChunkPos.h
+--- a/Minecraft.World/ChunkPos.h
++++ b/Minecraft.World/ChunkPos.h
 @@ -22,7 +22,7 @@ public:
  	TilePos getMiddleBlockPosition(int y);
  	wstring toString();
@@ -8684,10 +8667,10 @@ index f1d483c..2255329 100644
  } ChunkPosKeyHash;
  
  typedef struct
-diff --git a/_patch_old/Minecraft.World/ChunkSource.h b/_patch_new/Minecraft.World/ChunkSource.h
-index 242f30a..5e2b0f3 100644
---- a/_patch_old/Minecraft.World/ChunkSource.h
-+++ b/_patch_new/Minecraft.World/ChunkSource.h
+diff --git a/Minecraft.World/ChunkSource.h b/Minecraft.World/ChunkSource.h
+index 242f30a..2d97869 100644
+--- a/Minecraft.World/ChunkSource.h
++++ b/Minecraft.World/ChunkSource.h
 @@ -5,18 +5,18 @@ class ProgressListener;
  class TilePos;
  
@@ -8730,10 +8713,10 @@ index 242f30a..5e2b0f3 100644
      virtual bool hasChunk(int x, int y) = 0;
  	virtual bool reallyHasChunk(int x, int y) { return hasChunk(x,y); }	// 4J added
      virtual LevelChunk *getChunk(int x, int z) = 0;
-diff --git a/_patch_old/Minecraft.World/ChunkTilesUpdatePacket.cpp b/_patch_new/Minecraft.World/ChunkTilesUpdatePacket.cpp
-index d90e6b2..ca15f6f 100644
---- a/_patch_old/Minecraft.World/ChunkTilesUpdatePacket.cpp
-+++ b/_patch_new/Minecraft.World/ChunkTilesUpdatePacket.cpp
+diff --git a/Minecraft.World/ChunkTilesUpdatePacket.cpp b/Minecraft.World/ChunkTilesUpdatePacket.cpp
+index d90e6b2..c149b0f 100644
+--- a/Minecraft.World/ChunkTilesUpdatePacket.cpp
++++ b/Minecraft.World/ChunkTilesUpdatePacket.cpp
 @@ -51,11 +51,9 @@ ChunkTilesUpdatePacket::ChunkTilesUpdatePacket(int xc, int zc, shortArray positi
  void ChunkTilesUpdatePacket::read(DataInputStream *dis) //throws IOException 
  {
@@ -8782,10 +8765,10 @@ index d90e6b2..ca15f6f 100644
 -}
 +}
 \ No newline at end of file
-diff --git a/_patch_old/Minecraft.World/CompressedTileStorage.cpp b/_patch_new/Minecraft.World/CompressedTileStorage.cpp
-index 896bd58..51f1434 100644
---- a/_patch_old/Minecraft.World/CompressedTileStorage.cpp
-+++ b/_patch_new/Minecraft.World/CompressedTileStorage.cpp
+diff --git a/Minecraft.World/CompressedTileStorage.cpp b/Minecraft.World/CompressedTileStorage.cpp
+index 896bd58..48aa6c2 100644
+--- a/Minecraft.World/CompressedTileStorage.cpp
++++ b/Minecraft.World/CompressedTileStorage.cpp
 @@ -142,10 +142,25 @@ CompressedTileStorage::CompressedTileStorage(bool isEmpty)
  #endif
  }
@@ -9128,10 +9111,10 @@ index 896bd58..51f1434 100644
  
  		compress();
  	}
-diff --git a/_patch_old/Minecraft.World/ConsoleSaveFileOriginal.cpp b/_patch_new/Minecraft.World/ConsoleSaveFileOriginal.cpp
+diff --git a/Minecraft.World/ConsoleSaveFileOriginal.cpp b/Minecraft.World/ConsoleSaveFileOriginal.cpp
 index 139d99a..2745775 100644
---- a/_patch_old/Minecraft.World/ConsoleSaveFileOriginal.cpp
-+++ b/_patch_new/Minecraft.World/ConsoleSaveFileOriginal.cpp
+--- a/Minecraft.World/ConsoleSaveFileOriginal.cpp
++++ b/Minecraft.World/ConsoleSaveFileOriginal.cpp
 @@ -495,6 +495,7 @@ void ConsoleSaveFileOriginal::MoveDataBeyond(FileEntry *file, DWORD nNumberOfByt
  			__debugbreak();
  		}
@@ -9140,10 +9123,10 @@ index 139d99a..2745775 100644
  	}
  
  	// This is the start of where we want the space to be, and the start of the data that we need to move
-diff --git a/_patch_old/Minecraft.World/ConsoleSaveFileOriginal.h b/_patch_new/Minecraft.World/ConsoleSaveFileOriginal.h
+diff --git a/Minecraft.World/ConsoleSaveFileOriginal.h b/Minecraft.World/ConsoleSaveFileOriginal.h
 index fd35aa1..42abef4 100644
---- a/_patch_old/Minecraft.World/ConsoleSaveFileOriginal.h
-+++ b/_patch_new/Minecraft.World/ConsoleSaveFileOriginal.h
+--- a/Minecraft.World/ConsoleSaveFileOriginal.h
++++ b/Minecraft.World/ConsoleSaveFileOriginal.h
 @@ -14,7 +14,7 @@ private:
  //	HANDLE hHeap;
  	static void *pvHeap;
@@ -9153,10 +9136,10 @@ index fd35aa1..42abef4 100644
  	static const unsigned int CSF_PAGE_SIZE = 64 * 1024;
  	static const unsigned int MAX_PAGE_COUNT = 32 * 1024; // 2GB virtual allocation
  #elif defined(__PS3__)
-diff --git a/_patch_old/Minecraft.World/ConsoleSaveFileSplit.h b/_patch_new/Minecraft.World/ConsoleSaveFileSplit.h
+diff --git a/Minecraft.World/ConsoleSaveFileSplit.h b/Minecraft.World/ConsoleSaveFileSplit.h
 index 0b2017a..0770b0d 100644
---- a/_patch_old/Minecraft.World/ConsoleSaveFileSplit.h
-+++ b/_patch_new/Minecraft.World/ConsoleSaveFileSplit.h
+--- a/Minecraft.World/ConsoleSaveFileSplit.h
++++ b/Minecraft.World/ConsoleSaveFileSplit.h
 @@ -60,7 +60,7 @@ private:
  //	HANDLE hHeap;
  	static void *pvHeap;
@@ -9166,10 +9149,10 @@ index 0b2017a..0770b0d 100644
  	static const unsigned int CSF_PAGE_SIZE = 64 * 1024;
  	static const unsigned int MAX_PAGE_COUNT = 32 * 1024; // 2GB virtual allocation
  #else
-diff --git a/_patch_old/Minecraft.World/DerivedLevelData.cpp b/_patch_new/Minecraft.World/DerivedLevelData.cpp
+diff --git a/Minecraft.World/DerivedLevelData.cpp b/Minecraft.World/DerivedLevelData.cpp
 index 71c4d87..fbbbcc7 100644
---- a/_patch_old/Minecraft.World/DerivedLevelData.cpp
-+++ b/_patch_new/Minecraft.World/DerivedLevelData.cpp
+--- a/Minecraft.World/DerivedLevelData.cpp
++++ b/Minecraft.World/DerivedLevelData.cpp
 @@ -198,7 +198,7 @@ void DerivedLevelData::setInitialized(bool initialized)
  {
  }
@@ -9179,10 +9162,10 @@ index 71c4d87..fbbbcc7 100644
  {
  	return wrapped->getXZSize();
  }
-diff --git a/_patch_old/Minecraft.World/DerivedLevelData.h b/_patch_new/Minecraft.World/DerivedLevelData.h
+diff --git a/Minecraft.World/DerivedLevelData.h b/Minecraft.World/DerivedLevelData.h
 index a39f7d0..c359216 100644
---- a/_patch_old/Minecraft.World/DerivedLevelData.h
-+++ b/_patch_new/Minecraft.World/DerivedLevelData.h
+--- a/Minecraft.World/DerivedLevelData.h
++++ b/Minecraft.World/DerivedLevelData.h
 @@ -55,6 +55,6 @@ public:
  	void setAllowCommands(bool allowCommands);
  	bool isInitialized();
@@ -9191,10 +9174,10 @@ index a39f7d0..c359216 100644
 +	__int64 getXZSize(); // 4J Added
  	int getHellScale(); // 4J Addded
  };
-diff --git a/_patch_old/Minecraft.World/Dimension.cpp b/_patch_new/Minecraft.World/Dimension.cpp
+diff --git a/Minecraft.World/Dimension.cpp b/Minecraft.World/Dimension.cpp
 index 35e6669..723b36e 100644
---- a/_patch_old/Minecraft.World/Dimension.cpp
-+++ b/_patch_new/Minecraft.World/Dimension.cpp
+--- a/Minecraft.World/Dimension.cpp
++++ b/Minecraft.World/Dimension.cpp
 @@ -237,7 +237,7 @@ bool Dimension::isFoggyAt(int x, int z)
  	return false;
  }
@@ -9204,10 +9187,10 @@ index 35e6669..723b36e 100644
  {
  	return level->getLevelData()->getXZSize();
  }
-diff --git a/_patch_old/Minecraft.World/Dimension.h b/_patch_new/Minecraft.World/Dimension.h
+diff --git a/Minecraft.World/Dimension.h b/Minecraft.World/Dimension.h
 index 36df385..3c78b79 100644
---- a/_patch_old/Minecraft.World/Dimension.h
-+++ b/_patch_new/Minecraft.World/Dimension.h
+--- a/Minecraft.World/Dimension.h
++++ b/Minecraft.World/Dimension.h
 @@ -58,5 +58,5 @@ public:
  	virtual bool isFoggyAt(int x, int z);
  
@@ -9215,10 +9198,10 @@ index 36df385..3c78b79 100644
 -	virtual int getXZSize();
 +	virtual __int64 getXZSize();
  };
-diff --git a/_patch_old/Minecraft.World/DirectoryLevelStorage.cpp b/_patch_new/Minecraft.World/DirectoryLevelStorage.cpp
+diff --git a/Minecraft.World/DirectoryLevelStorage.cpp b/Minecraft.World/DirectoryLevelStorage.cpp
 index 27514c9..5f1bb6b 100644
---- a/_patch_old/Minecraft.World/DirectoryLevelStorage.cpp
-+++ b/_patch_new/Minecraft.World/DirectoryLevelStorage.cpp
+--- a/Minecraft.World/DirectoryLevelStorage.cpp
++++ b/Minecraft.World/DirectoryLevelStorage.cpp
 @@ -105,7 +105,7 @@ void _MapDataMappings_old::setMapping(int id, PlayerUID xuid, int dimension)
  	}
  }
@@ -9309,10 +9292,10 @@ index 27514c9..5f1bb6b 100644
  	AUTO_VAR(it, m_playerMappings.find(xuid) );
  	if(it != m_playerMappings.end())
  	{
-diff --git a/_patch_old/Minecraft.World/DirectoryLevelStorage.h b/_patch_new/Minecraft.World/DirectoryLevelStorage.h
+diff --git a/Minecraft.World/DirectoryLevelStorage.h b/Minecraft.World/DirectoryLevelStorage.h
 index 820ef31..8c6f946 100644
---- a/_patch_old/Minecraft.World/DirectoryLevelStorage.h
-+++ b/_patch_new/Minecraft.World/DirectoryLevelStorage.h
+--- a/Minecraft.World/DirectoryLevelStorage.h
++++ b/Minecraft.World/DirectoryLevelStorage.h
 @@ -1,7 +1,7 @@
  #pragma once
  using namespace std;
@@ -9331,10 +9314,10 @@ index 820ef31..8c6f946 100644
  	class PlayerMappings
  	{
  		friend class DirectoryLevelStorage;
-diff --git a/_patch_old/Minecraft.World/EggTile.cpp b/_patch_new/Minecraft.World/EggTile.cpp
+diff --git a/Minecraft.World/EggTile.cpp b/Minecraft.World/EggTile.cpp
 index e6711a3..e387b83 100644
---- a/_patch_old/Minecraft.World/EggTile.cpp
-+++ b/_patch_new/Minecraft.World/EggTile.cpp
+--- a/Minecraft.World/EggTile.cpp
++++ b/Minecraft.World/EggTile.cpp
 @@ -40,7 +40,7 @@ void EggTile::checkSlide(Level *level, int x, int y, int z)
  		}
  		else
@@ -9344,10 +9327,10 @@ index e6711a3..e387b83 100644
  			level->addEntity(e);
  		}
  	}
-diff --git a/_patch_old/Minecraft.World/EnderDragon.cpp b/_patch_new/Minecraft.World/EnderDragon.cpp
-index 2ccd453..0d38666 100644
---- a/_patch_old/Minecraft.World/EnderDragon.cpp
-+++ b/_patch_new/Minecraft.World/EnderDragon.cpp
+diff --git a/Minecraft.World/EnderDragon.cpp b/Minecraft.World/EnderDragon.cpp
+index 2ccd453..82c976c 100644
+--- a/Minecraft.World/EnderDragon.cpp
++++ b/Minecraft.World/EnderDragon.cpp
 @@ -870,7 +870,6 @@ void EnderDragon::findNewTarget()
  {
  	shared_ptr<Player> playerNearestToEgg = nullptr;
@@ -9356,10 +9339,10 @@ index 2ccd453..0d38666 100644
  	switch(getSynchedAction())
  	{
  	case e_EnderdragonAction_Takeoff:
-diff --git a/_patch_old/Minecraft.World/Entity.cpp b/_patch_new/Minecraft.World/Entity.cpp
+diff --git a/Minecraft.World/Entity.cpp b/Minecraft.World/Entity.cpp
 index 4c9d5cf..d20e7d6 100644
---- a/_patch_old/Minecraft.World/Entity.cpp
-+++ b/_patch_new/Minecraft.World/Entity.cpp
+--- a/Minecraft.World/Entity.cpp
++++ b/Minecraft.World/Entity.cpp
 @@ -920,10 +920,10 @@ void Entity::checkInsideTiles()
  				for (int z = z0; z <= z1; z++)
  				{
@@ -9375,10 +9358,10 @@ index 4c9d5cf..d20e7d6 100644
  				}
  	}
  }
-diff --git a/_patch_old/Minecraft.World/Fireball.cpp b/_patch_new/Minecraft.World/Fireball.cpp
+diff --git a/Minecraft.World/Fireball.cpp b/Minecraft.World/Fireball.cpp
 index 46be68f..eda34cf 100644
---- a/_patch_old/Minecraft.World/Fireball.cpp
-+++ b/_patch_new/Minecraft.World/Fireball.cpp
+--- a/Minecraft.World/Fireball.cpp
++++ b/Minecraft.World/Fireball.cpp
 @@ -139,8 +139,8 @@ void Fireball::tick()
  		else
  		{
@@ -9390,10 +9373,10 @@ index 46be68f..eda34cf 100644
  
  			if ((x<=minXZ) || (x>=maxXZ) || (z<=minXZ) || (z>=maxXZ)) 
  			{
-diff --git a/_patch_old/Minecraft.World/HangingEntity.cpp b/_patch_new/Minecraft.World/HangingEntity.cpp
+diff --git a/Minecraft.World/HangingEntity.cpp b/Minecraft.World/HangingEntity.cpp
 index 6256a38..68ef529 100644
---- a/_patch_old/Minecraft.World/HangingEntity.cpp
-+++ b/_patch_new/Minecraft.World/HangingEntity.cpp
+--- a/Minecraft.World/HangingEntity.cpp
++++ b/Minecraft.World/HangingEntity.cpp
 @@ -58,11 +58,12 @@ void HangingEntity::setDir(int dir)
  	h /= 32.0f;
  	d /= 32.0f;
@@ -9434,10 +9417,10 @@ index 6256a38..68ef529 100644
  	bb->set(min(x0,x1), min(y0,y1), min(z0,z1), max(x0,x1), max(y0,y1), max(z0,z1));
  }
  
-diff --git a/_patch_old/Minecraft.World/HeavyTile.cpp b/_patch_new/Minecraft.World/HeavyTile.cpp
+diff --git a/Minecraft.World/HeavyTile.cpp b/Minecraft.World/HeavyTile.cpp
 index 18460f2..1582fd2 100644
---- a/_patch_old/Minecraft.World/HeavyTile.cpp
-+++ b/_patch_new/Minecraft.World/HeavyTile.cpp
+--- a/Minecraft.World/HeavyTile.cpp
++++ b/Minecraft.World/HeavyTile.cpp
 @@ -59,7 +59,7 @@ void HeavyTile::checkSlide(Level *level, int x, int y, int z)
  				return;
  			}
@@ -9447,10 +9430,10 @@ index 18460f2..1582fd2 100644
  			falling(e);
              level->addEntity(e);
          }
-diff --git a/_patch_old/Minecraft.World/HellDimension.cpp b/_patch_new/Minecraft.World/HellDimension.cpp
+diff --git a/Minecraft.World/HellDimension.cpp b/Minecraft.World/HellDimension.cpp
 index 85e2a25..fb177ed 100644
---- a/_patch_old/Minecraft.World/HellDimension.cpp
-+++ b/_patch_new/Minecraft.World/HellDimension.cpp
+--- a/Minecraft.World/HellDimension.cpp
++++ b/Minecraft.World/HellDimension.cpp
 @@ -83,7 +83,7 @@ bool HellDimension::isFoggyAt(int x, int z)
  	return true;
  }
@@ -9460,10 +9443,10 @@ index 85e2a25..fb177ed 100644
  {
  	return ceil((float)level->getLevelData()->getXZSize() / level->getLevelData()->getHellScale());
  }
-diff --git a/_patch_old/Minecraft.World/HellDimension.h b/_patch_new/Minecraft.World/HellDimension.h
+diff --git a/Minecraft.World/HellDimension.h b/Minecraft.World/HellDimension.h
 index b37f2b5..16947cb 100644
---- a/_patch_old/Minecraft.World/HellDimension.h
-+++ b/_patch_new/Minecraft.World/HellDimension.h
+--- a/Minecraft.World/HellDimension.h
++++ b/Minecraft.World/HellDimension.h
 @@ -19,5 +19,5 @@ public:
  	virtual bool isFoggyAt(int x, int z);
  
@@ -9471,10 +9454,10 @@ index b37f2b5..16947cb 100644
 -	virtual int getXZSize();
 +	virtual __int64 getXZSize();
  };
-diff --git a/_patch_old/Minecraft.World/IslandLayer.cpp b/_patch_new/Minecraft.World/IslandLayer.cpp
+diff --git a/Minecraft.World/IslandLayer.cpp b/Minecraft.World/IslandLayer.cpp
 index b502f38..17fc9d3 100644
---- a/_patch_old/Minecraft.World/IslandLayer.cpp
-+++ b/_patch_new/Minecraft.World/IslandLayer.cpp
+--- a/Minecraft.World/IslandLayer.cpp
++++ b/Minecraft.World/IslandLayer.cpp
 @@ -13,7 +13,7 @@ intArray IslandLayer::getArea(int xo, int yo, int w, int h)
  		for (int x = 0; x < w; x++)
  		{
@@ -9484,10 +9467,10 @@ index b502f38..17fc9d3 100644
  		}
  	}
  	// if (0, 0) is located here, place an island
-diff --git a/_patch_old/Minecraft.World/ItemEntity.cpp b/_patch_new/Minecraft.World/ItemEntity.cpp
+diff --git a/Minecraft.World/ItemEntity.cpp b/Minecraft.World/ItemEntity.cpp
 index eb7684a..794ad9e 100644
---- a/_patch_old/Minecraft.World/ItemEntity.cpp
-+++ b/_patch_new/Minecraft.World/ItemEntity.cpp
+--- a/Minecraft.World/ItemEntity.cpp
++++ b/Minecraft.World/ItemEntity.cpp
 @@ -111,7 +111,16 @@ void ItemEntity::tick()
  		int t = level->getTile( Mth::floor(x),  Mth::floor(bb->y0) - 1,  Mth::floor(z) );
  		if (t > 0)
@@ -9506,10 +9489,10 @@ index eb7684a..794ad9e 100644
  		}
  	}
  
-diff --git a/_patch_old/Minecraft.World/ItemFrame.cpp b/_patch_new/Minecraft.World/ItemFrame.cpp
+diff --git a/Minecraft.World/ItemFrame.cpp b/Minecraft.World/ItemFrame.cpp
 index 141f063..afaa965 100644
---- a/_patch_old/Minecraft.World/ItemFrame.cpp
-+++ b/_patch_new/Minecraft.World/ItemFrame.cpp
+--- a/Minecraft.World/ItemFrame.cpp
++++ b/Minecraft.World/ItemFrame.cpp
 @@ -41,7 +41,7 @@ void ItemFrame::defineSynchedData()
  
  void ItemFrame::dropItem() 
@@ -9528,10 +9511,10 @@ index 141f063..afaa965 100644
  	}
  }
  
-diff --git a/_patch_old/Minecraft.World/Level.cpp b/_patch_new/Minecraft.World/Level.cpp
-index 4b6a64f..f078dd9 100644
---- a/_patch_old/Minecraft.World/Level.cpp
-+++ b/_patch_new/Minecraft.World/Level.cpp
+diff --git a/Minecraft.World/Level.cpp b/Minecraft.World/Level.cpp
+index 4b6a64f..0d4bdf9 100644
+--- a/Minecraft.World/Level.cpp
++++ b/Minecraft.World/Level.cpp
 @@ -56,7 +56,7 @@ DWORD Level::tlsIdxLightCache = TlsAlloc();
  // (2) Use setBrightnessCached, getBrightnessCached, getEmissionCached, getBlockingCached methods to get and set data
  // (3) Call flushCache, which writes through any dirty values in cache
@@ -10215,10 +10198,10 @@ index 4b6a64f..f078dd9 100644
  }
  
  
-diff --git a/_patch_old/Minecraft.World/Level.h b/_patch_new/Minecraft.World/Level.h
+diff --git a/Minecraft.World/Level.h b/Minecraft.World/Level.h
 index 361a40e..6026cff 100644
---- a/_patch_old/Minecraft.World/Level.h
-+++ b/_patch_new/Minecraft.World/Level.h
+--- a/Minecraft.World/Level.h
++++ b/Minecraft.World/Level.h
 @@ -58,7 +58,7 @@ public:
  	static const int MAX_DISPENSABLE_FIREBALLS = 200;
  	static const int MAX_DISPENSABLE_PROJECTILES = 300;
@@ -10246,10 +10229,10 @@ index 361a40e..6026cff 100644
  	static const __int64 LIGHTING_WRITEBACK = 0x80000000LL;
  	static const __int64 EMISSION_VALID		= 0x40000000LL;
  	static const __int64 BLOCKING_VALID	    = 0x20000000LL;
-diff --git a/_patch_old/Minecraft.World/LevelChunk.cpp b/_patch_new/Minecraft.World/LevelChunk.cpp
-index 823c7c4..8250e74 100644
---- a/_patch_old/Minecraft.World/LevelChunk.cpp
-+++ b/_patch_new/Minecraft.World/LevelChunk.cpp
+diff --git a/Minecraft.World/LevelChunk.cpp b/Minecraft.World/LevelChunk.cpp
+index 823c7c4..a04fd2b 100644
+--- a/Minecraft.World/LevelChunk.cpp
++++ b/Minecraft.World/LevelChunk.cpp
 @@ -20,6 +20,21 @@
  #include "C4JSpursJob.h"
  #endif //__PS3__
@@ -12095,10 +12078,10 @@ index 823c7c4..8250e74 100644
 -}
 +}
 \ No newline at end of file
-diff --git a/_patch_old/Minecraft.World/LevelChunk.h b/_patch_new/Minecraft.World/LevelChunk.h
+diff --git a/Minecraft.World/LevelChunk.h b/Minecraft.World/LevelChunk.h
 index e9510ad..b8072ac 100644
---- a/_patch_old/Minecraft.World/LevelChunk.h
-+++ b/_patch_new/Minecraft.World/LevelChunk.h
+--- a/Minecraft.World/LevelChunk.h
++++ b/Minecraft.World/LevelChunk.h
 @@ -51,7 +51,7 @@ public:
  	void setBlockData(byteArray data);	// Set block data to that passed in in the input array of size 32768
  	void getBlockData(byteArray data);	// Sets data in passed in array of size 32768, from the block data in this chunk
@@ -12133,10 +12116,10 @@ index e9510ad..b8072ac 100644
 -};
 +};
 \ No newline at end of file
-diff --git a/_patch_old/Minecraft.World/LevelData.cpp b/_patch_new/Minecraft.World/LevelData.cpp
-index 026dca7..2f58297 100644
---- a/_patch_old/Minecraft.World/LevelData.cpp
-+++ b/_patch_new/Minecraft.World/LevelData.cpp
+diff --git a/Minecraft.World/LevelData.cpp b/Minecraft.World/LevelData.cpp
+index 026dca7..3a11a92 100644
+--- a/Minecraft.World/LevelData.cpp
++++ b/Minecraft.World/LevelData.cpp
 @@ -109,11 +109,11 @@ LevelData::LevelData(CompoundTag *tag)
  	}
  
@@ -12178,10 +12161,10 @@ index 026dca7..2f58297 100644
  }
  
  int LevelData::getHellScale()
-diff --git a/_patch_old/Minecraft.World/LevelData.h b/_patch_new/Minecraft.World/LevelData.h
+diff --git a/Minecraft.World/LevelData.h b/Minecraft.World/LevelData.h
 index 0afe9be..0f54d24 100644
---- a/_patch_old/Minecraft.World/LevelData.h
-+++ b/_patch_new/Minecraft.World/LevelData.h
+--- a/Minecraft.World/LevelData.h
++++ b/Minecraft.World/LevelData.h
 @@ -37,7 +37,7 @@ private:
  	bool newSeaLevel;		// 4J added
  	bool hasBeenInCreative; // 4J added
@@ -12199,10 +12182,10 @@ index 0afe9be..0f54d24 100644
 +	virtual __int64 getXZSize();
  	virtual  int getHellScale(); // 4J Addded
  };
-diff --git a/_patch_old/Minecraft.World/LiquidTileDynamic.cpp b/_patch_new/Minecraft.World/LiquidTileDynamic.cpp
+diff --git a/Minecraft.World/LiquidTileDynamic.cpp b/Minecraft.World/LiquidTileDynamic.cpp
 index 14a93b9..de63711 100644
---- a/_patch_old/Minecraft.World/LiquidTileDynamic.cpp
-+++ b/_patch_new/Minecraft.World/LiquidTileDynamic.cpp
+--- a/Minecraft.World/LiquidTileDynamic.cpp
++++ b/Minecraft.World/LiquidTileDynamic.cpp
 @@ -321,10 +321,7 @@ bool LiquidTileDynamic::canSpreadTo(Level *level, int x, int y, int z)
  	// dynamic, and added to the pending ticks array.
  	int xc = x >> 4;
@@ -12215,10 +12198,10 @@ index 14a93b9..de63711 100644
  
      Material *target = level->getMaterial(x, y, z);
      if (target == material) return false;
-diff --git a/_patch_old/Minecraft.World/LoginPacket.cpp b/_patch_new/Minecraft.World/LoginPacket.cpp
+diff --git a/Minecraft.World/LoginPacket.cpp b/Minecraft.World/LoginPacket.cpp
 index bfe6922..f31e253 100644
---- a/_patch_old/Minecraft.World/LoginPacket.cpp
-+++ b/_patch_new/Minecraft.World/LoginPacket.cpp
+--- a/Minecraft.World/LoginPacket.cpp
++++ b/Minecraft.World/LoginPacket.cpp
 @@ -32,7 +32,7 @@ LoginPacket::LoginPacket()
  	m_newSeaLevel = false;
  	m_pLevelType = NULL;
@@ -12250,10 +12233,10 @@ index bfe6922..f31e253 100644
  	dos->write(m_hellScale);
  #endif
  }
-diff --git a/_patch_old/Minecraft.World/LoginPacket.h b/_patch_new/Minecraft.World/LoginPacket.h
+diff --git a/Minecraft.World/LoginPacket.h b/Minecraft.World/LoginPacket.h
 index 0904113..872a545 100644
---- a/_patch_old/Minecraft.World/LoginPacket.h
-+++ b/_patch_new/Minecraft.World/LoginPacket.h
+--- a/Minecraft.World/LoginPacket.h
++++ b/Minecraft.World/LoginPacket.h
 @@ -22,7 +22,7 @@ public:
  	bool m_newSeaLevel; // 4J Added
  	LevelType *m_pLevelType;
@@ -12263,10 +12246,10 @@ index 0904113..872a545 100644
  	int m_hellScale; // 4J Added
  
  	// 1.8.2
-diff --git a/_patch_old/Minecraft.World/MapItem.cpp b/_patch_new/Minecraft.World/MapItem.cpp
+diff --git a/Minecraft.World/MapItem.cpp b/Minecraft.World/MapItem.cpp
 index abf4fb9..f034e8d 100644
---- a/_patch_old/Minecraft.World/MapItem.cpp
-+++ b/_patch_new/Minecraft.World/MapItem.cpp
+--- a/Minecraft.World/MapItem.cpp
++++ b/Minecraft.World/MapItem.cpp
 @@ -69,7 +69,7 @@ shared_ptr<MapItemSavedData> MapItem::getSavedData(shared_ptr<ItemInstance> item
  
  	if( newData )
@@ -12285,10 +12268,10 @@ index abf4fb9..f034e8d 100644
  	int scale = MapItemSavedData::MAP_SIZE * 2 * (1 << mapScale);
  	int centreXC = (int) (Math::round(player->x / scale) * scale);
  	int centreZC = (int) (Math::round(player->z / scale) * scale);
-diff --git a/_patch_old/Minecraft.World/MapItemSavedData.cpp b/_patch_new/Minecraft.World/MapItemSavedData.cpp
+diff --git a/Minecraft.World/MapItemSavedData.cpp b/Minecraft.World/MapItemSavedData.cpp
 index d69a7f5..a884de5 100644
---- a/_patch_old/Minecraft.World/MapItemSavedData.cpp
-+++ b/_patch_new/Minecraft.World/MapItemSavedData.cpp
+--- a/Minecraft.World/MapItemSavedData.cpp
++++ b/Minecraft.World/MapItemSavedData.cpp
 @@ -61,7 +61,7 @@ charArray MapItemSavedData::HoldingPlayer::nextUpdatePacket(shared_ptr<ItemInsta
  		for (unsigned int i = 0; i < parent->decorations.size(); i++)
  		{
@@ -12361,10 +12344,10 @@ index d69a7f5..a884de5 100644
  			char img = data[i * DEC_PACKET_BYTES + 1];
  			char rot = data[i * DEC_PACKET_BYTES + 8];
  #else
-diff --git a/_patch_old/Minecraft.World/MapItemSavedData.h b/_patch_new/Minecraft.World/MapItemSavedData.h
+diff --git a/Minecraft.World/MapItemSavedData.h b/Minecraft.World/MapItemSavedData.h
 index fcbe5e3..c35aefd 100644
---- a/_patch_old/Minecraft.World/MapItemSavedData.h
-+++ b/_patch_new/Minecraft.World/MapItemSavedData.h
+--- a/Minecraft.World/MapItemSavedData.h
++++ b/Minecraft.World/MapItemSavedData.h
 @@ -9,7 +9,7 @@ public:
  	static const int MAP_SIZE = 64;
  	static const int MAX_SCALE = 4;
@@ -12374,10 +12357,10 @@ index fcbe5e3..c35aefd 100644
  	static const int DEC_PACKET_BYTES = 8;
  #else
  	static const int DEC_PACKET_BYTES = 7;
-diff --git a/_patch_old/Minecraft.World/MinecartItem.cpp b/_patch_new/Minecraft.World/MinecartItem.cpp
+diff --git a/Minecraft.World/MinecartItem.cpp b/Minecraft.World/MinecartItem.cpp
 index 3b062cc..299f012 100644
---- a/_patch_old/Minecraft.World/MinecartItem.cpp
-+++ b/_patch_new/Minecraft.World/MinecartItem.cpp
+--- a/Minecraft.World/MinecartItem.cpp
++++ b/Minecraft.World/MinecartItem.cpp
 @@ -23,7 +23,7 @@ bool MinecartItem::useOn(shared_ptr<ItemInstance> instance, shared_ptr<Player> p
  		{
  			if (!level->isClientSide) 
@@ -12387,10 +12370,10 @@ index 3b062cc..299f012 100644
  			}
  			instance->count--;
  		}
-diff --git a/_patch_old/Minecraft.World/Mob.cpp b/_patch_new/Minecraft.World/Mob.cpp
+diff --git a/Minecraft.World/Mob.cpp b/Minecraft.World/Mob.cpp
 index d2dcddf..910c2e5 100644
---- a/_patch_old/Minecraft.World/Mob.cpp
-+++ b/_patch_new/Minecraft.World/Mob.cpp
+--- a/Minecraft.World/Mob.cpp
++++ b/Minecraft.World/Mob.cpp
 @@ -1145,7 +1145,7 @@ bool Mob::isWaterMob()
  int Mob::getLightColor(float a)
  {
@@ -12434,10 +12417,10 @@ index d2dcddf..910c2e5 100644
  			}
  
  			if( accum[0] > 240.0f ) accum[0] = 240.0f;
-diff --git a/_patch_old/Minecraft.World/NetherBridgeFeature.cpp b/_patch_new/Minecraft.World/NetherBridgeFeature.cpp
+diff --git a/Minecraft.World/NetherBridgeFeature.cpp b/Minecraft.World/NetherBridgeFeature.cpp
 index b8308af..2f59a99 100644
---- a/_patch_old/Minecraft.World/NetherBridgeFeature.cpp
-+++ b/_patch_new/Minecraft.World/NetherBridgeFeature.cpp
+--- a/Minecraft.World/NetherBridgeFeature.cpp
++++ b/Minecraft.World/NetherBridgeFeature.cpp
 @@ -58,8 +58,8 @@ bool NetherBridgeFeature::isFeatureChunk(int x, int z, bool bIsSuperflat)
  
  	if(forcePlacement || (x == netherFortressPos->x && z == netherFortressPos->z) ) return true;
@@ -12449,10 +12432,10 @@ index b8308af..2f59a99 100644
  	if(xzSize > 30)
  	{
  		// For large worlds, lets allow the PC version of the spawning to place nether fortresses (plus the one we forced above)
-diff --git a/_patch_old/Minecraft.World/NetherBridgePieces.cpp b/_patch_new/Minecraft.World/NetherBridgePieces.cpp
-index 9a795e7..3ed4dbe 100644
---- a/_patch_old/Minecraft.World/NetherBridgePieces.cpp
-+++ b/_patch_new/Minecraft.World/NetherBridgePieces.cpp
+diff --git a/Minecraft.World/NetherBridgePieces.cpp b/Minecraft.World/NetherBridgePieces.cpp
+index 9a795e7..333932d 100644
+--- a/Minecraft.World/NetherBridgePieces.cpp
++++ b/Minecraft.World/NetherBridgePieces.cpp
 @@ -253,9 +253,9 @@ bool NetherBridgePieces::NetherBridgePiece::isOkBox(BoundingBox *box, StartPiece
  	if(box != NULL)
  	{
@@ -12466,10 +12449,10 @@ index 9a795e7..3ed4dbe 100644
  
  		if(box->x0 <= blockMin) bIsOk = false;
  		if(box->z0 <= blockMin) bIsOk = false;
-diff --git a/_patch_old/Minecraft.World/PistonBaseTile.cpp b/_patch_new/Minecraft.World/PistonBaseTile.cpp
+diff --git a/Minecraft.World/PistonBaseTile.cpp b/Minecraft.World/PistonBaseTile.cpp
 index cbad5ce..058623d 100644
---- a/_patch_old/Minecraft.World/PistonBaseTile.cpp
-+++ b/_patch_new/Minecraft.World/PistonBaseTile.cpp
+--- a/Minecraft.World/PistonBaseTile.cpp
++++ b/Minecraft.World/PistonBaseTile.cpp
 @@ -55,7 +55,7 @@ Icon *PistonBaseTile::getPlatformTexture()
      return iconPlatform;
  }
@@ -12501,10 +12484,10 @@ index cbad5ce..058623d 100644
  		if( ( cx <= minXZ ) || ( cx >= maxXZ ) || ( cz <= minXZ ) || ( cz >= maxXZ ) )
  		{
  			return false;
-diff --git a/_patch_old/Minecraft.World/PistonBaseTile.h b/_patch_new/Minecraft.World/PistonBaseTile.h
+diff --git a/Minecraft.World/PistonBaseTile.h b/Minecraft.World/PistonBaseTile.h
 index 0fda139..38bba82 100644
---- a/_patch_old/Minecraft.World/PistonBaseTile.h
-+++ b/_patch_new/Minecraft.World/PistonBaseTile.h
+--- a/Minecraft.World/PistonBaseTile.h
++++ b/Minecraft.World/PistonBaseTile.h
 @@ -34,7 +34,7 @@ public:
  	PistonBaseTile(int id, bool isSticky);
  
@@ -12514,10 +12497,10 @@ index 0fda139..38bba82 100644
  
      virtual Icon *getTexture(int face, int data);
  	static Icon *getTexture(const wstring &name);
-diff --git a/_patch_old/Minecraft.World/Player.cpp b/_patch_new/Minecraft.World/Player.cpp
+diff --git a/Minecraft.World/Player.cpp b/Minecraft.World/Player.cpp
 index 05d9774..27cd0fb 100644
---- a/_patch_old/Minecraft.World/Player.cpp
-+++ b/_patch_new/Minecraft.World/Player.cpp
+--- a/Minecraft.World/Player.cpp
++++ b/Minecraft.World/Player.cpp
 @@ -1807,11 +1807,11 @@ Player::BedSleepingResult Player::startSleepInBed(int x, int y, int z, bool bTes
  			break;
  		}
@@ -12541,10 +12524,10 @@ index 05d9774..27cd0fb 100644
  	}
  
  	m_isSleeping = false;
-diff --git a/_patch_old/Minecraft.World/PortalForcer.cpp b/_patch_new/Minecraft.World/PortalForcer.cpp
-index 7c9b7a8..e0c4dd2 100644
---- a/_patch_old/Minecraft.World/PortalForcer.cpp
-+++ b/_patch_new/Minecraft.World/PortalForcer.cpp
+diff --git a/Minecraft.World/PortalForcer.cpp b/Minecraft.World/PortalForcer.cpp
+index 7c9b7a8..f3aecfb 100644
+--- a/Minecraft.World/PortalForcer.cpp
++++ b/Minecraft.World/PortalForcer.cpp
 @@ -144,8 +144,8 @@ bool PortalForcer::createPortal(Level *level, shared_ptr<Entity> e)
  	int zc = Mth::floor(e->z);
  
@@ -12556,10 +12539,10 @@ index 7c9b7a8..e0c4dd2 100644
  
  	// Move the positions that we want to check away from the edge of the world	
  	if( (xc - r) < -XZOFFSET )
-diff --git a/_patch_old/Minecraft.World/PrimedTnt.cpp b/_patch_new/Minecraft.World/PrimedTnt.cpp
+diff --git a/Minecraft.World/PrimedTnt.cpp b/Minecraft.World/PrimedTnt.cpp
 index 09926d5..87ea95d 100644
---- a/_patch_old/Minecraft.World/PrimedTnt.cpp
-+++ b/_patch_new/Minecraft.World/PrimedTnt.cpp
+--- a/Minecraft.World/PrimedTnt.cpp
++++ b/Minecraft.World/PrimedTnt.cpp
 @@ -31,7 +31,7 @@ PrimedTnt::PrimedTnt(Level *level, double x, double y, double z) : Entity( level
  
  	setPos(x, y, z);
@@ -12569,10 +12552,10 @@ index 09926d5..87ea95d 100644
  	xd = -sin(rot) * 0.02f;
  	yd = +0.2f;
  	zd = -cos(rot) * 0.02f;
-diff --git a/_patch_old/Minecraft.World/RailTile.cpp b/_patch_new/Minecraft.World/RailTile.cpp
+diff --git a/Minecraft.World/RailTile.cpp b/Minecraft.World/RailTile.cpp
 index 4ece48c..8a6f83a 100644
---- a/_patch_old/Minecraft.World/RailTile.cpp
-+++ b/_patch_new/Minecraft.World/RailTile.cpp
+--- a/Minecraft.World/RailTile.cpp
++++ b/Minecraft.World/RailTile.cpp
 @@ -402,10 +402,10 @@ void RailTile::updateShape(LevelSource *level, int x, int y, int z, int forceDat
  	int data = level->getData(x, y, z);
  	if (data >= 2 && data <= 5)
@@ -12586,10 +12569,10 @@ index 4ece48c..8a6f83a 100644
  	}
  }
  
-diff --git a/_patch_old/Minecraft.World/RandomLevelSource.cpp b/_patch_new/Minecraft.World/RandomLevelSource.cpp
+diff --git a/Minecraft.World/RandomLevelSource.cpp b/Minecraft.World/RandomLevelSource.cpp
 index 4e26134..c523e3f 100644
---- a/_patch_old/Minecraft.World/RandomLevelSource.cpp
-+++ b/_patch_new/Minecraft.World/RandomLevelSource.cpp
+--- a/Minecraft.World/RandomLevelSource.cpp
++++ b/Minecraft.World/RandomLevelSource.cpp
 @@ -152,69 +152,17 @@ void RandomLevelSource::prepareHeights(int xOffs, int zOffs, byteArray blocks)
                          double val = _s0;
                          double vala = (_s1 - _s0) * zStep;
@@ -12704,10 +12687,10 @@ index 4e26134..c523e3f 100644
  
      return levelChunk;
  }
-diff --git a/_patch_old/Minecraft.World/Region.cpp b/_patch_new/Minecraft.World/Region.cpp
-index 4c3a454..6a13c5f 100644
---- a/_patch_old/Minecraft.World/Region.cpp
-+++ b/_patch_new/Minecraft.World/Region.cpp
+diff --git a/Minecraft.World/Region.cpp b/Minecraft.World/Region.cpp
+index 4c3a454..a4edf2f 100644
+--- a/Minecraft.World/Region.cpp
++++ b/Minecraft.World/Region.cpp
 @@ -234,7 +234,7 @@ int Region::getData(int x, int y, int z)
  Material *Region::getMaterial(int x, int y, int z)
  {
@@ -12764,10 +12747,10 @@ index 4c3a454..6a13c5f 100644
  }
  
  
-diff --git a/_patch_old/Minecraft.World/RespawnPacket.cpp b/_patch_new/Minecraft.World/RespawnPacket.cpp
+diff --git a/Minecraft.World/RespawnPacket.cpp b/Minecraft.World/RespawnPacket.cpp
 index 5c04bbe..cab0351 100644
---- a/_patch_old/Minecraft.World/RespawnPacket.cpp
-+++ b/_patch_new/Minecraft.World/RespawnPacket.cpp
+--- a/Minecraft.World/RespawnPacket.cpp
++++ b/Minecraft.World/RespawnPacket.cpp
 @@ -15,7 +15,7 @@ RespawnPacket::RespawnPacket()
  	this->m_newSeaLevel = false;
  	m_pLevelType = NULL;
@@ -12808,10 +12791,10 @@ index 5c04bbe..cab0351 100644
  	dos->write(m_hellScale);
  #endif
  }
-diff --git a/_patch_old/Minecraft.World/SparseDataStorage.cpp b/_patch_new/Minecraft.World/SparseDataStorage.cpp
-index 6db131e..653b9e2 100644
---- a/_patch_old/Minecraft.World/SparseDataStorage.cpp
-+++ b/_patch_new/Minecraft.World/SparseDataStorage.cpp
+diff --git a/Minecraft.World/SparseDataStorage.cpp b/Minecraft.World/SparseDataStorage.cpp
+index 6db131e..f14f147 100644
+--- a/Minecraft.World/SparseDataStorage.cpp
++++ b/Minecraft.World/SparseDataStorage.cpp
 @@ -6,6 +6,14 @@
  int SparseDataStorage::deleteQueueIndex;
  XLockFreeStack <unsigned char> SparseDataStorage::deleteQueue[3];
@@ -12913,11 +12896,7 @@ index 6db131e..653b9e2 100644
  
 -	// Either data was already allocated, or we've just done that. Now store our value into the right place.
 +		if( isBadPtr(planeIndices) ) return;
- 
--	int planeIndex = x * 16 + z;				// Index within this xz plane
--	int byteIndex = planeIndex / 2;				// Byte index within the plane (2 tiles stored per byte)
--	int shift = ( planeIndex & 1 ) * 4;			// Bit shift within the byte
--	int mask = 0xf0 >> shift;
++
 +		if( planeIndices[y] >= ALL_0_INDEX )
 +		{
 +			if( ( val == 0 ) && ( planeIndices[y] == ALL_0_INDEX ) )
@@ -12925,16 +12904,20 @@ index 6db131e..653b9e2 100644
 +				return;
 +			}
  
--	int idx = planeIndices[y] * 128 + byteIndex;
--	data[idx] = ( data[idx] & mask ) | ( val << shift );
+-	int planeIndex = x * 16 + z;				// Index within this xz plane
+-	int byteIndex = planeIndex / 2;				// Byte index within the plane (2 tiles stored per byte)
+-	int shift = ( planeIndex & 1 ) * 4;			// Bit shift within the byte
+-	int mask = 0xf0 >> shift;
 +			addNewPlane(y);
  
--}
+-	int idx = planeIndices[y] * 128 + byteIndex;
+-	data[idx] = ( data[idx] & mask ) | ( val << shift );
 +			getPlaneIndicesAndData(&planeIndices, &data);
 +		}
  
+-}
 +		if( isBadPtr(data) ) return;
-+
+ 
 +		int planeIndex = x * 16 + z;
 +		int byteIndex = planeIndex / 2;
 +		int shift = ( planeIndex & 1 ) * 4;
@@ -13009,10 +12992,10 @@ index 6db131e..653b9e2 100644
 -}
 +}
 \ No newline at end of file
-diff --git a/_patch_old/Minecraft.World/SparseLightStorage.cpp b/_patch_new/Minecraft.World/SparseLightStorage.cpp
+diff --git a/Minecraft.World/SparseLightStorage.cpp b/Minecraft.World/SparseLightStorage.cpp
 index f9a2f0c..a1bd84d 100644
---- a/_patch_old/Minecraft.World/SparseLightStorage.cpp
-+++ b/_patch_new/Minecraft.World/SparseLightStorage.cpp
+--- a/Minecraft.World/SparseLightStorage.cpp
++++ b/Minecraft.World/SparseLightStorage.cpp
 @@ -619,6 +619,16 @@ bool SparseLightStorage::isCompressed()
  
  void SparseLightStorage::write(DataOutputStream *dos)
@@ -13030,10 +13013,10 @@ index f9a2f0c..a1bd84d 100644
  	int count = ( dataAndCount >> 48 ) & 0xffff;
  	dos->writeInt(count);
  	unsigned char *dataPointer = (unsigned char *)(dataAndCount & 0x0000ffffffffffff);
-diff --git a/_patch_old/Minecraft.World/StrongholdFeature.cpp b/_patch_new/Minecraft.World/StrongholdFeature.cpp
+diff --git a/Minecraft.World/StrongholdFeature.cpp b/Minecraft.World/StrongholdFeature.cpp
 index 5372f4f..cc95657 100644
---- a/_patch_old/Minecraft.World/StrongholdFeature.cpp
-+++ b/_patch_new/Minecraft.World/StrongholdFeature.cpp
+--- a/Minecraft.World/StrongholdFeature.cpp
++++ b/Minecraft.World/StrongholdFeature.cpp
 @@ -62,8 +62,8 @@ bool StrongholdFeature::isFeatureChunk(int x, int z,bool bIsSuperflat)
  			for (int i = 0; i < strongholdPos_length; i++)
  			{
@@ -13054,10 +13037,10 @@ index 5372f4f..cc95657 100644
  			angle = random.nextDouble() * PI * 2.0;
  #endif
  		} 
-diff --git a/_patch_old/Minecraft.World/StrongholdFeature.h b/_patch_new/Minecraft.World/StrongholdFeature.h
+diff --git a/Minecraft.World/StrongholdFeature.h b/Minecraft.World/StrongholdFeature.h
 index c96e993..f1ef076 100644
---- a/_patch_old/Minecraft.World/StrongholdFeature.h
-+++ b/_patch_new/Minecraft.World/StrongholdFeature.h
+--- a/Minecraft.World/StrongholdFeature.h
++++ b/Minecraft.World/StrongholdFeature.h
 @@ -10,7 +10,7 @@ class Biome;
  
  // 4J Stu Added
@@ -13067,10 +13050,10 @@ index c96e993..f1ef076 100644
  #define MAX_STRONGHOLD_ATTEMPTS 30
  #else
  #define MAX_STRONGHOLD_ATTEMPTS 10
-diff --git a/_patch_old/Minecraft.World/StrongholdPieces.cpp b/_patch_new/Minecraft.World/StrongholdPieces.cpp
+diff --git a/Minecraft.World/StrongholdPieces.cpp b/Minecraft.World/StrongholdPieces.cpp
 index 0168b2b..05dff06 100644
---- a/_patch_old/Minecraft.World/StrongholdPieces.cpp
-+++ b/_patch_new/Minecraft.World/StrongholdPieces.cpp
+--- a/Minecraft.World/StrongholdPieces.cpp
++++ b/Minecraft.World/StrongholdPieces.cpp
 @@ -365,9 +365,9 @@ bool StrongholdPieces::StrongholdPiece::isOkBox(BoundingBox *box, StartPiece *st
  
  		if( startRoom != NULL && startRoom->m_level->getOriginalSaveVersion() >= SAVE_FILE_VERSION_MOVED_STRONGHOLD )
@@ -13084,10 +13067,10 @@ index 0168b2b..05dff06 100644
  
  			if(box->x0 <= blockMin) bIsOk = false;
  			if(box->z0 <= blockMin) bIsOk = false;
-diff --git a/_patch_old/Minecraft.World/StructureFeature.cpp b/_patch_new/Minecraft.World/StructureFeature.cpp
+diff --git a/Minecraft.World/StructureFeature.cpp b/Minecraft.World/StructureFeature.cpp
 index 5e8489f..09ff8f0 100644
---- a/_patch_old/Minecraft.World/StructureFeature.cpp
-+++ b/_patch_new/Minecraft.World/StructureFeature.cpp
+--- a/Minecraft.World/StructureFeature.cpp
++++ b/Minecraft.World/StructureFeature.cpp
 @@ -7,62 +7,63 @@
  #include "net.minecraft.world.level.h"
  #include "LevelData.h"
@@ -13187,10 +13170,10 @@ index 5e8489f..09ff8f0 100644
  }
  
  bool StructureFeature::isIntersection(int cellX, int cellZ)
-diff --git a/_patch_old/Minecraft.World/StructureFeature.h b/_patch_new/Minecraft.World/StructureFeature.h
+diff --git a/Minecraft.World/StructureFeature.h b/Minecraft.World/StructureFeature.h
 index 642e6aa..8f8eb4f 100644
---- a/_patch_old/Minecraft.World/StructureFeature.h
-+++ b/_patch_new/Minecraft.World/StructureFeature.h
+--- a/Minecraft.World/StructureFeature.h
++++ b/Minecraft.World/StructureFeature.h
 @@ -19,6 +19,7 @@ protected:
  	unordered_map<__int64, StructureStart *> cachedStructures;
  
@@ -13206,10 +13189,10 @@ index 642e6aa..8f8eb4f 100644
 +
 +	CRITICAL_SECTION m_csStructures;
  };
-diff --git a/_patch_old/Minecraft.World/StructurePiece.cpp b/_patch_new/Minecraft.World/StructurePiece.cpp
+diff --git a/Minecraft.World/StructurePiece.cpp b/Minecraft.World/StructurePiece.cpp
 index 1d41a60..513f8e3 100644
---- a/_patch_old/Minecraft.World/StructurePiece.cpp
-+++ b/_patch_new/Minecraft.World/StructurePiece.cpp
+--- a/Minecraft.World/StructurePiece.cpp
++++ b/Minecraft.World/StructurePiece.cpp
 @@ -94,8 +94,19 @@ TilePos *StructurePiece::getLocatorPosition()
  	return new TilePos(boundingBox->getXCenter(), boundingBox->getYCenter(), boundingBox->getZCenter());
  }
@@ -13309,10 +13292,10 @@ index 1d41a60..513f8e3 100644
  
  	for ( int y = y0; y <= y1; y++ )
  	{
-diff --git a/_patch_old/Minecraft.World/TeleportEntityPacket.cpp b/_patch_new/Minecraft.World/TeleportEntityPacket.cpp
+diff --git a/Minecraft.World/TeleportEntityPacket.cpp b/Minecraft.World/TeleportEntityPacket.cpp
 index f0ed1e9..096bfe5 100644
---- a/_patch_old/Minecraft.World/TeleportEntityPacket.cpp
-+++ b/_patch_new/Minecraft.World/TeleportEntityPacket.cpp
+--- a/Minecraft.World/TeleportEntityPacket.cpp
++++ b/Minecraft.World/TeleportEntityPacket.cpp
 @@ -40,7 +40,7 @@ TeleportEntityPacket::TeleportEntityPacket(int id, int x, int y, int z, byte yRo
  void TeleportEntityPacket::read(DataInputStream *dis) //throws IOException
  {
@@ -13331,10 +13314,10 @@ index f0ed1e9..096bfe5 100644
  	dos->writeInt(x);
  	dos->writeInt(y);
  	dos->writeInt(z);
-diff --git a/_patch_old/Minecraft.World/TickNextTickData.cpp b/_patch_new/Minecraft.World/TickNextTickData.cpp
+diff --git a/Minecraft.World/TickNextTickData.cpp b/Minecraft.World/TickNextTickData.cpp
 index 95cab28..340c181 100644
---- a/_patch_old/Minecraft.World/TickNextTickData.cpp
-+++ b/_patch_new/Minecraft.World/TickNextTickData.cpp
+--- a/Minecraft.World/TickNextTickData.cpp
++++ b/Minecraft.World/TickNextTickData.cpp
 @@ -30,7 +30,8 @@ bool TickNextTickData::equals(const void *o) const
  
  int TickNextTickData::hashCode() const
@@ -13345,10 +13328,10 @@ index 95cab28..340c181 100644
  }
  
  TickNextTickData *TickNextTickData::delay(__int64 l)
-diff --git a/_patch_old/Minecraft.World/Tile.cpp b/_patch_new/Minecraft.World/Tile.cpp
+diff --git a/Minecraft.World/Tile.cpp b/Minecraft.World/Tile.cpp
 index e0ef8dd..65bf82e 100644
---- a/_patch_old/Minecraft.World/Tile.cpp
-+++ b/_patch_new/Minecraft.World/Tile.cpp
+--- a/Minecraft.World/Tile.cpp
++++ b/Minecraft.World/Tile.cpp
 @@ -648,7 +648,7 @@ Tile *Tile::disableMipmap()
  	return this;
  }
@@ -13358,10 +13341,10 @@ index e0ef8dd..65bf82e 100644
  {
  	ThreadStorage *tls = (ThreadStorage *)TlsGetValue(Tile::tlsIdxShape);
  	tls->xx0 = x0;
-diff --git a/_patch_old/Minecraft.World/Tile.h b/_patch_new/Minecraft.World/Tile.h
+diff --git a/Minecraft.World/Tile.h b/Minecraft.World/Tile.h
 index fa2f578..2f429bf 100644
---- a/_patch_old/Minecraft.World/Tile.h
-+++ b/_patch_new/Minecraft.World/Tile.h
+--- a/Minecraft.World/Tile.h
++++ b/Minecraft.World/Tile.h
 @@ -535,7 +535,8 @@ protected:
  public:
  	virtual bool isTicking();
@@ -13372,10 +13355,10 @@ index fa2f578..2f429bf 100644
      virtual float getBrightness(LevelSource *level, int x, int y, int z);
  	virtual int getLightColor(LevelSource *level, int x, int y, int z, int tileId=-1);		// 4J - brought forward from 1.8.2
      static bool isFaceVisible(Level *level, int x, int y, int z, int f);
-diff --git a/_patch_old/Minecraft.World/TileUpdatePacket.cpp b/_patch_new/Minecraft.World/TileUpdatePacket.cpp
+diff --git a/Minecraft.World/TileUpdatePacket.cpp b/Minecraft.World/TileUpdatePacket.cpp
 index 6ca37fa..3b1c873 100644
---- a/_patch_old/Minecraft.World/TileUpdatePacket.cpp
-+++ b/_patch_new/Minecraft.World/TileUpdatePacket.cpp
+--- a/Minecraft.World/TileUpdatePacket.cpp
++++ b/Minecraft.World/TileUpdatePacket.cpp
 @@ -26,7 +26,7 @@ TileUpdatePacket::TileUpdatePacket(int x, int y, int z, Level *level)
  
  void TileUpdatePacket::read(DataInputStream *dis) //throws IOException 
@@ -13403,10 +13386,10 @@ index 6ca37fa..3b1c873 100644
  	return 12;
  #else
  	return 5;
-diff --git a/_patch_old/Minecraft.World/TntTile.cpp b/_patch_new/Minecraft.World/TntTile.cpp
+diff --git a/Minecraft.World/TntTile.cpp b/Minecraft.World/TntTile.cpp
 index b422959..56634e5 100644
---- a/_patch_old/Minecraft.World/TntTile.cpp
-+++ b/_patch_new/Minecraft.World/TntTile.cpp
+--- a/Minecraft.World/TntTile.cpp
++++ b/Minecraft.World/TntTile.cpp
 @@ -59,7 +59,7 @@ void TntTile::wasExploded(Level *level, int x, int y, int z)
  	// 4J-JEV: Fix for #90934 - Customer Encountered: TU11: Content: Gameplay: TNT blocks are triggered by explosions even though "TNT explodes" option is unchecked.
  	if( level->newPrimedTntAllowed() && app.GetGameHostOption(eGameHostOption_TNT) )
@@ -13425,10 +13408,10 @@ index b422959..56634e5 100644
  			level->addEntity(tnt);
  			level->playSound(tnt, eSoundType_RANDOM_FUSE, 1, 1.0f);
  		}
-diff --git a/_patch_old/Minecraft.World/TopSnowTile.cpp b/_patch_new/Minecraft.World/TopSnowTile.cpp
+diff --git a/Minecraft.World/TopSnowTile.cpp b/Minecraft.World/TopSnowTile.cpp
 index 9bcf552..1df97ed 100644
---- a/_patch_old/Minecraft.World/TopSnowTile.cpp
-+++ b/_patch_new/Minecraft.World/TopSnowTile.cpp
+--- a/Minecraft.World/TopSnowTile.cpp
++++ b/Minecraft.World/TopSnowTile.cpp
 @@ -30,7 +30,7 @@ AABB *TopSnowTile::getAABB(Level *level, int x, int y, int z)
  	if (height >= (MAX_HEIGHT / 2))
  	{
@@ -13456,10 +13439,10 @@ index 9bcf552..1df97ed 100644
  	setShape(0, 0, 0, 1, o, 1);
  }
  
-diff --git a/_patch_old/Minecraft.World/VillageFeature.cpp b/_patch_new/Minecraft.World/VillageFeature.cpp
+diff --git a/Minecraft.World/VillageFeature.cpp b/Minecraft.World/VillageFeature.cpp
 index be724be..f36d117 100644
---- a/_patch_old/Minecraft.World/VillageFeature.cpp
-+++ b/_patch_new/Minecraft.World/VillageFeature.cpp
+--- a/Minecraft.World/VillageFeature.cpp
++++ b/Minecraft.World/VillageFeature.cpp
 @@ -23,8 +23,8 @@ bool VillageFeature::isFeatureChunk(int x, int z,bool bIsSuperflat)
  {
      int townSpacing;
@@ -13471,10 +13454,10 @@ index be724be..f36d117 100644
  	{
  		townSpacing = 32;
  	}
-diff --git a/_patch_old/Minecraft.World/VillageFeature.h b/_patch_new/Minecraft.World/VillageFeature.h
+diff --git a/Minecraft.World/VillageFeature.h b/Minecraft.World/VillageFeature.h
 index e998918..8f591d1 100644
---- a/_patch_old/Minecraft.World/VillageFeature.h
-+++ b/_patch_new/Minecraft.World/VillageFeature.h
+--- a/Minecraft.World/VillageFeature.h
++++ b/Minecraft.World/VillageFeature.h
 @@ -21,7 +21,7 @@ private:
  	{
  	private:
@@ -13484,10 +13467,10 @@ index e998918..8f591d1 100644
  	public:
  		VillageStart(Level *level, Random *random, int chunkX, int chunkZ, int villageSizeModifier,int iXZSize);
          bool isValid();
-diff --git a/_patch_old/Minecraft.World/VillagePieces.cpp b/_patch_new/Minecraft.World/VillagePieces.cpp
+diff --git a/Minecraft.World/VillagePieces.cpp b/Minecraft.World/VillagePieces.cpp
 index 27b21aa..791e1a2 100644
---- a/_patch_old/Minecraft.World/VillagePieces.cpp
-+++ b/_patch_new/Minecraft.World/VillagePieces.cpp
+--- a/Minecraft.World/VillagePieces.cpp
++++ b/Minecraft.World/VillagePieces.cpp
 @@ -317,9 +317,9 @@ bool VillagePieces::VillagePiece::isOkBox(BoundingBox *box, StartPiece *startRoo
  	{
  		if( box->y0 > LOWEST_Y_POSITION ) bIsOk = true;

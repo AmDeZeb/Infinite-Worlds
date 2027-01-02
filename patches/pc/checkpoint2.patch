@@ -1,18 +1,12 @@
-﻿diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/ClientConnection.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/ClientConnection.cpp"
-index b80eaed..3c9cc56 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/ClientConnection.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/ClientConnection.cpp"
-@@ -1,4 +1,4 @@
--#include "stdafx.h"
-+´╗┐#include "stdafx.h"
- #include "ClientConnection.h"
- #include "MultiPlayerLevel.h"
- #include "MultiPlayerLocalPlayer.h"
+diff --git a/Minecraft.Client/ClientConnection.cpp b/Minecraft.Client/ClientConnection.cpp
+index b80eaed..ef2ad75 100644
+--- a/Minecraft.Client/ClientConnection.cpp
++++ b/Minecraft.Client/ClientConnection.cpp
 @@ -152,12 +152,16 @@ INetworkPlayer *ClientConnection::getNetworkPlayer()
  
  void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
  {
-+	    app.DebugPrintf("[HLOGIN] 1-entry\n");                       
++	    app.DebugPrintf("[HLOGIN] 1-entry\n");
 +
      if (done) return;
  
@@ -26,19 +20,11 @@ index b80eaed..3c9cc56 100644
  	if(!g_NetworkManager.IsLocalGame())
  	{	
  		pMojangData=app.GetMojangDataForXuid(OnlineXuid);
-@@ -172,6 +176,7 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
- 	// the primary player on the host machine won't have a qnet player from the socket
- 	INetworkPlayer *networkPlayer = connection->getSocket()->getPlayer();
- 	int iUserID=-1;
-+	          // ÔåÉ ADD
- 
- 	if( m_userIndex == ProfileManager.GetPrimaryPad() )
- 	{
-@@ -253,9 +258,11 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
+@@ -253,9 +257,11 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
  		// mark the level as not checked against banned levels - it'll be checked once the level starts
  		app.SetBanListCheck(iUserID,false);
  	}
-+	    app.DebugPrintf("[HLOGIN] 3-after-skin-load\n");             
++	    app.DebugPrintf("[HLOGIN] 3-after-skin-load\n");
  
  	if( m_userIndex == ProfileManager.GetPrimaryPad() )
  	{
@@ -46,7 +32,7 @@ index b80eaed..3c9cc56 100644
  		if( app.GetTutorialMode() )
  		{
  			minecraft->gameMode = new FullTutorialMode(ProfileManager.GetPrimaryPad(), minecraft, this);
-@@ -272,12 +279,13 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
+@@ -272,12 +278,13 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
  			MemSect(0);
  		}
  
@@ -61,7 +47,7 @@ index b80eaed..3c9cc56 100644
  			// 4J Stu - We want to share the SavedDataStorage between levels
  			int otherDimensionId = packet->dimension == 0 ? -1 : 0;
  			Level *activeLevel = minecraft->getLevel(otherDimensionId);
-@@ -291,14 +299,16 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
+@@ -291,14 +298,16 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
  			app.DebugPrintf("ClientConnection - DIFFICULTY --- %d\n",packet->difficulty);
  			level->difficulty = packet->difficulty; // 4J Added
  			level->isClientSide = true;
@@ -79,7 +65,7 @@ index b80eaed..3c9cc56 100644
  		minecraft->createPrimaryLocalPlayer(ProfileManager.GetPrimaryPad());
  
  		minecraft->player->dimension = packet->dimension;
-@@ -322,9 +332,12 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
+@@ -322,9 +331,12 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
  
  		// update the debugoptions
  		app.SetGameSettingsDebugMask(ProfileManager.GetPrimaryPad(),app.GetGameSettingsDebugMask(-1,true));
@@ -92,7 +78,7 @@ index b80eaed..3c9cc56 100644
  		// 4J-PB - this isn't the level we want
  		//level = (MultiPlayerLevel *)minecraft->level;
  		level = (MultiPlayerLevel *)minecraft->getLevel( packet->dimension );
-@@ -357,15 +370,16 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
+@@ -357,15 +369,16 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
  			// need to have a player before the setlevel
  			shared_ptr<MultiplayerLocalPlayer> lastPlayer = minecraft->player;
  			minecraft->player = minecraft->localplayers[m_userIndex];
@@ -111,7 +97,7 @@ index b80eaed..3c9cc56 100644
  		//level->addClientConnection( this );
  		player->dimension = packet->dimension;
  		player->entityId = packet->clientVersion;
-@@ -393,7 +407,6 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
+@@ -393,7 +406,6 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
  	minecraft->player = minecraft->localplayers[m_userIndex];
  	((MultiPlayerGameMode *)minecraft->localgameModes[m_userIndex])->setLocalMode(GameType::byId(packet->gameType));
  	minecraft->player = lastPlayer;
@@ -119,7 +105,7 @@ index b80eaed..3c9cc56 100644
  	// make sure the UI offsets for this player are set correctly
  	if(iUserID!=-1)
  	{
-@@ -401,6 +414,7 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
+@@ -401,6 +413,7 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
  	}
  	
  	TelemetryManager->RecordLevelStart(m_userIndex, eSen_FriendOrMatch_Playing_With_Invited_Friends, eSen_CompeteOrCoop_Coop_and_Competitive, Minecraft::GetInstance()->getLevel(packet->dimension)->difficulty, app.GetLocalPlayerCount(), g_NetworkManager.GetOnlinePlayerCount());
@@ -127,10 +113,10 @@ index b80eaed..3c9cc56 100644
  }
  
  void ClientConnection::handleAddEntity(shared_ptr<AddEntityPacket> packet)
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp"
+diff --git a/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp b/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp
 index 0476b0e..73dc5ee 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp"
+--- a/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp
++++ b/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp
 @@ -7,6 +7,8 @@
  #include "..\..\..\Minecraft.World\StringHelpers.h"
  #include "..\..\..\Minecraft.World\net.minecraft.h"
@@ -140,10 +126,10 @@ index 0476b0e..73dc5ee 100644
  ConsoleGenerateStructure::ConsoleGenerateStructure() : StructurePiece(0)
  {
  	m_x = m_y = m_z = 0;
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/GameRenderer.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/GameRenderer.cpp"
+diff --git a/Minecraft.Client/GameRenderer.cpp b/Minecraft.Client/GameRenderer.cpp
 index 508b3a1..839311d 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/GameRenderer.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/GameRenderer.cpp"
+--- a/Minecraft.Client/GameRenderer.cpp
++++ b/Minecraft.Client/GameRenderer.cpp
 @@ -309,8 +309,8 @@ void GameRenderer::pick(float a)
  	// 4J - added - stop blocks right at the edge of the world from being pickable so we shouldn't be able to directly destroy or create anything there
  	if( mc->hitResult )
@@ -155,10 +141,10 @@ index 508b3a1..839311d 100644
  
  		// Don't select the tops of the very edge blocks, or the sides of the next blocks in
  		// 4J Stu - Only block the sides that are facing an outside block
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/Gui.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/Gui.cpp"
+diff --git a/Minecraft.Client/Gui.cpp b/Minecraft.Client/Gui.cpp
 index 7d76edb..6d9e8aa 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/Gui.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/Gui.cpp"
+--- a/Minecraft.Client/Gui.cpp
++++ b/Minecraft.Client/Gui.cpp
 @@ -843,13 +843,20 @@ void Gui::render(float a, bool mouseFree, int xMouse, int yMouse)
  		int px = Mth::floor(minecraft->player->x);
  		int py = Mth::floor(minecraft->player->y);
@@ -185,11 +171,11 @@ index 7d76edb..6d9e8aa 100644
  		}
  
          glPopMatrix();
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/LevelRenderer.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/LevelRenderer.cpp"
-index 9836007..d81c3d9 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/LevelRenderer.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/LevelRenderer.cpp"
-@@ -72,31 +72,27 @@ static LevelRenderer_FindNearestChunk_DataIn g_findNearestChunkDataIn __attribut
+diff --git a/Minecraft.Client/LevelRenderer.cpp b/Minecraft.Client/LevelRenderer.cpp
+index 9836007..39906e0 100644
+--- a/Minecraft.Client/LevelRenderer.cpp
++++ b/Minecraft.Client/LevelRenderer.cpp
+@@ -72,31 +72,26 @@ static LevelRenderer_FindNearestChunk_DataIn g_findNearestChunkDataIn __attribut
  const unsigned int HALO_RING_RADIUS = 100;
  
  #ifdef _LARGE_WORLDS
@@ -202,7 +188,6 @@ index 9836007..d81c3d9 100644
 -// so that we can render the "infinite" sea at the edges. Currently defined as:
 -const int overworldSize = LEVEL_MAX_WIDTH + LevelRenderer::PLAYER_VIEW_DISTANCE + LevelRenderer::PLAYER_VIEW_DISTANCE;
 -const int netherSize = HELL_LEVEL_MAX_WIDTH + 2; // 4J Stu - The plus 2 is really just to make our total chunk count a multiple of 8 for the flags, we will never see these in the nether
-+// Keep a safe cap on the render grid so glGenLists doesn't freeze on startup
 +const int maxRenderWindow = 256; 
 +const int calculatedOverworld = LEVEL_MAX_WIDTH + LevelRenderer::PLAYER_VIEW_DISTANCE + LevelRenderer::PLAYER_VIEW_DISTANCE;
 +const int overworldSize = 80;
@@ -237,7 +222,7 @@ index 9836007..d81c3d9 100644
  #endif
  
  LevelRenderer::LevelRenderer(Minecraft *mc, Textures *textures)
-@@ -3236,20 +3232,19 @@ int LevelRenderer::getGlobalIndexForChunk(int x, int y, int z, Level *level)
+@@ -3236,20 +3231,19 @@ int LevelRenderer::getGlobalIndexForChunk(int x, int y, int z, Level *level)
  int LevelRenderer::getGlobalIndexForChunk(int x, int y, int z, int dimensionId)
  {
  	int dimIdx = getDimensionIndexFromId(dimensionId);
@@ -257,9 +242,9 @@ index 9836007..d81c3d9 100644
  
 -	int dimOffset = DIMENSION_OFFSETS[dimIdx];
 -
--	int offset = dimOffset;												
--	offset += ( zz * MAX_LEVEL_RENDER_SIZE[dimIdx] + xx ) * CHUNK_Y_COUNT;			
--	offset += yy;														
+-	int offset = dimOffset;												// Offset caused by current dimension
+-	offset += ( zz * MAX_LEVEL_RENDER_SIZE[dimIdx] + xx ) * CHUNK_Y_COUNT;			// Offset by x/z pos
+-	offset += yy;														// Offset by y pos
 -
 +	int offset = DIMENSION_OFFSETS[dimIdx];
 +	offset += ( zz * size + xx ) * CHUNK_Y_COUNT;
@@ -267,10 +252,10 @@ index 9836007..d81c3d9 100644
  	return offset;
  }
  
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/LevelRenderer.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/LevelRenderer.h"
-index 41eb359..01269d5 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/LevelRenderer.h"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/LevelRenderer.h"
+diff --git a/Minecraft.Client/LevelRenderer.h b/Minecraft.Client/LevelRenderer.h
+index 41eb359..0f5e084 100644
+--- a/Minecraft.Client/LevelRenderer.h
++++ b/Minecraft.Client/LevelRenderer.h
 @@ -50,8 +50,9 @@ public:
  #elif defined __PS3__
  	static const int MAX_COMMANDBUFFER_ALLOCATIONS = 110 * 1024 * 1024;		// 4J - added
@@ -287,15 +272,15 @@ index 41eb359..01269d5 100644
  
  #ifdef _LARGE_WORLDS
 -	static const int MAX_CONCURRENT_CHUNK_REBUILDS = 4;
-+	static const int MAX_CONCURRENT_CHUNK_REBUILDS = 16; // Scaled up from 4 to handle 1024-chunk queue volume
++	static const int MAX_CONCURRENT_CHUNK_REBUILDS = 16;
  	static const int MAX_CHUNK_REBUILD_THREADS = MAX_CONCURRENT_CHUNK_REBUILDS - 1;
  	static Chunk permaChunk[MAX_CONCURRENT_CHUNK_REBUILDS];
  	static C4JThread *rebuildThreads[MAX_CHUNK_REBUILD_THREADS];
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/MultiPlayerChunkCache.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/MultiPlayerChunkCache.cpp"
-index 8c6c90e..c9042bf 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/MultiPlayerChunkCache.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/MultiPlayerChunkCache.cpp"
-@@ -9,107 +9,49 @@
+diff --git a/Minecraft.Client/MultiPlayerChunkCache.cpp b/Minecraft.Client/MultiPlayerChunkCache.cpp
+index 8c6c90e..7fdf5a8 100644
+--- a/Minecraft.Client/MultiPlayerChunkCache.cpp
++++ b/Minecraft.Client/MultiPlayerChunkCache.cpp
+@@ -9,107 +9,47 @@
  #include "ServerLevel.h"
  #include "..\Minecraft.World\Tile.h"
  #include "..\Minecraft.World\WaterLevelChunk.h"
@@ -383,21 +368,19 @@ index 8c6c90e..c9042bf 100644
 -	}
 -
 -	this->level = level;
-+    XZSIZE = 268435456;     // legacy ù unused internally
++    XZSIZE = 268435456;
 +    XZOFFSET = XZSIZE / 2;
 +    m_XZSize = XZSIZE;
 +	
 +    emptyChunk = new EmptyLevelChunk(level, byteArray(16 * 16 * Level::maxBuildHeight), 0, 0);
 +
-+    // waterChunk: unchanged (visual "infinite water" beyond edges)
 +    if( level->dimension->id == 0 )
 +    {
 +        byteArray bytes = byteArray(16 * 16 * 128);
-+        if(level->getLevelData()->getGenerator() == LevelType::lvl_flat) { /* ... same ... */ }
-+        else { /* ... same ... */ }
++        if(level->getLevelData()->getGenerator() == LevelType::lvl_flat) {  }
++        else {  }
 +        waterChunk = new WaterLevelChunk(level, bytes, 0, 0);
 +        delete[] bytes.data;
-+        // lighting setup unchanged
 +    }
 +    else
 +    {
@@ -436,7 +419,7 @@ index 8c6c90e..c9042bf 100644
  }
  
  
-@@ -122,19 +64,16 @@ bool MultiPlayerChunkCache::hasChunk(int x, int z)
+@@ -122,19 +62,16 @@ bool MultiPlayerChunkCache::hasChunk(int x, int z)
  // 4J  added - find out if we actually really do have a chunk in our cache
  bool MultiPlayerChunkCache::reallyHasChunk(int x, int z)
  {
@@ -466,7 +449,7 @@ index 8c6c90e..c9042bf 100644
  }
  
  void MultiPlayerChunkCache::drop(int x, int z)
-@@ -155,105 +94,71 @@ void MultiPlayerChunkCache::drop(int x, int z)
+@@ -155,105 +92,70 @@ void MultiPlayerChunkCache::drop(int x, int z)
  
  LevelChunk *MultiPlayerChunkCache::create(int x, int z)
  {
@@ -528,7 +511,6 @@ index 8c6c90e..c9042bf 100644
 +            LeaveCriticalSection(&m_csLoadCreate);
 +            return existing;
 +        }
-+        // Wrong chunk for this key ù delete and replace
 +        if (existing != NULL) delete existing;
 +        cache.erase(it);
 +    }
@@ -630,7 +612,7 @@ index 8c6c90e..c9042bf 100644
  }
  
  bool MultiPlayerChunkCache::save(bool force, ProgressListener *progressListener)
-@@ -263,7 +168,33 @@ bool MultiPlayerChunkCache::save(bool force, ProgressListener *progressListener)
+@@ -263,7 +165,32 @@ bool MultiPlayerChunkCache::save(bool force, ProgressListener *progressListener)
  
  bool MultiPlayerChunkCache::tick()
  {
@@ -640,7 +622,6 @@ index 8c6c90e..c9042bf 100644
 +
 +    EnterCriticalSection(&m_csLoadCreate);
 +    if (cache.size() > MAX_CACHE_SIZE) {
-+        // Collect (lastAccess, key) and find the oldest 10%
 +        vector<pair<int64_t, int64_t>> sorted;
 +        sorted.reserve(cache.size());
 +        for (auto& kv : cache)
@@ -665,7 +646,7 @@ index 8c6c90e..c9042bf 100644
  }
  
  bool MultiPlayerChunkCache::shouldSave()
-@@ -287,20 +218,20 @@ TilePos *MultiPlayerChunkCache::findNearestMapFeature(Level *level, const wstrin
+@@ -287,20 +214,20 @@ TilePos *MultiPlayerChunkCache::findNearestMapFeature(Level *level, const wstrin
  
  wstring MultiPlayerChunkCache::gatherStats()
  {
@@ -699,10 +680,10 @@ index 8c6c90e..c9042bf 100644
 +    LeaveCriticalSection(&m_csLoadCreate);
  }
 \ No newline at end of file
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/MultiPlayerChunkCache.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/MultiPlayerChunkCache.h"
+diff --git a/Minecraft.Client/MultiPlayerChunkCache.h b/Minecraft.Client/MultiPlayerChunkCache.h
 index 8fc427a..9bc061f 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/MultiPlayerChunkCache.h"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/MultiPlayerChunkCache.h"
+--- a/Minecraft.Client/MultiPlayerChunkCache.h
++++ b/Minecraft.Client/MultiPlayerChunkCache.h
 @@ -3,6 +3,7 @@
  #include "..\Minecraft.World\net.minecraft.world.level.chunk.h"
  #include "..\Minecraft.World\RandomLevelSource.h"
@@ -746,10 +727,10 @@ index 8fc427a..9bc061f 100644
 \ No newline at end of file
 +	LevelChunk **getCache() { return NULL; }};
 \ No newline at end of file
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/MultiPlayerLevel.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/MultiPlayerLevel.cpp"
+diff --git a/Minecraft.Client/MultiPlayerLevel.cpp b/Minecraft.Client/MultiPlayerLevel.cpp
 index 24b12bc..9b37102 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/MultiPlayerLevel.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/MultiPlayerLevel.cpp"
+--- a/Minecraft.Client/MultiPlayerLevel.cpp
++++ b/Minecraft.Client/MultiPlayerLevel.cpp
 @@ -157,7 +157,7 @@ void MultiPlayerLevel::tick()
  	// more than 2 minutes since we last wanted to unshare it. This shouldn't really ever happen, and is added
  	// here as a safe guard against accumulated memory leaks should a lot of chunks become unshared over time.
@@ -759,20 +740,19 @@ index 24b12bc..9b37102 100644
  	if( g_NetworkManager.IsHost() )
  	{
  		if( Level::reallyHasChunk(unshareCheckX - ( ls / 2), unshareCheckZ - ( ls / 2 ) ) )
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/PlayerConnection.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/PlayerConnection.cpp"
-index f0e538a..1ddaff2 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/PlayerConnection.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/PlayerConnection.cpp"
-@@ -191,7 +191,7 @@ void PlayerConnection::handleMovePlayer(shared_ptr<MovePlayerPacket> packet)
+diff --git a/Minecraft.Client/PlayerConnection.cpp b/Minecraft.Client/PlayerConnection.cpp
+index f0e538a..20062a4 100644
+--- a/Minecraft.Client/PlayerConnection.cpp
++++ b/Minecraft.Client/PlayerConnection.cpp
+@@ -191,7 +191,6 @@ void PlayerConnection::handleMovePlayer(shared_ptr<MovePlayerPacket> packet)
  #ifndef _CONTENT_PACKAGE
  					wprintf(L"%ls was caught trying to crash the server with an invalid position.", player->name.c_str());
  #endif
 -					disconnect(DisconnectPacket::eDisconnect_IllegalPosition);//"Nope!");
-+					//disconnect(DisconnectPacket::eDisconnect_IllegalPosition);//"Nope!");
  					return;
  				}
  				// CraftBukkit end
-@@ -256,7 +256,7 @@ void PlayerConnection::handleMovePlayer(shared_ptr<MovePlayerPacket> packet)
+@@ -256,7 +255,7 @@ void PlayerConnection::handleMovePlayer(shared_ptr<MovePlayerPacket> packet)
  //                logger.warning(player->name + " had an illegal stance: " + yd);
  				return;
  			}
@@ -781,10 +761,10 @@ index f0e538a..1ddaff2 100644
  			{
  				disconnect(DisconnectPacket::eDisconnect_IllegalPosition);
  				return;
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/ServerChunkCache.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/ServerChunkCache.cpp"
-index 1fe1a86..20a2fd3 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/ServerChunkCache.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/ServerChunkCache.cpp"
+diff --git a/Minecraft.Client/ServerChunkCache.cpp b/Minecraft.Client/ServerChunkCache.cpp
+index 1fe1a86..dce83a9 100644
+--- a/Minecraft.Client/ServerChunkCache.cpp
++++ b/Minecraft.Client/ServerChunkCache.cpp
 @@ -14,64 +14,57 @@
  
  ServerChunkCache::ServerChunkCache(ServerLevel *level, ChunkStorage *storage, ChunkSource *source)
@@ -795,7 +775,7 @@ index 1fe1a86..20a2fd3 100644
 -	autoCreate = false;	// 4J added
 -    
 -	emptyChunk = new EmptyLevelChunk(level, byteArray( Level::CHUNK_TILE_COUNT ), 0, 0);
-+	XZSIZE = 1024; // Lock this to your sliding window size (e.g. 1024) rather than an exploding coordinate scale
++	XZSIZE = 1024;
 +	XZOFFSET = XZSIZE / 2;
 +	cacheBaseX = 0;
 +	cacheBaseZ = 0;
@@ -1046,7 +1026,7 @@ index 1fe1a86..20a2fd3 100644
  #endif
  
  // 4J Added //
-@@ -319,27 +274,31 @@ void ServerChunkCache::dontDrop(int x, int z)
+@@ -319,27 +274,30 @@ void ServerChunkCache::dontDrop(int x, int z)
  LevelChunk *ServerChunkCache::load(int x, int z)
  {
      if (storage == NULL) return NULL;
@@ -1064,7 +1044,6 @@ index 1fe1a86..20a2fd3 100644
 +    levelChunk = m_unloadedCache[idx];
 +    if (levelChunk != NULL && (levelChunk->x != x || levelChunk->z != z))
 +    {
-+        // Wrong chunk in this slot ù leave it alone, load from storage instead
 +        levelChunk = NULL;
 +    }
 +    else
@@ -1090,7 +1069,7 @@ index 1fe1a86..20a2fd3 100644
  void ServerChunkCache::saveEntities(LevelChunk *levelChunk)
  {
      if (storage == NULL) return;
-@@ -485,30 +444,7 @@ void ServerChunkCache::postProcess(ChunkSource *parent, int x, int z )
+@@ -485,30 +443,7 @@ void ServerChunkCache::postProcess(ChunkSource *parent, int x, int z )
  		chunk->terrainPopulated |= LevelChunk::sTerrainPopulatedFromHere;
  
  		// If we are an edge chunk, fill in missing flags from sides that will never post-process
@@ -1122,7 +1101,7 @@ index 1fe1a86..20a2fd3 100644
  
  		// Set flags for post-processing being complete for neighbouring chunks. This also performs actions if this post-processing completes
  		// a full set of post-processing flags for one of these neighbours.
-@@ -875,9 +811,8 @@ bool ServerChunkCache::tick()
+@@ -875,9 +810,8 @@ bool ServerChunkCache::tick()
  					AUTO_VAR(it, std::find( m_loadedChunkList.begin(), m_loadedChunkList.end(), chunk) );
  					if(it != m_loadedChunkList.end()) m_loadedChunkList.erase(it);
  
@@ -1134,7 +1113,7 @@ index 1fe1a86..20a2fd3 100644
  					m_unloadedCache[idx] = chunk;
  					cache[idx] = NULL;
  				}
-@@ -892,6 +827,8 @@ bool ServerChunkCache::tick()
+@@ -892,6 +826,8 @@ bool ServerChunkCache::tick()
  
  }
  
@@ -1143,7 +1122,7 @@ index 1fe1a86..20a2fd3 100644
  bool ServerChunkCache::shouldSave()
  {
  	return !level->noSave;
-@@ -955,7 +892,7 @@ int ServerChunkCache::runSaveThreadProc(LPVOID lpParam)
+@@ -955,7 +891,7 @@ int ServerChunkCache::runSaveThreadProc(LPVOID lpParam)
  		params->wakeEvent->WaitForSignal(INFINITE); //WaitForSingleObject(params->wakeEvent,INFINITE);
  		PIXEndNamedEvent();
  	}
@@ -1152,10 +1131,10 @@ index 1fe1a86..20a2fd3 100644
  	//app.DebugPrintf("Thread is exiting as it has no chunk to process\n");
  
  	if(!params->useSharedThreadStorage)
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/ServerChunkCache.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/ServerChunkCache.h"
+diff --git a/Minecraft.Client/ServerChunkCache.h b/Minecraft.Client/ServerChunkCache.h
 index 058cecc..ddf4ec7 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/ServerChunkCache.h"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/ServerChunkCache.h"
+--- a/Minecraft.Client/ServerChunkCache.h
++++ b/Minecraft.Client/ServerChunkCache.h
 @@ -19,6 +19,7 @@ private:
      ChunkStorage *storage;
  public:
@@ -1173,10 +1152,10 @@ index 058cecc..ddf4ec7 100644
  	ServerChunkCache(ServerLevel *level, ChunkStorage *storage, ChunkSource *source);
  	virtual ~ServerChunkCache();
      virtual bool hasChunk(int x, int z);
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/ServerLevel.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/ServerLevel.cpp"
+diff --git a/Minecraft.Client/ServerLevel.cpp b/Minecraft.Client/ServerLevel.cpp
 index de8c66c..9055cf2 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/ServerLevel.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/ServerLevel.cpp"
+--- a/Minecraft.Client/ServerLevel.cpp
++++ b/Minecraft.Client/ServerLevel.cpp
 @@ -758,8 +758,8 @@ void ServerLevel::setInitialSpawn(LevelSettings *levelSettings)
  	int xSpawn = 0; // (Level.MAX_LEVEL_SIZE - 100) * 0;
  	int ySpawn = dimension->getSpawnYPosition();
@@ -1188,10 +1167,10 @@ index de8c66c..9055cf2 100644
  
  	if (findBiome != NULL)
  	{
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/ServerPlayer.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/ServerPlayer.cpp"
+diff --git a/Minecraft.Client/ServerPlayer.cpp b/Minecraft.Client/ServerPlayer.cpp
 index 489e6f3..8ddd2fc 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/ServerPlayer.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/ServerPlayer.cpp"
+--- a/Minecraft.Client/ServerPlayer.cpp
++++ b/Minecraft.Client/ServerPlayer.cpp
 @@ -28,7 +28,7 @@
  #include "LevelRenderer.h"
  
@@ -1275,10 +1254,10 @@ index 489e6f3..8ddd2fc 100644
  //	printf("[%d] %s: sendChunks: %d, empty: %d\n",tickCount, connection->getNetworkPlayer()->GetUID().getOnlineID(),sendChunks,chunksToSend.empty());
  	if (!chunksToSend.empty())
  	{
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/Tesselator.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/Tesselator.h"
+diff --git a/Minecraft.Client/Tesselator.h b/Minecraft.Client/Tesselator.h
 index 72a458c..10a5522 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/Tesselator.h"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.Client/Tesselator.h"
+--- a/Minecraft.Client/Tesselator.h
++++ b/Minecraft.Client/Tesselator.h
 @@ -9,7 +9,7 @@ private:
  	static bool TRIANGLE_MODE;
      static bool USE_VBO;
@@ -1288,10 +1267,10 @@ index 72a458c..10a5522 100644
      static const int MAX_FLOATS = MAX_MEMORY_USE / 4 / 2;
  
      intArray *_array;
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/AddIslandLayer.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/AddIslandLayer.cpp"
+diff --git a/Minecraft.World/AddIslandLayer.cpp b/Minecraft.World/AddIslandLayer.cpp
 index 21e9a96..1513cfb 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/AddIslandLayer.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/AddIslandLayer.cpp"
+--- a/Minecraft.World/AddIslandLayer.cpp
++++ b/Minecraft.World/AddIslandLayer.cpp
 @@ -34,7 +34,7 @@ intArray AddIslandLayer::getArea(int xo, int yo, int w, int h)
  				if (n2 != 0 && nextRandom(odds++) == 0) swap = n2;
  				if (n3 != 0 && nextRandom(odds++) == 0) swap = n3;
@@ -1310,10 +1289,10 @@ index 21e9a96..1513cfb 100644
  				{
  					if (c == Biome::iceFlats->id) result[x + y * w] = Biome::frozenOcean->id;
  					else result[x + y * w] = 0;
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/BiomeSource.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/BiomeSource.cpp"
+diff --git a/Minecraft.World/BiomeSource.cpp b/Minecraft.World/BiomeSource.cpp
 index b16efd3..974874a 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/BiomeSource.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/BiomeSource.cpp"
+--- a/Minecraft.World/BiomeSource.cpp
++++ b/Minecraft.World/BiomeSource.cpp
 @@ -619,7 +619,7 @@ bool BiomeSource::getIsMatch(float *frac)
  		if(i == 15 || i == 17 || i == 18 || i == 19 || i == 22) continue;
  
@@ -1323,10 +1302,10 @@ index b16efd3..974874a 100644
  		{
  			typeCount++;
  		}
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/C4JThread.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/C4JThread.cpp"
+diff --git a/Minecraft.World/C4JThread.cpp b/Minecraft.World/C4JThread.cpp
 index 4b9760c..566fa90 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/C4JThread.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/C4JThread.cpp"
+--- a/Minecraft.World/C4JThread.cpp
++++ b/Minecraft.World/C4JThread.cpp
 @@ -20,7 +20,7 @@ std::vector<C4JThread*> C4JThread::ms_threadList;
  CRITICAL_SECTION C4JThread::ms_threadListCS;
  
@@ -1345,16 +1324,16 @@ index 4b9760c..566fa90 100644
  	m_size = size;
  	m_mode = mode;
  #ifdef __PS3__
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/ChunkSource.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/ChunkSource.h"
-index 242f30a..27db943 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/ChunkSource.h"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/ChunkSource.h"
+diff --git a/Minecraft.World/ChunkSource.h b/Minecraft.World/ChunkSource.h
+index 242f30a..d89cee2 100644
+--- a/Minecraft.World/ChunkSource.h
++++ b/Minecraft.World/ChunkSource.h
 @@ -7,9 +7,9 @@ class TilePos;
  // The maximum number of chunks that we can store
  #ifdef _LARGE_WORLDS
  // 4J Stu - Our default map (at zoom level 3) is 1024x1024 blocks (or 64 chunks)
 -#define LEVEL_MAX_WIDTH (5*64) //(6*54)
-+#define LEVEL_MAX_WIDTH (4000000000) //(6*54)
++#define LEVEL_MAX_WIDTH (4000000000)
  #else
 -#define LEVEL_MAX_WIDTH 54
 +#define LEVEL_MAX_WIDTH 4000000000 
@@ -1369,10 +1348,10 @@ index 242f30a..27db943 100644
      virtual bool hasChunk(int x, int y) = 0;
  	virtual bool reallyHasChunk(int x, int y) { return hasChunk(x,y); }	// 4J added
      virtual LevelChunk *getChunk(int x, int z) = 0;
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/DerivedLevelData.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/DerivedLevelData.cpp"
+diff --git a/Minecraft.World/DerivedLevelData.cpp b/Minecraft.World/DerivedLevelData.cpp
 index 71c4d87..a0a6421 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/DerivedLevelData.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/DerivedLevelData.cpp"
+--- a/Minecraft.World/DerivedLevelData.cpp
++++ b/Minecraft.World/DerivedLevelData.cpp
 @@ -198,7 +198,7 @@ void DerivedLevelData::setInitialized(bool initialized)
  {
  }
@@ -1382,10 +1361,10 @@ index 71c4d87..a0a6421 100644
  {
  	return wrapped->getXZSize();
  }
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/DerivedLevelData.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/DerivedLevelData.h"
+diff --git a/Minecraft.World/DerivedLevelData.h b/Minecraft.World/DerivedLevelData.h
 index a39f7d0..c359216 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/DerivedLevelData.h"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/DerivedLevelData.h"
+--- a/Minecraft.World/DerivedLevelData.h
++++ b/Minecraft.World/DerivedLevelData.h
 @@ -55,6 +55,6 @@ public:
  	void setAllowCommands(bool allowCommands);
  	bool isInitialized();
@@ -1394,10 +1373,10 @@ index a39f7d0..c359216 100644
 +	__int64 getXZSize(); // 4J Added
  	int getHellScale(); // 4J Addded
  };
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/Dimension.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/Dimension.cpp"
+diff --git a/Minecraft.World/Dimension.cpp b/Minecraft.World/Dimension.cpp
 index 35e6669..723b36e 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/Dimension.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/Dimension.cpp"
+--- a/Minecraft.World/Dimension.cpp
++++ b/Minecraft.World/Dimension.cpp
 @@ -237,7 +237,7 @@ bool Dimension::isFoggyAt(int x, int z)
  	return false;
  }
@@ -1407,10 +1386,10 @@ index 35e6669..723b36e 100644
  {
  	return level->getLevelData()->getXZSize();
  }
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/Dimension.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/Dimension.h"
+diff --git a/Minecraft.World/Dimension.h b/Minecraft.World/Dimension.h
 index 36df385..3c78b79 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/Dimension.h"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/Dimension.h"
+--- a/Minecraft.World/Dimension.h
++++ b/Minecraft.World/Dimension.h
 @@ -58,5 +58,5 @@ public:
  	virtual bool isFoggyAt(int x, int z);
  
@@ -1418,10 +1397,10 @@ index 36df385..3c78b79 100644
 -	virtual int getXZSize();
 +	virtual __int64 getXZSize();
  };
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/Fireball.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/Fireball.cpp"
+diff --git a/Minecraft.World/Fireball.cpp b/Minecraft.World/Fireball.cpp
 index 46be68f..eda34cf 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/Fireball.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/Fireball.cpp"
+--- a/Minecraft.World/Fireball.cpp
++++ b/Minecraft.World/Fireball.cpp
 @@ -139,8 +139,8 @@ void Fireball::tick()
  		else
  		{
@@ -1433,10 +1412,10 @@ index 46be68f..eda34cf 100644
  
  			if ((x<=minXZ) || (x>=maxXZ) || (z<=minXZ) || (z>=maxXZ)) 
  			{
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/HellDimension.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/HellDimension.cpp"
+diff --git a/Minecraft.World/HellDimension.cpp b/Minecraft.World/HellDimension.cpp
 index 85e2a25..fb177ed 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/HellDimension.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/HellDimension.cpp"
+--- a/Minecraft.World/HellDimension.cpp
++++ b/Minecraft.World/HellDimension.cpp
 @@ -83,7 +83,7 @@ bool HellDimension::isFoggyAt(int x, int z)
  	return true;
  }
@@ -1446,10 +1425,10 @@ index 85e2a25..fb177ed 100644
  {
  	return ceil((float)level->getLevelData()->getXZSize() / level->getLevelData()->getHellScale());
  }
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/HellDimension.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/HellDimension.h"
+diff --git a/Minecraft.World/HellDimension.h b/Minecraft.World/HellDimension.h
 index b37f2b5..16947cb 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/HellDimension.h"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/HellDimension.h"
+--- a/Minecraft.World/HellDimension.h
++++ b/Minecraft.World/HellDimension.h
 @@ -19,5 +19,5 @@ public:
  	virtual bool isFoggyAt(int x, int z);
  
@@ -1457,10 +1436,10 @@ index b37f2b5..16947cb 100644
 -	virtual int getXZSize();
 +	virtual __int64 getXZSize();
  };
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/IslandLayer.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/IslandLayer.cpp"
+diff --git a/Minecraft.World/IslandLayer.cpp b/Minecraft.World/IslandLayer.cpp
 index b502f38..17fc9d3 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/IslandLayer.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/IslandLayer.cpp"
+--- a/Minecraft.World/IslandLayer.cpp
++++ b/Minecraft.World/IslandLayer.cpp
 @@ -13,7 +13,7 @@ intArray IslandLayer::getArea(int xo, int yo, int w, int h)
  		for (int x = 0; x < w; x++)
  		{
@@ -1470,10 +1449,10 @@ index b502f38..17fc9d3 100644
  		}
  	}
  	// if (0, 0) is located here, place an island
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/Level.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/Level.cpp"
+diff --git a/Minecraft.World/Level.cpp b/Minecraft.World/Level.cpp
 index 4b6a64f..9e51689 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/Level.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/Level.cpp"
+--- a/Minecraft.World/Level.cpp
++++ b/Minecraft.World/Level.cpp
 @@ -1273,25 +1273,24 @@ int Level::getBrightnessPropagate(LightLayer::variety layer, int x, int y, int z
  
  int Level::getBrightness(LightLayer::variety layer, int x, int y, int z)
@@ -1540,10 +1519,10 @@ index 4b6a64f..9e51689 100644
  	if( ( xc > maxXZ ) || ( xc < minXZ ) || ( zc > maxXZ ) || ( zc < minXZ ) )
  	{
  		LeaveCriticalSection(&m_checkLightCS);
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/Level.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/Level.h"
+diff --git a/Minecraft.World/Level.h b/Minecraft.World/Level.h
 index 361a40e..d844824 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/Level.h"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/Level.h"
+--- a/Minecraft.World/Level.h
++++ b/Minecraft.World/Level.h
 @@ -58,7 +58,7 @@ public:
  	static const int MAX_DISPENSABLE_FIREBALLS = 200;
  	static const int MAX_DISPENSABLE_PROJECTILES = 300;
@@ -1553,10 +1532,10 @@ index 361a40e..d844824 100644
  	static const int maxMovementHeight = 512;	// 4J added
  
      static const int minBuildHeight = 0;		// 4J - brought forward from 1.2.3
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/LevelChunk.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/LevelChunk.cpp"
+diff --git a/Minecraft.World/LevelChunk.cpp b/Minecraft.World/LevelChunk.cpp
 index 823c7c4..f5a91a6 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/LevelChunk.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/LevelChunk.cpp"
+--- a/Minecraft.World/LevelChunk.cpp
++++ b/Minecraft.World/LevelChunk.cpp
 @@ -700,8 +700,8 @@ void LevelChunk::recheckGaps(bool bForce)
  	if( isEmpty() ) return;		
  
@@ -1568,10 +1547,10 @@ index 823c7c4..f5a91a6 100644
  
  	// 4J - note - this test will currently return true for chunks at the edge of our world. Making further checks inside the loop now to address this issue.
      if (level->hasChunksAt(x * 16 + 8, Level::maxBuildHeight / 2, z * 16 + 8, 16))
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/LevelData.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/LevelData.cpp"
-index 026dca7..af8f102 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/LevelData.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/LevelData.cpp"
+diff --git a/Minecraft.World/LevelData.cpp b/Minecraft.World/LevelData.cpp
+index 026dca7..0fac69f 100644
+--- a/Minecraft.World/LevelData.cpp
++++ b/Minecraft.World/LevelData.cpp
 @@ -109,10 +109,10 @@ LevelData::LevelData(CompoundTag *tag)
  	}
  
@@ -1590,7 +1569,7 @@ index 026dca7..af8f102 100644
  	this->zStrongholdEndPortal = 0;
  	this->bStrongholdEndPortal = false;
 -	m_xzSize = levelSettings->getXZSize();
-+	m_xzSize = LEVEL_MAX_WIDTH / 16;   
++	m_xzSize = LEVEL_MAX_WIDTH / 16;
  	m_hellScale = levelSettings->getHellScale();
  	
  	m_xzSize = min(m_xzSize,LEVEL_MAX_WIDTH);
@@ -1606,10 +1585,10 @@ index 026dca7..af8f102 100644
  }
  
  int LevelData::getHellScale()
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/LevelData.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/LevelData.h"
+diff --git a/Minecraft.World/LevelData.h b/Minecraft.World/LevelData.h
 index 0afe9be..0f54d24 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/LevelData.h"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/LevelData.h"
+--- a/Minecraft.World/LevelData.h
++++ b/Minecraft.World/LevelData.h
 @@ -37,7 +37,7 @@ private:
  	bool newSeaLevel;		// 4J added
  	bool hasBeenInCreative; // 4J added
@@ -1627,10 +1606,10 @@ index 0afe9be..0f54d24 100644
 +	virtual __int64 getXZSize();
  	virtual  int getHellScale(); // 4J Addded
  };
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/LiquidTileDynamic.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/LiquidTileDynamic.cpp"
+diff --git a/Minecraft.World/LiquidTileDynamic.cpp b/Minecraft.World/LiquidTileDynamic.cpp
 index 14a93b9..de63711 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/LiquidTileDynamic.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/LiquidTileDynamic.cpp"
+--- a/Minecraft.World/LiquidTileDynamic.cpp
++++ b/Minecraft.World/LiquidTileDynamic.cpp
 @@ -321,10 +321,7 @@ bool LiquidTileDynamic::canSpreadTo(Level *level, int x, int y, int z)
  	// dynamic, and added to the pending ticks array.
  	int xc = x >> 4;
@@ -1643,10 +1622,10 @@ index 14a93b9..de63711 100644
  
      Material *target = level->getMaterial(x, y, z);
      if (target == material) return false;
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/LoginPacket.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/LoginPacket.cpp"
+diff --git a/Minecraft.World/LoginPacket.cpp b/Minecraft.World/LoginPacket.cpp
 index bfe6922..e70ecae 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/LoginPacket.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/LoginPacket.cpp"
+--- a/Minecraft.World/LoginPacket.cpp
++++ b/Minecraft.World/LoginPacket.cpp
 @@ -32,7 +32,7 @@ LoginPacket::LoginPacket()
  	m_newSeaLevel = false;
  	m_pLevelType = NULL;
@@ -1674,10 +1653,10 @@ index bfe6922..e70ecae 100644
  	dos->write(m_hellScale);
  #endif
  }
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/LoginPacket.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/LoginPacket.h"
+diff --git a/Minecraft.World/LoginPacket.h b/Minecraft.World/LoginPacket.h
 index 0904113..872a545 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/LoginPacket.h"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/LoginPacket.h"
+--- a/Minecraft.World/LoginPacket.h
++++ b/Minecraft.World/LoginPacket.h
 @@ -22,7 +22,7 @@ public:
  	bool m_newSeaLevel; // 4J Added
  	LevelType *m_pLevelType;
@@ -1687,10 +1666,10 @@ index 0904113..872a545 100644
  	int m_hellScale; // 4J Added
  
  	// 1.8.2
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/NetherBridgeFeature.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/NetherBridgeFeature.cpp"
+diff --git a/Minecraft.World/NetherBridgeFeature.cpp b/Minecraft.World/NetherBridgeFeature.cpp
 index b8308af..87683f2 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/NetherBridgeFeature.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/NetherBridgeFeature.cpp"
+--- a/Minecraft.World/NetherBridgeFeature.cpp
++++ b/Minecraft.World/NetherBridgeFeature.cpp
 @@ -59,7 +59,7 @@ bool NetherBridgeFeature::isFeatureChunk(int x, int z, bool bIsSuperflat)
  	if(forcePlacement || (x == netherFortressPos->x && z == netherFortressPos->z) ) return true;
  	
@@ -1700,10 +1679,10 @@ index b8308af..87683f2 100644
  	if(xzSize > 30)
  	{
  		// For large worlds, lets allow the PC version of the spawning to place nether fortresses (plus the one we forced above)
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/NetherBridgePieces.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/NetherBridgePieces.cpp"
-index 9a795e7..3ed4dbe 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/NetherBridgePieces.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/NetherBridgePieces.cpp"
+diff --git a/Minecraft.World/NetherBridgePieces.cpp b/Minecraft.World/NetherBridgePieces.cpp
+index 9a795e7..333932d 100644
+--- a/Minecraft.World/NetherBridgePieces.cpp
++++ b/Minecraft.World/NetherBridgePieces.cpp
 @@ -253,9 +253,9 @@ bool NetherBridgePieces::NetherBridgePiece::isOkBox(BoundingBox *box, StartPiece
  	if(box != NULL)
  	{
@@ -1711,16 +1690,16 @@ index 9a795e7..3ed4dbe 100644
 -		int xzSize = (startPiece->m_level->getLevelData()->getXZSize() / startPiece->m_level->getLevelData()->getHellScale()); //HellRandomLevelSource::XZSIZE;
 -		int blockMin = -( (xzSize << 4) / 2) + 1;
 -		int blockMax = ( (xzSize << 4) / 2 ) - 1;
-+		__int64 xzSize = (startPiece->m_level->getLevelData()->getXZSize() / startPiece->m_level->getLevelData()->getHellScale()); //HellRandomLevelSource::XZSIZE;
++		__int64 xzSize = (startPiece->m_level->getLevelData()->getXZSize() / startPiece->m_level->getLevelData()->getHellScale());
 +		__int64 blockMin = -( (xzSize << 4) / 2) + 1;
 +		__int64 blockMax = ( (xzSize << 4) / 2 ) - 1;
  
  		if(box->x0 <= blockMin) bIsOk = false;
  		if(box->z0 <= blockMin) bIsOk = false;
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/PistonBaseTile.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/PistonBaseTile.cpp"
+diff --git a/Minecraft.World/PistonBaseTile.cpp b/Minecraft.World/PistonBaseTile.cpp
 index cbad5ce..c6d70f7 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/PistonBaseTile.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/PistonBaseTile.cpp"
+--- a/Minecraft.World/PistonBaseTile.cpp
++++ b/Minecraft.World/PistonBaseTile.cpp
 @@ -488,8 +488,8 @@ bool PistonBaseTile::canPush(Level *level, int sx, int sy, int sz, int facing)
          }
  		
@@ -1743,26 +1722,26 @@ index cbad5ce..c6d70f7 100644
  		if( ( cx <= minXZ ) || ( cx >= maxXZ ) || ( cz <= minXZ ) || ( cz >= maxXZ ) )
  		{
  			return false;
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/PortalForcer.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/PortalForcer.cpp"
-index 7c9b7a8..e0c4dd2 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/PortalForcer.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/PortalForcer.cpp"
+diff --git a/Minecraft.World/PortalForcer.cpp b/Minecraft.World/PortalForcer.cpp
+index 7c9b7a8..f3aecfb 100644
+--- a/Minecraft.World/PortalForcer.cpp
++++ b/Minecraft.World/PortalForcer.cpp
 @@ -144,8 +144,8 @@ bool PortalForcer::createPortal(Level *level, shared_ptr<Entity> e)
  	int zc = Mth::floor(e->z);
  
  	// 4J Stu - Changes to stop Portals being created at the border of the nether inside the bedrock
 -	int XZSIZE = level->dimension->getXZSize() * 16; // XZSize is chunks, convert to blocks
 -	int XZOFFSET = (XZSIZE / 2) - 4; // Subtract 4 to stay away from the edges // TODO Make the 4 a constant in HellRandomLevelSource
-+	__int64 XZSIZE = (__int64)level->dimension->getXZSize() * 16; // XZSize is chunks, convert to blocks
-+	__int64 XZOFFSET = (XZSIZE / 2) - 4; // Subtract 4 to stay away from the edges // TODO Make the 4 a constant in HellRandomLevelSource
++	__int64 XZSIZE = (__int64)level->dimension->getXZSize() * 16;
++	__int64 XZOFFSET = (XZSIZE / 2) - 4;
  
  	// Move the positions that we want to check away from the edge of the world	
  	if( (xc - r) < -XZOFFSET )
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/RandomLevelSource.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/RandomLevelSource.cpp"
-index 4e26134..ea5f117 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/RandomLevelSource.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/RandomLevelSource.cpp"
-@@ -152,69 +152,17 @@ void RandomLevelSource::prepareHeights(int xOffs, int zOffs, byteArray blocks)
+diff --git a/Minecraft.World/RandomLevelSource.cpp b/Minecraft.World/RandomLevelSource.cpp
+index 4e26134..1b985c5 100644
+--- a/Minecraft.World/RandomLevelSource.cpp
++++ b/Minecraft.World/RandomLevelSource.cpp
+@@ -152,69 +152,16 @@ void RandomLevelSource::prepareHeights(int xOffs, int zOffs, byteArray blocks)
                          double val = _s0;
                          double vala = (_s1 - _s0) * zStep;
  						val -= vala;
@@ -1811,7 +1790,6 @@ index 4e26134..ea5f117 100644
 -							// 4J - slightly rearranged this code (as of java 1.0.1 merge) to better fit with
 -							// changes we've made edge-of-world things - original sets blocks[offs += step] directly
 -							// here rather than setting a tileId
-+							// infinite world: no edge falloff, no edge column
  							int tileId = 0;
 -							// 4J - this comparison used to just be with 0.0f but is now varied by block above
 -                            if ((val += vala) > comp)
@@ -1838,10 +1816,10 @@ index 4e26134..ea5f117 100644
  							}
  
  							blocks[offs += step] = tileId;
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/RespawnPacket.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/RespawnPacket.cpp"
+diff --git a/Minecraft.World/RespawnPacket.cpp b/Minecraft.World/RespawnPacket.cpp
 index 5c04bbe..fabff78 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/RespawnPacket.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/RespawnPacket.cpp"
+--- a/Minecraft.World/RespawnPacket.cpp
++++ b/Minecraft.World/RespawnPacket.cpp
 @@ -15,7 +15,7 @@ RespawnPacket::RespawnPacket()
  	this->m_newSeaLevel = false;
  	m_pLevelType = NULL;
@@ -1878,10 +1856,10 @@ index 5c04bbe..fabff78 100644
  	dos->write(m_hellScale);
  #endif
  }
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/StrongholdFeature.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/StrongholdFeature.cpp"
+diff --git a/Minecraft.World/StrongholdFeature.cpp b/Minecraft.World/StrongholdFeature.cpp
 index 5372f4f..ef1bd20 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/StrongholdFeature.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/StrongholdFeature.cpp"
+--- a/Minecraft.World/StrongholdFeature.cpp
++++ b/Minecraft.World/StrongholdFeature.cpp
 @@ -63,7 +63,7 @@ bool StrongholdFeature::isFeatureChunk(int x, int z,bool bIsSuperflat)
  			{
  				double dist = 0.0;
@@ -1891,10 +1869,10 @@ index 5372f4f..ef1bd20 100644
  				{
  					// Xbox360/PS3 distances
  					dist = (1.25 + random.nextDouble()) * (3 + random.nextInt(4));
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/StrongholdPieces.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/StrongholdPieces.cpp"
+diff --git a/Minecraft.World/StrongholdPieces.cpp b/Minecraft.World/StrongholdPieces.cpp
 index 0168b2b..05dff06 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/StrongholdPieces.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/StrongholdPieces.cpp"
+--- a/Minecraft.World/StrongholdPieces.cpp
++++ b/Minecraft.World/StrongholdPieces.cpp
 @@ -365,9 +365,9 @@ bool StrongholdPieces::StrongholdPiece::isOkBox(BoundingBox *box, StartPiece *st
  
  		if( startRoom != NULL && startRoom->m_level->getOriginalSaveVersion() >= SAVE_FILE_VERSION_MOVED_STRONGHOLD )
@@ -1908,10 +1886,10 @@ index 0168b2b..05dff06 100644
  
  			if(box->x0 <= blockMin) bIsOk = false;
  			if(box->z0 <= blockMin) bIsOk = false;
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/StructureFeature.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/StructureFeature.cpp"
+diff --git a/Minecraft.World/StructureFeature.cpp b/Minecraft.World/StructureFeature.cpp
 index 5e8489f..09ff8f0 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/StructureFeature.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/StructureFeature.cpp"
+--- a/Minecraft.World/StructureFeature.cpp
++++ b/Minecraft.World/StructureFeature.cpp
 @@ -7,62 +7,63 @@
  #include "net.minecraft.world.level.h"
  #include "LevelData.h"
@@ -2011,10 +1989,10 @@ index 5e8489f..09ff8f0 100644
  }
  
  bool StructureFeature::isIntersection(int cellX, int cellZ)
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/StructureFeature.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/StructureFeature.h"
+diff --git a/Minecraft.World/StructureFeature.h b/Minecraft.World/StructureFeature.h
 index 642e6aa..8f8eb4f 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/StructureFeature.h"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/StructureFeature.h"
+--- a/Minecraft.World/StructureFeature.h
++++ b/Minecraft.World/StructureFeature.h
 @@ -19,6 +19,7 @@ protected:
  	unordered_map<__int64, StructureStart *> cachedStructures;
  
@@ -2030,10 +2008,10 @@ index 642e6aa..8f8eb4f 100644
 +
 +	CRITICAL_SECTION m_csStructures;
  };
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/VillageFeature.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/VillageFeature.cpp"
+diff --git a/Minecraft.World/VillageFeature.cpp b/Minecraft.World/VillageFeature.cpp
 index be724be..bb8905c 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/VillageFeature.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/VillageFeature.cpp"
+--- a/Minecraft.World/VillageFeature.cpp
++++ b/Minecraft.World/VillageFeature.cpp
 @@ -24,7 +24,7 @@ bool VillageFeature::isFeatureChunk(int x, int z,bool bIsSuperflat)
      int townSpacing;
  
@@ -2043,10 +2021,10 @@ index be724be..bb8905c 100644
  	{
  		townSpacing = 32;
  	}
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/VillageFeature.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/VillageFeature.h"
+diff --git a/Minecraft.World/VillageFeature.h b/Minecraft.World/VillageFeature.h
 index e998918..8f591d1 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/VillageFeature.h"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/VillageFeature.h"
+--- a/Minecraft.World/VillageFeature.h
++++ b/Minecraft.World/VillageFeature.h
 @@ -21,7 +21,7 @@ private:
  	{
  	private:
@@ -2056,10 +2034,10 @@ index e998918..8f591d1 100644
  	public:
  		VillageStart(Level *level, Random *random, int chunkX, int chunkZ, int villageSizeModifier,int iXZSize);
          bool isValid();
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/VillagePieces.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/VillagePieces.cpp"
+diff --git a/Minecraft.World/VillagePieces.cpp b/Minecraft.World/VillagePieces.cpp
 index 27b21aa..791e1a2 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/VillagePieces.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-2/Minecraft.World/VillagePieces.cpp"
+--- a/Minecraft.World/VillagePieces.cpp
++++ b/Minecraft.World/VillagePieces.cpp
 @@ -317,9 +317,9 @@ bool VillagePieces::VillagePiece::isOkBox(BoundingBox *box, StartPiece *startRoo
  	{
  		if( box->y0 > LOWEST_Y_POSITION ) bIsOk = true;

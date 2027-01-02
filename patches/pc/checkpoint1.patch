@@ -1,7 +1,7 @@
-﻿diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp"
+diff --git a/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp b/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp
 index 0476b0e..73dc5ee 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp"
+--- a/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp
++++ b/Minecraft.Client/Common/GameRules/ConsoleGenerateStructure.cpp
 @@ -7,6 +7,8 @@
  #include "..\..\..\Minecraft.World\StringHelpers.h"
  #include "..\..\..\Minecraft.World\net.minecraft.h"
@@ -11,10 +11,10 @@ index 0476b0e..73dc5ee 100644
  ConsoleGenerateStructure::ConsoleGenerateStructure() : StructurePiece(0)
  {
  	m_x = m_y = m_z = 0;
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/Gui.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/Gui.cpp"
+diff --git a/Minecraft.Client/Gui.cpp b/Minecraft.Client/Gui.cpp
 index 7d76edb..6d9e8aa 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/Gui.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/Gui.cpp"
+--- a/Minecraft.Client/Gui.cpp
++++ b/Minecraft.Client/Gui.cpp
 @@ -843,13 +843,20 @@ void Gui::render(float a, bool mouseFree, int xMouse, int yMouse)
  		int px = Mth::floor(minecraft->player->x);
  		int py = Mth::floor(minecraft->player->y);
@@ -41,11 +41,11 @@ index 7d76edb..6d9e8aa 100644
  		}
  
          glPopMatrix();
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/LevelRenderer.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/LevelRenderer.cpp"
-index 9836007..d81c3d9 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/LevelRenderer.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/LevelRenderer.cpp"
-@@ -72,31 +72,27 @@ static LevelRenderer_FindNearestChunk_DataIn g_findNearestChunkDataIn __attribut
+diff --git a/Minecraft.Client/LevelRenderer.cpp b/Minecraft.Client/LevelRenderer.cpp
+index 9836007..39906e0 100644
+--- a/Minecraft.Client/LevelRenderer.cpp
++++ b/Minecraft.Client/LevelRenderer.cpp
+@@ -72,31 +72,26 @@ static LevelRenderer_FindNearestChunk_DataIn g_findNearestChunkDataIn __attribut
  const unsigned int HALO_RING_RADIUS = 100;
  
  #ifdef _LARGE_WORLDS
@@ -58,7 +58,6 @@ index 9836007..d81c3d9 100644
 -// so that we can render the "infinite" sea at the edges. Currently defined as:
 -const int overworldSize = LEVEL_MAX_WIDTH + LevelRenderer::PLAYER_VIEW_DISTANCE + LevelRenderer::PLAYER_VIEW_DISTANCE;
 -const int netherSize = HELL_LEVEL_MAX_WIDTH + 2; // 4J Stu - The plus 2 is really just to make our total chunk count a multiple of 8 for the flags, we will never see these in the nether
-+// Keep a safe cap on the render grid so glGenLists doesn't freeze on startup
 +const int maxRenderWindow = 256; 
 +const int calculatedOverworld = LEVEL_MAX_WIDTH + LevelRenderer::PLAYER_VIEW_DISTANCE + LevelRenderer::PLAYER_VIEW_DISTANCE;
 +const int overworldSize = 80;
@@ -93,7 +92,7 @@ index 9836007..d81c3d9 100644
  #endif
  
  LevelRenderer::LevelRenderer(Minecraft *mc, Textures *textures)
-@@ -3236,20 +3232,19 @@ int LevelRenderer::getGlobalIndexForChunk(int x, int y, int z, Level *level)
+@@ -3236,20 +3231,19 @@ int LevelRenderer::getGlobalIndexForChunk(int x, int y, int z, Level *level)
  int LevelRenderer::getGlobalIndexForChunk(int x, int y, int z, int dimensionId)
  {
  	int dimIdx = getDimensionIndexFromId(dimensionId);
@@ -123,10 +122,10 @@ index 9836007..d81c3d9 100644
  	return offset;
  }
  
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/LevelRenderer.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/LevelRenderer.h"
-index 41eb359..ef628d8 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/LevelRenderer.h"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/LevelRenderer.h"
+diff --git a/Minecraft.Client/LevelRenderer.h b/Minecraft.Client/LevelRenderer.h
+index 41eb359..68773ee 100644
+--- a/Minecraft.Client/LevelRenderer.h
++++ b/Minecraft.Client/LevelRenderer.h
 @@ -50,8 +50,9 @@ public:
  #elif defined __PS3__
  	static const int MAX_COMMANDBUFFER_ALLOCATIONS = 110 * 1024 * 1024;		// 4J - added
@@ -143,14 +142,14 @@ index 41eb359..ef628d8 100644
  
  #ifdef _LARGE_WORLDS
 -	static const int MAX_CONCURRENT_CHUNK_REBUILDS = 4;
-+	static const int MAX_CONCURRENT_CHUNK_REBUILDS = 16; // Scaled up from 4 to handle 1024-chunk queue volume
++	static const int MAX_CONCURRENT_CHUNK_REBUILDS = 16;
  	static const int MAX_CHUNK_REBUILD_THREADS = MAX_CONCURRENT_CHUNK_REBUILDS - 1;
  	static Chunk permaChunk[MAX_CONCURRENT_CHUNK_REBUILDS];
  	static C4JThread *rebuildThreads[MAX_CHUNK_REBUILD_THREADS];
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/MultiPlayerChunkCache.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/MultiPlayerChunkCache.cpp"
+diff --git a/Minecraft.Client/MultiPlayerChunkCache.cpp b/Minecraft.Client/MultiPlayerChunkCache.cpp
 index 8c6c90e..1f6bccb 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/MultiPlayerChunkCache.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/MultiPlayerChunkCache.cpp"
+--- a/Minecraft.Client/MultiPlayerChunkCache.cpp
++++ b/Minecraft.Client/MultiPlayerChunkCache.cpp
 @@ -12,9 +12,9 @@
  
  MultiPlayerChunkCache::MultiPlayerChunkCache(Level *level)
@@ -248,10 +247,10 @@ index 8c6c90e..1f6bccb 100644
  	hasData[idx] = true;
  }
 \ No newline at end of file
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/ServerChunkCache.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/ServerChunkCache.cpp"
-index 1fe1a86..4ecef0c 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.Client/ServerChunkCache.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.Client/ServerChunkCache.cpp"
+diff --git a/Minecraft.Client/ServerChunkCache.cpp b/Minecraft.Client/ServerChunkCache.cpp
+index 1fe1a86..36b294c 100644
+--- a/Minecraft.Client/ServerChunkCache.cpp
++++ b/Minecraft.Client/ServerChunkCache.cpp
 @@ -14,64 +14,55 @@
  
  ServerChunkCache::ServerChunkCache(ServerLevel *level, ChunkStorage *storage, ChunkSource *source)
@@ -499,7 +498,7 @@ index 1fe1a86..4ecef0c 100644
  #endif
  
  // 4J Added //
-@@ -319,27 +264,31 @@ void ServerChunkCache::dontDrop(int x, int z)
+@@ -319,27 +264,30 @@ void ServerChunkCache::dontDrop(int x, int z)
  LevelChunk *ServerChunkCache::load(int x, int z)
  {
      if (storage == NULL) return NULL;
@@ -517,7 +516,6 @@ index 1fe1a86..4ecef0c 100644
 +    levelChunk = m_unloadedCache[idx];
 +    if (levelChunk != NULL && (levelChunk->x != x || levelChunk->z != z))
 +    {
-+        // Wrong chunk in this slot ù leave it alone, load from storage instead
 +        levelChunk = NULL;
 +    }
 +    else
@@ -543,7 +541,7 @@ index 1fe1a86..4ecef0c 100644
  void ServerChunkCache::saveEntities(LevelChunk *levelChunk)
  {
      if (storage == NULL) return;
-@@ -485,30 +434,7 @@ void ServerChunkCache::postProcess(ChunkSource *parent, int x, int z )
+@@ -485,30 +433,7 @@ void ServerChunkCache::postProcess(ChunkSource *parent, int x, int z )
  		chunk->terrainPopulated |= LevelChunk::sTerrainPopulatedFromHere;
  
  		// If we are an edge chunk, fill in missing flags from sides that will never post-process
@@ -575,7 +573,7 @@ index 1fe1a86..4ecef0c 100644
  
  		// Set flags for post-processing being complete for neighbouring chunks. This also performs actions if this post-processing completes
  		// a full set of post-processing flags for one of these neighbours.
-@@ -877,7 +803,7 @@ bool ServerChunkCache::tick()
+@@ -877,7 +802,7 @@ bool ServerChunkCache::tick()
  
  					int ix = chunk->x + XZOFFSET;
  					int iz = chunk->z + XZOFFSET;
@@ -584,7 +582,7 @@ index 1fe1a86..4ecef0c 100644
  					m_unloadedCache[idx] = chunk;
  					cache[idx] = NULL;
  				}
-@@ -955,7 +881,7 @@ int ServerChunkCache::runSaveThreadProc(LPVOID lpParam)
+@@ -955,7 +880,7 @@ int ServerChunkCache::runSaveThreadProc(LPVOID lpParam)
  		params->wakeEvent->WaitForSignal(INFINITE); //WaitForSingleObject(params->wakeEvent,INFINITE);
  		PIXEndNamedEvent();
  	}
@@ -593,10 +591,10 @@ index 1fe1a86..4ecef0c 100644
  	//app.DebugPrintf("Thread is exiting as it has no chunk to process\n");
  
  	if(!params->useSharedThreadStorage)
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/AddIslandLayer.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/AddIslandLayer.cpp"
+diff --git a/Minecraft.World/AddIslandLayer.cpp b/Minecraft.World/AddIslandLayer.cpp
 index 21e9a96..1513cfb 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/AddIslandLayer.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/AddIslandLayer.cpp"
+--- a/Minecraft.World/AddIslandLayer.cpp
++++ b/Minecraft.World/AddIslandLayer.cpp
 @@ -34,7 +34,7 @@ intArray AddIslandLayer::getArea(int xo, int yo, int w, int h)
  				if (n2 != 0 && nextRandom(odds++) == 0) swap = n2;
  				if (n3 != 0 && nextRandom(odds++) == 0) swap = n3;
@@ -615,10 +613,10 @@ index 21e9a96..1513cfb 100644
  				{
  					if (c == Biome::iceFlats->id) result[x + y * w] = Biome::frozenOcean->id;
  					else result[x + y * w] = 0;
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/BiomeSource.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/BiomeSource.cpp"
+diff --git a/Minecraft.World/BiomeSource.cpp b/Minecraft.World/BiomeSource.cpp
 index b16efd3..974874a 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/BiomeSource.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/BiomeSource.cpp"
+--- a/Minecraft.World/BiomeSource.cpp
++++ b/Minecraft.World/BiomeSource.cpp
 @@ -619,7 +619,7 @@ bool BiomeSource::getIsMatch(float *frac)
  		if(i == 15 || i == 17 || i == 18 || i == 19 || i == 22) continue;
  
@@ -628,10 +626,10 @@ index b16efd3..974874a 100644
  		{
  			typeCount++;
  		}
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/C4JThread.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/C4JThread.cpp"
+diff --git a/Minecraft.World/C4JThread.cpp b/Minecraft.World/C4JThread.cpp
 index 4b9760c..566fa90 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/C4JThread.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/C4JThread.cpp"
+--- a/Minecraft.World/C4JThread.cpp
++++ b/Minecraft.World/C4JThread.cpp
 @@ -20,7 +20,7 @@ std::vector<C4JThread*> C4JThread::ms_threadList;
  CRITICAL_SECTION C4JThread::ms_threadListCS;
  
@@ -650,26 +648,26 @@ index 4b9760c..566fa90 100644
  	m_size = size;
  	m_mode = mode;
  #ifdef __PS3__
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/ChunkSource.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/ChunkSource.h"
-index 242f30a..3185024 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/ChunkSource.h"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/ChunkSource.h"
+diff --git a/Minecraft.World/ChunkSource.h b/Minecraft.World/ChunkSource.h
+index 242f30a..e5b333c 100644
+--- a/Minecraft.World/ChunkSource.h
++++ b/Minecraft.World/ChunkSource.h
 @@ -7,9 +7,9 @@ class TilePos;
  // The maximum number of chunks that we can store
  #ifdef _LARGE_WORLDS
  // 4J Stu - Our default map (at zoom level 3) is 1024x1024 blocks (or 64 chunks)
 -#define LEVEL_MAX_WIDTH (5*64) //(6*54)
-+#define LEVEL_MAX_WIDTH (400000*64) //(6*54)
++#define LEVEL_MAX_WIDTH (400000*64)
  #else
 -#define LEVEL_MAX_WIDTH 54
 +#define LEVEL_MAX_WIDTH 400000*64
  #endif
  #define LEVEL_MIN_WIDTH 54
  #define LEVEL_LEGACY_WIDTH 54
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/IslandLayer.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/IslandLayer.cpp"
+diff --git a/Minecraft.World/IslandLayer.cpp b/Minecraft.World/IslandLayer.cpp
 index b502f38..17fc9d3 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/IslandLayer.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/IslandLayer.cpp"
+--- a/Minecraft.World/IslandLayer.cpp
++++ b/Minecraft.World/IslandLayer.cpp
 @@ -13,7 +13,7 @@ intArray IslandLayer::getArea(int xo, int yo, int w, int h)
  		for (int x = 0; x < w; x++)
  		{
@@ -679,10 +677,10 @@ index b502f38..17fc9d3 100644
  		}
  	}
  	// if (0, 0) is located here, place an island
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/Level.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/Level.cpp"
+diff --git a/Minecraft.World/Level.cpp b/Minecraft.World/Level.cpp
 index 4b6a64f..897e63e 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/Level.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/Level.cpp"
+--- a/Minecraft.World/Level.cpp
++++ b/Minecraft.World/Level.cpp
 @@ -1284,7 +1284,7 @@ int Level::getBrightness(LightLayer::variety layer, int x, int y, int z)
  	if( ( ix < 0 ) || ( ix >= chunkSourceXZSize ) ) return 0;
  	if( ( iz < 0 ) || ( iz >= chunkSourceXZSize ) ) return 0;
@@ -710,10 +708,10 @@ index 4b6a64f..897e63e 100644
  	int minxz = -maxxz;
  	for (int x = x0; x < x1; x++)
  		for (int z = z0; z < z1; z++)
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/LiquidTileDynamic.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/LiquidTileDynamic.cpp"
+diff --git a/Minecraft.World/LiquidTileDynamic.cpp b/Minecraft.World/LiquidTileDynamic.cpp
 index 14a93b9..de63711 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/LiquidTileDynamic.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/LiquidTileDynamic.cpp"
+--- a/Minecraft.World/LiquidTileDynamic.cpp
++++ b/Minecraft.World/LiquidTileDynamic.cpp
 @@ -321,10 +321,7 @@ bool LiquidTileDynamic::canSpreadTo(Level *level, int x, int y, int z)
  	// dynamic, and added to the pending ticks array.
  	int xc = x >> 4;
@@ -726,10 +724,10 @@ index 14a93b9..de63711 100644
  
      Material *target = level->getMaterial(x, y, z);
      if (target == material) return false;
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/NetherBridgePieces.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/NetherBridgePieces.cpp"
+diff --git a/Minecraft.World/NetherBridgePieces.cpp b/Minecraft.World/NetherBridgePieces.cpp
 index 9a795e7..151b097 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/NetherBridgePieces.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/NetherBridgePieces.cpp"
+--- a/Minecraft.World/NetherBridgePieces.cpp
++++ b/Minecraft.World/NetherBridgePieces.cpp
 @@ -253,7 +253,7 @@ bool NetherBridgePieces::NetherBridgePiece::isOkBox(BoundingBox *box, StartPiece
  	if(box != NULL)
  	{
@@ -739,11 +737,11 @@ index 9a795e7..151b097 100644
  		int blockMin = -( (xzSize << 4) / 2) + 1;
  		int blockMax = ( (xzSize << 4) / 2 ) - 1;
  
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/RandomLevelSource.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/RandomLevelSource.cpp"
-index 4e26134..ea5f117 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/RandomLevelSource.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/RandomLevelSource.cpp"
-@@ -152,69 +152,17 @@ void RandomLevelSource::prepareHeights(int xOffs, int zOffs, byteArray blocks)
+diff --git a/Minecraft.World/RandomLevelSource.cpp b/Minecraft.World/RandomLevelSource.cpp
+index 4e26134..1b985c5 100644
+--- a/Minecraft.World/RandomLevelSource.cpp
++++ b/Minecraft.World/RandomLevelSource.cpp
+@@ -152,69 +152,16 @@ void RandomLevelSource::prepareHeights(int xOffs, int zOffs, byteArray blocks)
                          double val = _s0;
                          double vala = (_s1 - _s0) * zStep;
  						val -= vala;
@@ -792,7 +790,6 @@ index 4e26134..ea5f117 100644
 -							// 4J - slightly rearranged this code (as of java 1.0.1 merge) to better fit with
 -							// changes we've made edge-of-world things - original sets blocks[offs += step] directly
 -							// here rather than setting a tileId
-+							// infinite world: no edge falloff, no edge column
  							int tileId = 0;
 -							// 4J - this comparison used to just be with 0.0f but is now varied by block above
 -                            if ((val += vala) > comp)
@@ -819,10 +816,10 @@ index 4e26134..ea5f117 100644
  							}
  
  							blocks[offs += step] = tileId;
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/StructureFeature.cpp" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/StructureFeature.cpp"
+diff --git a/Minecraft.World/StructureFeature.cpp b/Minecraft.World/StructureFeature.cpp
 index 5e8489f..09ff8f0 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/StructureFeature.cpp"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/StructureFeature.cpp"
+--- a/Minecraft.World/StructureFeature.cpp
++++ b/Minecraft.World/StructureFeature.cpp
 @@ -7,62 +7,63 @@
  #include "net.minecraft.world.level.h"
  #include "LevelData.h"
@@ -922,10 +919,10 @@ index 5e8489f..09ff8f0 100644
  }
  
  bool StructureFeature::isIntersection(int cellX, int cellZ)
-diff --git "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/StructureFeature.h" "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/StructureFeature.h"
+diff --git a/Minecraft.World/StructureFeature.h b/Minecraft.World/StructureFeature.h
 index 642e6aa..8f8eb4f 100644
---- "a/C:\\Dev\\Minecraft-infinite\\4jminecraft-source/Minecraft.World/StructureFeature.h"
-+++ "b/C:\\Dev\\Minecraft-infinite\\Minecraft-LCE-infinite-checkpoint-1/Minecraft.World/StructureFeature.h"
+--- a/Minecraft.World/StructureFeature.h
++++ b/Minecraft.World/StructureFeature.h
 @@ -19,6 +19,7 @@ protected:
  	unordered_map<__int64, StructureStart *> cachedStructures;
  
